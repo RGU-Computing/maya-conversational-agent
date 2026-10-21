@@ -14,12 +14,12 @@ Package ownership and moved command/configuration paths are documented in
 | --- | --- | --- |
 | Participant identity | One validated startup `SessionConfig` supplies the supervisor, memory and tools. Each launch has a participant-scoped conversation thread. | UCLM supplies the authenticated participant ID and restarts MAYA when the login changes. |
 | Exercise history | Real `getSessionList(page)` adapter; page 0; latest record and comparisons; both history tools validate the runtime participant ID. | UCLM connector and ICE installed, exactly one authenticated Phyxio browser connected. |
-| Biomarkers | Real read-only libfhir adapter, preserving measurement units, dates and provenance; shared by supervisor and HealthRAG. | Oscar's credential JSON plus a confirmed mapping from MAYA user ID to FHIR Patient ID. |
+| Biomarkers | Read-only libfhir public-API adapter; validates units, dates, identity and provenance; shared by supervisor and HealthRAG. | Oscar's credential JSON plus a confirmed mapping from MAYA user ID to FHIR Patient ID. |
 
 The supplied Phyxio API returns the browser's current account history without a
 participant ID. It cannot independently verify that the browser login matches
 MAYA's startup payload. A browser cookie or `/enduser/3/` URL is not a confirmed
-FHIR Patient ID. Do not guess this mapping.
+FHIR Patient ID. Oscar confirms that the Patient ID equals the Phyxio login username.
 
 Mac validation uses synthetic service responses. It proves routing, identity
 guards and adapter behaviour, not a live Linux connection or real patient access.
@@ -36,8 +36,11 @@ unchanged. These are development results; repeat the live checks on the mirror.
 ## Before updating the mirror
 
 1. Include the new source, examples, tests and this guide in the reviewed commit.
-   `git commit -a` alone omits new untracked files. Never commit `.env`, credentials,
-   participant mappings, local session JSON or generated output.
+   `git commit -a` alone omits new untracked files. Inspect configuration contents:
+   explicitly authorized identifiers and application settings may be committed,
+   including participant mappings and session JSON. Never commit `.env`, actual
+   credentials, private keys, recordings, memory databases or health-record logs.
+   Keep those local files intact.
 2. On the mirror, record the currently deployed commit with `git rev-parse HEAD`
    and retain the existing environment and service configuration for rollback.
 3. Stop the current MAYA process/service. Use Ctrl+C for a terminal process;
@@ -82,8 +85,10 @@ still required even though the 3.7.11 initialization API was checked on the Mac.
 
 ## Configuration: one participant input, two provider selections
 
-Keep deployment files outside Git, readable by the service account. An example
-layout is a private `maya` directory belonging to that account:
+Keep active deployment files in a private directory readable by the service
+account. Reviewed, non-secret profiles can be versioned separately, as in
+[`deployment/mirror`](../deployment/mirror/README.md); credentials and runtime
+participant data stay outside Git. An example private layout is:
 
 ```text
 session.json          # supplied by UCLM at login
@@ -124,8 +129,11 @@ MAYA_ENABLE_PHYXIO_IO=1
 - `biomarkers.json`: copy `maya/framework/integrations/biomarkers/config.fhir.example.json`.
   Set `fhir.client_config_path` to the credential file, and set `patient_map` to
   `{"UCLM-CONFIRMED-PARTICIPANT-ID": "CONFIRMED-FHIR-PATIENT-ID"}`. The left side
-  must exactly match `session.json`. The right side is the Patient ID without the
-  `Patient/` prefix. UCLM must confirm the relationship; no default exists.
+  must exactly match `session.json`. The right side is the confirmed Phyxio login
+  username (FHIR Patient ID), without the `Patient/` prefix. No default exists.
+  Keep `fhir.observation_codes` aligned with the configured resource types, using
+  the supplied SDK documentation. Credentials support inline `token` or `token_file`;
+  relative token paths are anchored to the credential JSON directory.
 - The real FHIR example exposes blood pressure, heart rate and body weight.
   Glucose is not supported by the supplied library's current catalogue; do not
   copy the dummy glucose configuration into the real provider.
@@ -169,7 +177,8 @@ check starts/stops the existing connector; it does not start an exercise. Keep
 the resulting report local because it contains the MAYA participant ID.
 
 `ok` means records were read; `no_data` means the request completed but no eligible
-records were found. Both exit 0; `configured` is only possible without `--fetch`.
+records were found. For FHIR, an empty SDK response is ambiguous and fails the check;
+`no_data` is possible only if returned records all have excluded statuses. Both exit 0; `configured` is only possible without `--fetch`.
 A failed/unavailable check exits 1. No synthetic fallback is used. A successful
 FHIR check still requires UCLM to confirm that the configured Patient belongs to
 the participant, and that the proxy returns complete relevant history.
@@ -210,9 +219,9 @@ login/logout to process lifecycle, keep testing supervised with one participant.
 | No Phyxio client connected | Check browser login/page reload, certificate trust and connector logs. Only one client should connect. |
 | Port 1560 busy / another runner active | Stop the old service/process, including suspended ones. Do not delete a lock file to bypass a running process. `ss -ltnp` identifies listeners on Linux. |
 | FHIR `patient_map` missing | Obtain the confirmed MAYA-to-FHIR relationship from UCLM; credentials alone are insufficient. |
-| FHIR `HTTPError` | The diagnostic includes `http_status`. For 401/403, check credentials/permissions with UCLM; do not paste the token into logs or chat. |
+| FHIR unavailable / `ValueError` | The public SDK hides some HTTP/network errors and parsing failures. The adapter cannot reliably distinguish those from an empty search; ask UCLM to investigate privately. Do not paste tokens or health records into logs/chat. |
 | FHIR `ValueError` after configuration passed | The proxy response or returned resource failed validation. Confirm resource types, patient reference, timestamps and response contract with UCLM. |
-| `no_data` | Confirm this account really has records and the correct patient mapping/statuses. Empty results are distinct from connection failure. |
+| `no_data` | No eligible returned records; check mapping/statuses. An empty FHIR SDK response instead becomes unavailable because it cannot establish absence of records. |
 | Exercise `unavailable` | Check connection, pagination bounds, timeout and native response shape. `phyxio.max_pages` limits traversal; increase it only for confirmed longer histories. |
 | Microphone “Device unavailable” | Check service-account audio access, other microphone users and `MAYA_MIC_DEVICE`. List devices with `.venv/bin/python -m sounddevice`. |
 | HealthRAG fails after the tool works | Check model credentials and PostgreSQL/pgvector configuration. Tool access and retrieval are separate. Do not rebuild the literature index as a generic repair. |
@@ -225,3 +234,4 @@ sharing; do not share `.env`, credential JSON, browser cookies or raw health rec
 If the update fails, stop the new process and restore the recorded working
 checkout/environment/service configuration. Preserve participant storage and
 deployment files. Diagnose with the commands above before retrying.
+
