@@ -55,7 +55,27 @@ jobs:
           LANGSMITH_TRACING: 'false'
           LANGCHAIN_TRACING_V2: 'false'
         run: |
-          .venv/bin/python system_test.py --suite offline --output "$RUNNER_TEMP/ontology-offline"
+          report="$RUNNER_TEMP/ontology-offline"
+          .venv/bin/python system_test.py --suite offline --output "$report" || test "$?" -eq 2
+          .venv/bin/python - "$report/offline/result.json" <<'PYTHON'
+          import json, os, sys
+          from pathlib import Path
+          report = json.loads(Path(sys.argv[1]).read_text())
+          cases = report["cases"]
+          allowed_skips = {
+              "maya.tests.test_fhir_biomarkers": "Requires the UCLM libfhir wheel.",
+              "maya.tests.test_check_tools": "Requires UCLM libfhir.",
+          }
+          skipped = [c for c in cases if c["status"] == "SKIP"]
+          unexpected = [c["id"] for c in skipped
+                        if allowed_skips.get(c["id"].rsplit(".", 2)[0]) != c.get("reason")]
+          if (not cases or report["status"] not in {"PASS", "INCOMPLETE"} or unexpected
+                  or any(c["status"] not in {"PASS", "SKIP"} for c in cases)):
+              sys.exit(f"Unexpected offline result. See test report. Unexpected skips: {unexpected}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"{len(cases) - len(skipped)} offline checks passed. "
+                    f"{len(skipped)} partner-SDK checks require the separately supplied libfhir wheel.", file=summary)
+          PYTHON
       - uses: actions/upload-artifact@v4
         if: always()
         with:
