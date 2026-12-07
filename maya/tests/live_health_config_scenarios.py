@@ -31,6 +31,7 @@ def run(selected=(), *, service=None):
     from maya.framework.conversation.personalization import SessionConfig
     from maya.framework.integrations.models import model_call
     from maya.framework.supervisor import factory
+    from maya.tests.model_stubs import model_call_stub
     from maya.tests.test_biomarkers import demo_service
 
     store, service, workers, report = InMemoryStore(), service or demo_service(), [], []
@@ -73,9 +74,12 @@ def run(selected=(), *, service=None):
         searches = []
         rewrite = RetrieveLocalLiterature._retrieval_query
         def traced_query(middleware, state, question):
-            target = middleware if rewrite_model is None else RetrieveLocalLiterature(
-                middleware.retriever, rewrite_model, middleware.settings)
-            query = rewrite(target, state, question)
+            if rewrite_model is None:
+                query = rewrite(middleware, state, question)
+            else:
+                target = RetrieveLocalLiterature(middleware.retriever, rewrite_model, middleware.settings)
+                with patch("maya.agents.health_rag.agent.model_call", side_effect=model_call_stub):
+                    query = rewrite(target, state, question)
             searches.append({'question': question, 'memory': state.get('ontology_memory_context', ''),
                              'query': query})
             return query
@@ -185,6 +189,7 @@ def run(selected=(), *, service=None):
             config, first = ask(question, user)
             response = turn(graph, config, Command(resume='I finished doxorubicin chemotherapy six months ago.')) if first['interrupts'] else first
             cases = []
+            records = workers[0].load_records(user, ['clinical_profile', 'cancer_history'])
             for name, rewriter in [('timeout', StubRewriteModel(error=TimeoutError('Injected rewrite timeout'))),
                                    ('empty', StubRewriteModel(' '))]:
                 # Each fault must reach retrieval rather than reuse the previous answer.
@@ -199,6 +204,13 @@ def run(selected=(), *, service=None):
                     'retrieved_answer_and_display_only_references': answered(result),
                 }})
             save('memory_rewrite_failures', {'setup_answers': answered(response),
+                'correct_treatment_binding': any(
+                    r.get('binding_path') == 'cancer_history.treatment_records'
+                    and 'doxorubicin' in str(r.get('properties', {}).get('treatment_name', '')).lower()
+                    for r in records),
+                'treatment_not_stored_as_condition': all(
+                    'doxorubicin' not in str(r.get('properties', {}).get('condition_name', '')).lower()
+                    for r in records),
                 **{case['fault']: all(case['checks'].values()) for case in cases}}, first=first, response=response, cases=cases)
 
         if enabled('biomarker_clarification'):
