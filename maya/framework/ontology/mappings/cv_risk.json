@@ -1,0 +1,33 @@
+{
+  "model_id": "cv_risk",
+  "model_kinds": ["data_schema", "procedure_candidate", "guidance_policy"],
+  "agent_contracts": {
+    "supervisor": {"usage": "route risk-profile questions and updates", "inject": "risk-profile summary only when asked"},
+    "health_rag": {"usage": "risk interpretation context", "inject": "risk estimates, validity window, model provenance, and care-plan linkage"},
+    "phyxio_exercise_agent": {"usage": "exercise risk guardrail context", "inject": "only active/relevant risk estimates and care-plan restrictions"}
+  },
+  "procedure_contracts": [
+    {
+      "id": "risk_profile_generation_sequence",
+      "strictness": "candidate_strict",
+      "applies_when": ["generating or interpreting a cardiovascular risk profile"],
+      "required_steps": [
+        "collect model inputs from person attributes, clinical records, observation results, and treatment exposures",
+        "execute a named prediction model",
+        "record execution timepoint",
+        "generate a risk profile with risk estimates and validity interval",
+        "link risk profile to care plan only after risk estimate generation"
+      ]
+    }
+  ],
+  "memory_bindings": [
+    {"path": "cv_risk.model_executions", "node": "model_execution", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
+    {"path": "cv_risk.risk_profiles", "node": "risk_profile", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
+    {"path": "cv_risk.risk_estimates", "node": "risk_estimate", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"}
+  ],
+  "aliases": [],
+  "review_notes": [
+    "RiskEstimate has two visible estimatesRiskOf relations, one to ClinicalCondition and one to AdverseCardiacEvent.",
+    "Model input field definitions are not visible; later memory schemas should preserve raw input provenance."
+  ]
+}

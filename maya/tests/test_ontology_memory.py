@@ -216,7 +216,7 @@ class OntologyMemoryServiceTests(unittest.TestCase):
         self.assertEqual(record["properties"]["medication_name"], "Bisoprolol")
         self.assertEqual(record["source_message_id"], "message-1")
         self.assertEqual(record["source_type"], "user_reported")
-        self.assertEqual(record["model_version"], "0.1.0-draft")
+        self.assertEqual(record["model_version"], self.registry.models["clinical_profile"]["version"])
         self.assertEqual(self.pending(), [])
 
         messages, config = self.extractor.calls[0]

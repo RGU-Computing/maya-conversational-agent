@@ -1,8 +1,8 @@
 # OntoModel Source Format
 
-This folder contains draft ontology-model translations extracted from screenshots.
-These files are the source of truth for runtime ontology selection, prompt
-rendering, and reviewed long-term-memory bindings.
+The shared registry reads ontology structure from `spec/<model_id>/model.json`
+and agent contracts from `mappings/<model_id>.json`. MAYA's mapping manifest
+selects enabled modules and supplies runtime policy. See [the update workflow](../../../docs/ONTOLOGY.md).
 
 ## Design Rules
 
@@ -33,6 +33,7 @@ rendering, and reviewed long-term-memory bindings.
 - `procedure_contracts`: Strict or semi-strict process candidates for future
   LangGraph enforcement.
 - `memory_bindings`: Draft future memory slots tied to ontology paths.
+- `expected_relation_targets`: MAYA-owned target class IDs for relations used by writable bindings. Startup validates these against the spec.
 - `aliases`: Reserved for model evolution and migration.
 - `review_notes`: Human review items and uncertainty notes.
 
@@ -68,7 +69,7 @@ accepting unreviewed memory shapes.
 Semantic save/no-save decisions use configured Azure LLM structured output.
 Proposed records receive a second, independent LLM verification pass before
 being validated and written to the LangGraph Store. Extraction instructions,
-verification checks, and their meanings live in `manifest.json` under
+verification checks, and their meanings live in `mappings/manifest.json` under
 `runtime.memory_policy`; binding-specific field semantics live in each model's
 JSON Schema descriptions. Runtime Python performs generic check aggregation,
 model selection, schema validation, provenance checking, identity construction,

@@ -8,7 +8,6 @@
     "path": "maya/models_screenshots/cancer_history.png",
     "extracted_at": "2026-07-08"
   },
-  "model_kinds": ["data_schema", "guidance_policy", "procedure_candidate"],
   "nodes": [
     {"id": "person", "label": "Person", "kind": "entity"},
     {"id": "cancer_survivor_role", "label": "CancerSurvivorRole", "kind": "entity"},
@@ -42,60 +41,5 @@
     {"id": "systemic_therapy_exposure_subclasses", "parent": "systemic_therapy_exposure", "members": ["chemotherapy_exposure", "targeted_therapy_exposure", "immunotherapy_exposure"], "interpretation": "subclass", "confidence": "high"},
     {"id": "chemotherapy_exposure_subclasses", "parent": "chemotherapy_exposure", "members": ["anthracycline_exposure"], "interpretation": "subclass", "confidence": "high"},
     {"id": "radiotherapy_exposure_subclasses", "parent": "radiotherapy_exposure", "members": ["chest_radiotherapy_exposure"], "interpretation": "subclass", "confidence": "medium"}
-  ],
-  "agent_contracts": {
-    "supervisor": {"usage": "identify cancer-history updates and route health questions", "inject": "summary only when relevant"},
-    "health_rag": {"usage": "survivorship and treatment-exposure context", "inject": "relevant exposure records with treatment period and source"},
-    "phyxio_exercise_agent": {"usage": "exercise safety context", "inject": "cardiotoxic exposure summary only when exercise risk may be affected"}
-  },
-  "procedure_contracts": [
-    {
-      "id": "cardiotoxic_exposure_requires_risk_awareness",
-      "strictness": "candidate_strict",
-      "applies_when": ["answering personal cardiovascular, exercise, or surveillance questions", "cardiotoxic treatment exposure is present"],
-      "required_steps": [
-        "check treatment exposure records before personalized risk discussion",
-        "do not infer exposure type from cancer diagnosis alone",
-        "separate treatment type, treatment period, and derived exposure"
-      ]
-    }
-  ],
-  "memory_bindings": [
-    {
-      "path": "cancer_history.treatment_records",
-      "node": "cancer_treatment_record",
-      "cardinality": "many",
-      "temporal": true,
-      "provenance_required": true,
-      "status": "active",
-      "capture": {
-        "properties_schema": {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["treatment_name"],
-          "properties": {
-            "treatment_name": {"type": "string", "minLength": 1, "description": "Treatment explicitly identified in the source assertion."},
-            "treatment_type": {"type": "string", "minLength": 1, "description": "Capture only a treatment type explicitly stated in the source assertion."},
-            "treatment_period": {"type": "string", "minLength": 1, "description": "Capture only a treatment period explicitly stated in the source assertion."},
-            "status": {"type": "string", "minLength": 1, "description": "Capture only treatment status explicitly stated in the source assertion; do not infer current or completed status."}
-          }
-        },
-        "relation_mappings": {
-          "treatment_name": "cancer_treatment_record_records_treatment_type",
-          "treatment_type": "cancer_treatment_record_records_treatment_type",
-          "treatment_period": "cancer_treatment_record_has_treatment_period"
-        },
-        "extension_fields": ["status"],
-        "identity_fields": ["treatment_name", "treatment_period"],
-        "update_mode": "supersede"
-      }
-    },
-    {"path": "cancer_history.treatment_exposures", "node": "treatment_exposure", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"}
-  ],
-  "aliases": [],
-  "review_notes": [
-    "ChestRadiotherapyExposure is partly near the image edge but the label is readable.",
-    "Dose/intensity/cumulative exposure fields are not visible and should be added only if future ontology versions include them."
   ]
 }

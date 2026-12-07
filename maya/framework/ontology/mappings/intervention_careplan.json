@@ -1,0 +1,34 @@
+{
+  "model_id": "intervention_careplan",
+  "model_kinds": ["data_schema", "procedure_candidate", "guidance_policy"],
+  "agent_contracts": {
+    "supervisor": {"usage": "route care-plan, schedule, goal, and intervention requests", "inject": "current care plan summary when user asks about plan"},
+    "health_rag": {"usage": "care-plan context for health recommendations", "inject": "goals, activities, status, and contraindication-relevant context"},
+    "phyxio_exercise_agent": {"usage": "exercise plan and schedule context", "inject": "exercise-related activities, schedules, and execution status"}
+  },
+  "procedure_contracts": [
+    {
+      "id": "care_plan_activity_execution_sequence",
+      "strictness": "candidate_strict",
+      "applies_when": ["starting, reviewing, or updating a care-plan activity"],
+      "required_steps": [
+        "identify the care plan intended for the person",
+        "select the included care-plan activity",
+        "check activity status and schedule before execution",
+        "record realised activity execution after action",
+        "update status only through a dated activity execution or review"
+      ]
+    }
+  ],
+  "memory_bindings": [
+    {"path": "care_plans.items", "node": "care_plan", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
+    {"path": "care_plans.activities", "node": "care_plan_activity", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
+    {"path": "care_plans.schedules", "node": "schedule", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
+    {"path": "care_plans.executions", "node": "activity_execution", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"}
+  ],
+  "aliases": [],
+  "review_notes": [
+    "The arrow from Intervention to CarePlanActivity appears unlabeled in the screenshot; relation label is set to unlabeled with low confidence.",
+    "CarePlanParticipation appears to connect CarePlan, Person, and PersonRole; confirm whether it is intended as a n-ary participation record."
+  ]
+}

@@ -45,7 +45,7 @@ output/                             Ignored generated validation reports
 | Dialogue window | `framework/conversation/conversation.json` |
 | References, health notices and spoken progress messages | `framework/conversation/response_policy.json` |
 | HealthRAG prompts and reasoning settings | `agents/health_rag/config.json` |
-| Main partner ontology models and contracts | `framework/ontology/models/` |
+| Main partner ontology models and contracts | `framework/ontology/spec/` and `framework/ontology/mappings/` |
 | MAYA's auxiliary clarification rules | `framework/conversation/disambiguation_ontology.json` |
 | Supervisor/exercise agent instructions | `agents/config.jsonl` and `framework/supervisor/prompts.py` |
 | Biomarker provider, catalog and patient mapping | `framework/integrations/biomarkers/config.json` or a private override |

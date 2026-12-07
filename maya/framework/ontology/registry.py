@@ -1,4 +1,4 @@
-"""Runtime access to the screenshot-derived OntoModels."""
+"""Runtime access to ontology specifications and agent mappings."""
 
 from __future__ import annotations
 
@@ -11,18 +11,30 @@ from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError
 
 from maya.framework.ontology.loader import load_ontology
+from maya.framework.ontology.specification import load_split_models
 
 
 class OntologyRegistry:
     """Validated, read-only view over the OntoModels manifest and models."""
 
     def __init__(self, root: Path | None = None):
-        self.root = root or Path(__file__).with_name("models")
-        self.manifest = load_ontology(self.root / "manifest.json")
-        self.runtime = self.manifest.get("runtime") or {}
-        self.models: dict[str, dict[str, Any]] = {}
+        self.root = root or Path(__file__).parent
         self._bindings: dict[str, tuple[str, dict[str, Any]]] = {}
-        self._load_models()
+        if root is not None and (root / "manifest.json").is_file() and not (root / "spec").exists():
+            # Explicit legacy inputs, including the base revision of the migration PR.
+            self.manifest = load_ontology(root / "manifest.json")
+            self.models: dict[str, dict[str, Any]] = {}
+            self._load_models()
+            self.spec_models, self.index = self.models, {}
+        else:
+            self.manifest, self.models, self.spec_models, self.index = load_split_models(self.root)
+        self.runtime = self.manifest.get("runtime") or {}
+        for model_id, model in self.models.items():
+            for binding in model.get("memory_bindings") or []:
+                path = str(binding.get("path") or "").strip()
+                if not path or path in self._bindings:
+                    raise ValueError(f"Invalid or duplicate memory binding path: {path!r}")
+                self._bindings[path] = (model_id, binding)
         self._validate()
 
     @property
@@ -47,11 +59,6 @@ class OntologyRegistry:
             if model.get("model_id") != model_id:
                 raise ValueError(f"Manifest id {model_id!r} does not match its model file.")
             self.models[model_id] = model
-            for binding in model.get("memory_bindings") or []:
-                path = str(binding.get("path") or "").strip()
-                if not path or path in self._bindings:
-                    raise ValueError(f"Invalid or duplicate memory binding path: {path!r}")
-                self._bindings[path] = (model_id, binding)
 
     def _validate(self) -> None:
         known_ids = set(self.models)
@@ -94,7 +101,9 @@ class OntologyRegistry:
         ) or not all(isinstance(check, dict) for check in verification_checks):
             raise ValueError("OntoModel memory verification checks require descriptions.")
 
-        for model_id, model in self.models.items():
+        binding_errors = []
+        for model_id, spec in self.spec_models.items():
+            model = self.models.get(model_id, spec)
             nodes = model.get("nodes") or []
             relations = model.get("relations") or []
             node_ids = {node["id"] for node in nodes}
@@ -103,6 +112,9 @@ class OntologyRegistry:
                 raise ValueError(f"OntoModel {model_id!r} has duplicate node ids.")
             if len(relation_ids) != len(relations):
                 raise ValueError(f"OntoModel {model_id!r} has duplicate relation ids.")
+            groups = model.get("taxonomy_groups") or []
+            if len({g["id"] for g in groups}) != len(groups):
+                raise ValueError(f"OntoModel {model_id!r} has duplicate taxonomy group ids.")
             for relation in model.get("relations") or []:
                 if relation.get("from") not in node_ids or relation.get("to") not in node_ids:
                     raise ValueError(f"Relation {relation.get('id')!r} in {model_id!r} has an unknown node.")
@@ -112,7 +124,8 @@ class OntologyRegistry:
                     raise ValueError(f"Taxonomy {taxonomy.get('id')!r} in {model_id!r} has an unknown node.")
             for binding in model.get("memory_bindings") or []:
                 if binding.get("node") not in node_ids:
-                    raise ValueError(f"Binding {binding.get('path')!r} has an unknown node.")
+                    binding_errors.append(f"{model_id}: binding {binding.get('path')!r} has unknown node {binding.get('node')!r}")
+                    continue
                 if binding.get("status") != "active":
                     continue
                 capture = binding.get("capture") or {}
@@ -134,12 +147,26 @@ class OntologyRegistry:
                 if set(relation_mappings) - property_ids or extension_fields - property_ids:
                     raise ValueError(f"Active binding {binding.get('path')!r} maps unknown properties.")
                 if set(relation_mappings.values()) - relation_ids:
-                    raise ValueError(f"Active binding {binding.get('path')!r} maps to an unknown relation.")
+                    binding_errors.append(f"{model_id}: binding {binding['path']} maps to unknown relations {sorted(set(relation_mappings.values()) - relation_ids)}")
+                    continue
+                parents = {binding["node"]}
+                while True:
+                    ancestors = {group["parent"] for group in model["taxonomy_groups"]
+                                 if group["interpretation"] == "subclass" and parents.intersection(group["members"])} - parents
+                    if not ancestors:
+                        break
+                    parents.update(ancestors)
+                for edge in relations:
+                    if edge["id"] in relation_mappings.values() and edge["from"] not in parents:
+                        binding_errors.append(f"{model_id}: {binding['path']} maps {edge['id']} in an incompatible direction/domain")
                 if set(relation_mappings) | extension_fields != property_ids:
                     raise ValueError(
                         f"Every property in active binding {binding.get('path')!r} "
                         "must map to a relation or extension."
                     )
+
+        if binding_errors:
+            raise ValueError("\n".join(binding_errors))
 
     def resolve_model_ids(
         self,

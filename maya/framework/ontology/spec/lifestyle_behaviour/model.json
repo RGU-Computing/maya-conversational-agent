@@ -8,7 +8,6 @@
     "path": "maya/models_screenshots/lifestyle_behaviour.png",
     "extracted_at": "2026-07-08"
   },
-  "model_kinds": ["data_schema", "guidance_policy"],
   "nodes": [
     {"id": "person", "label": "Person", "kind": "entity"},
     {"id": "cancer_survivor_role", "label": "CancerSurvivorRole", "kind": "entity"},
@@ -38,32 +37,5 @@
   ],
   "taxonomy_groups": [
     {"id": "lifestyle_behaviour_subclasses", "parent": "lifestyle_behaviour", "members": ["nutrition_behaviour", "physical_activity_behaviour", "sedentary_behaviour", "sleep_behaviour", "smoking_behaviour", "adherence_behaviour"], "interpretation": "subclass", "confidence": "high"}
-  ],
-  "agent_contracts": {
-    "supervisor": {"usage": "detect lifestyle memory updates and route lifestyle health questions", "inject": "summary when direct answer or route depends on behavior facts"},
-    "health_rag": {"usage": "lifestyle context for health evidence answers", "inject": "only relevant behavior records with recorded time and status"},
-    "phyxio_exercise_agent": {"usage": "activity/adherence context", "inject": "physical activity, sedentary, sleep, and adherence records when relevant"}
-  },
-  "procedure_contracts": [
-    {
-      "id": "behaviour_change_answer_requires_current_status",
-      "strictness": "candidate_soft",
-      "applies_when": ["answering personalized lifestyle or behavior-change questions"],
-      "required_steps": [
-        "load latest relevant behaviour records",
-        "check recorded timepoint and behaviour status",
-        "link to care-plan activity only when a relation is recorded",
-        "do not assume current behavior from old records without noting uncertainty"
-      ]
-    }
-  ],
-  "memory_bindings": [
-    {"path": "lifestyle.behaviour_records", "node": "behaviour_record", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
-    {"path": "lifestyle.behaviours", "node": "lifestyle_behaviour", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"}
-  ],
-  "aliases": [],
-  "review_notes": [
-    "No DataSource relation is visible for BehaviourRecord in this screenshot; provenance is still required by MAYA memory design.",
-    "BehaviourStatus values are not visible and should be defined later."
   ]
 }

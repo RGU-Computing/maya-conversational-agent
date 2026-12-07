@@ -1,7 +1,7 @@
 # Legacy ontology exports
 
 These four RDF/JSON files are preserved historical reference material. MAYA does
-not load them. The active partner ontology is in `maya/framework/ontology/models/`;
+not load them. The active partner ontology is in `maya/framework/ontology/spec/`;
 MAYA's auxiliary clarification policy is in
 `maya/framework/conversation/disambiguation_ontology.json`.
 

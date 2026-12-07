@@ -7,29 +7,19 @@ ontology.
 
 | Source | Location | Used by |
 | --- | --- | --- |
-| Main partner ontology | `maya/framework/ontology/models/` | Supervisor model selection, HealthRAG, exercise decisions and ontology memory |
+| Main partner ontology | `maya/framework/ontology/spec/` and `maya/framework/ontology/mappings/` | Supervisor model selection, HealthRAG, exercise decisions and ontology memory |
 | Auxiliary disambiguation policy | `maya/framework/conversation/disambiguation_ontology.json` | HealthRAG clarification assessment and the supervisor's specialist-route guard |
 | Legacy RDF/JSON exports | `maya/data/legacy_ontologies/` | Reference only; not loaded by the application |
 
-## Main ontology
+## Updating the shared ontology
 
-`framework/ontology/models/` is the former `framework/OntoModels/` directory.
-Include the whole directory in delivery: `manifest.json`, all ten model folders,
-`ONTO_MODEL_FORMAT.md` and `TRANSLATION_REVIEW.md`. Their contents are unchanged.
-The source images remain in `maya/models_screenshots/`, as referenced by the
-models. The existing translation status and review notes remain applicable.
+The ontology maintainer owns `maya/framework/ontology/spec/`. The checked-in baseline is the ten screenshot translations. For a formal iCARE release replace the **contents** of `spec/` with the partner's `ontology-models/` bundle (manifest, module JSON and ontology index). Include the applicable licence and notices when distributing the export. The registry verifies the released file hashes, bundle ID, and consistency between the terms and index. Use the complete export, including modules MAYA has not enabled.
 
-`framework/ontology/registry.py` reads only models declared in the manifest. It
-validates references and memory schemas, resolves agent defaults and dependencies,
-and renders the selected concepts, relationships, procedures and participant
-records. It does not load the auxiliary disambiguation policy or legacy exports.
+The MAYA team owns `mappings/manifest.json` (ordered enabled IDs, agent defaults, dependencies and memory policy) and `mappings/<model_id>.json` (contracts, procedures, memory bindings, expected target classes for writable relations, aliases and review notes). The registry joins the two inputs by ID in memory on startup. A new spec module needs an explicit mapping and manifest entry before MAYA can use it. A new term in an existing module can affect rendered prompts. Changing a memory schema or identity field needs a separate record-compatibility review.
 
-The supervisor selects relevant model IDs. The registry then supplies the resolved
-context to HealthRAG or the exercise decision stage, or to the supervisor's own
-reply. `framework/memory/ontology.py` uses the same registry for extraction,
-verification and storage under active memory bindings. Model IDs, binding paths,
-versions and participant namespaces have not changed, so this directory move does
-not require a memory migration.
+Open a PR against the branch used for deployment. Run `python -m maya.framework.ontology.check` locally. The **Ontology compatibility** workflow uses the same startup validation, runs offline runtime tests, and attaches a diff of the ontology, datatypes, policies, rendered prompts and writable bindings against the PR base. Review the diff for changes in meaning even when the checks pass. To enforce the checks, a repository administrator can require **Validate ontology and agent mappings** and **Test ontology conversations and memory** in the target branch's rules. After merge, deploy the reviewed commit and restart MAYA.
+
+The first 1.0.0 handoff still needs decisions on the draft bindings `exercise.plans` and `knowledge.recommendation_reviews`. Resolve those in the adoption PR with the ontology owner. The split itself preserves the baseline and the three active capture contracts.
 
 ## Auxiliary clarification policy
 
