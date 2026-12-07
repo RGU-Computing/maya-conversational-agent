@@ -1,0 +1,20 @@
+{
+  "model_id": "person_role",
+  "model_kinds": ["data_schema", "guidance_policy"],
+  "agent_contracts": {
+    "supervisor": {"usage": "routing_and_personalization_summary", "inject": "when routing, answering identity/memory questions, or resolving user role"},
+    "health_rag": {"usage": "role_and_preference_context", "inject": "when health answer should be personalized by role or communication preference"},
+    "phyxio_exercise_agent": {"usage": "role_and_communication_context", "inject": "when exercise instructions should adapt to role/preferences"}
+  },
+  "procedure_contracts": [],
+  "memory_bindings": [
+    {"path": "person.roles", "node": "person_role", "cardinality": "many", "temporal": false, "provenance_required": true, "status": "draft"},
+    {"path": "person.attributes", "node": "person_attribute", "cardinality": "many", "temporal": false, "provenance_required": true, "status": "draft"},
+    {"path": "person.preferences", "node": "person_preference", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"}
+  ],
+  "aliases": [],
+  "review_notes": [
+    "Preference subclasses are visually shown as inheritance into PersonPreference.",
+    "No datatype fields are visible in the screenshot; memory field design is deferred."
+  ]
+}

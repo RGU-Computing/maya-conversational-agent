@@ -8,7 +8,6 @@
     "path": "maya/models_screenshots/exercise.png",
     "extracted_at": "2026-07-08"
   },
-  "model_kinds": ["data_schema", "procedure_candidate", "guidance_policy"],
   "nodes": [
     {"id": "exercise_intervention", "label": "ExerciseIntervention", "kind": "entity"},
     {"id": "exercise_plan", "label": "ExercisePlan", "kind": "entity"},
@@ -53,35 +52,5 @@
   ],
   "taxonomy_groups": [
     {"id": "exercise_modality_subclasses_or_instances", "parent": "exercise_modality", "members": ["supervised_exercise_therapy", "high_intensity_interval_training", "aerobic_exercise", "resistance_training"], "interpretation": "subclass_or_instance", "confidence": "high"}
-  ],
-  "agent_contracts": {
-    "supervisor": {"usage": "route exercise-plan and exercise-session requests", "inject": "summary only"},
-    "health_rag": {"usage": "exercise evidence context when answering health questions", "inject": "only when health question depends on exercise plan/session facts"},
-    "phyxio_exercise_agent": {"usage": "primary operational model", "inject": "planned session, performed session, target/actual intensity and duration, adherence result"}
-  },
-  "procedure_contracts": [
-    {
-      "id": "exercise_session_execution_sequence",
-      "strictness": "candidate_strict",
-      "applies_when": ["showing, starting, reviewing, or assessing an exercise session"],
-      "required_steps": [
-        "identify exercise intervention and exercise plan",
-        "load planned exercise session and target duration/intensity",
-        "execute or inspect performed exercise session",
-        "record actual duration/intensity and activities",
-        "compare performed session against planned session for adherence assessment"
-      ]
-    }
-  ],
-  "memory_bindings": [
-    {"path": "exercise.plans", "node": "exercise_plan", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
-    {"path": "exercise.planned_sessions", "node": "planned_exercise_session", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
-    {"path": "exercise.performed_sessions", "node": "performed_exercise_session", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
-    {"path": "exercise.adherence_assessments", "node": "exercise_adherence_assessment", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"}
-  ],
-  "aliases": [],
-  "review_notes": [
-    "The direction of realises is visually interpreted as PerformedExerciseSession realises PlannedExerciseSession; confirm with ontology author.",
-    "The modality list is explicitly labelled subclasses OR instances, so later runtime code should not assume class-only taxonomy."
   ]
 }

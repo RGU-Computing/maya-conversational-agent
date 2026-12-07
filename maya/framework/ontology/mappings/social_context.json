@@ -1,0 +1,30 @@
+{
+  "model_id": "social_context",
+  "model_kinds": ["data_schema", "guidance_policy"],
+  "agent_contracts": {
+    "supervisor": {"usage": "adapt direct answers and route social-context updates", "inject": "summary only when relevant"},
+    "health_rag": {"usage": "tailor health explanations and identify barriers to care", "inject": "relevant social context factors with source and timepoint"},
+    "phyxio_exercise_agent": {"usage": "adapt exercise instructions and support barriers", "inject": "digital literacy, support network, privacy/trust concerns when relevant"}
+  },
+  "procedure_contracts": [
+    {
+      "id": "adaptation_requires_social_context_source",
+      "strictness": "candidate_soft",
+      "applies_when": ["adapting care-plan activity or dialogue strategy to social context"],
+      "required_steps": [
+        "load the relevant social context record",
+        "check timepoint and source before applying adaptation",
+        "avoid using sensitive factors unless relevant to the user's current request"
+      ]
+    }
+  ],
+  "memory_bindings": [
+    {"path": "social_context.records", "node": "social_context_record", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
+    {"path": "social_context.factors", "node": "social_context_factor", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"}
+  ],
+  "aliases": [],
+  "review_notes": [
+    "Sensitive social context facts should be injected minimally and only when relevant.",
+    "The screenshot does not show status/severity fields for barriers or literacy factors."
+  ]
+}

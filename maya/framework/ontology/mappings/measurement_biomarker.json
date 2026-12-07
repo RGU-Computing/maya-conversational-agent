@@ -1,0 +1,33 @@
+{
+  "model_id": "measurement_biomarker",
+  "model_kinds": ["data_schema", "procedure_candidate"],
+  "agent_contracts": {
+    "supervisor": {"usage": "route biomarker, scan, measurement, and result interpretation questions", "inject": "summary when route decision depends on measurement context"},
+    "health_rag": {"usage": "interpret measurement context and observation results safely", "inject": "measurement event, source, context, units, thresholds, and protocol when relevant"},
+    "phyxio_exercise_agent": {"usage": "exercise measurement and monitoring context", "inject": "performed exercise session measurements and device source when relevant"}
+  },
+  "procedure_contracts": [
+    {
+      "id": "measurement_result_interpretation_requires_context",
+      "strictness": "candidate_strict",
+      "applies_when": ["user asks to interpret a measurement, biomarker, vital sign, score, or scan result"],
+      "required_steps": [
+        "identify measurable parameter",
+        "load observation result value and unit",
+        "load timepoint, data source, and measurement context",
+        "check whether an alert threshold exists before saying normal, high, or low",
+        "ask for missing unit or parameter if absent"
+      ]
+    }
+  ],
+  "memory_bindings": [
+    {"path": "measurements.events", "node": "measurement_event", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
+    {"path": "measurements.observation_results", "node": "observation_result", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
+    {"path": "measurements.protocols", "node": "measurement_protocol", "cardinality": "many", "temporal": false, "provenance_required": true, "status": "draft"}
+  ],
+  "aliases": [],
+  "review_notes": [
+    "The grouped boxes explicitly say subclasses or instances for MeasurementContext and DataSource; keep interpretation flexible.",
+    "The screenshot does not show datatype fields for numeric value, unit symbol, reference range, or threshold comparator."
+  ]
+}

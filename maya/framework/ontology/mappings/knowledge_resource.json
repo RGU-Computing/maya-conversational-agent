@@ -1,0 +1,32 @@
+{
+  "model_id": "knowledge_resource",
+  "model_kinds": ["guidance_policy", "procedure_candidate", "data_schema"],
+  "agent_contracts": {
+    "supervisor": {"usage": "route recommendation, guideline, and resource questions", "inject": "not usually needed except when explaining recommendation provenance"},
+    "health_rag": {"usage": "evidence and recommendation provenance", "inject": "knowledge resource, evidence statements, applicability, contraindications, and evidence grade"},
+    "phyxio_exercise_agent": {"usage": "exercise recommendation provenance", "inject": "only care-plan activity recommendations relevant to exercise"}
+  },
+  "procedure_contracts": [
+    {
+      "id": "recommendation_derivation_requires_evidence_and_applicability",
+      "strictness": "candidate_strict",
+      "applies_when": ["agent gives a personalized recommendation or care-plan activity suggestion"],
+      "required_steps": [
+        "identify knowledge resource or evidence statement supporting the recommendation",
+        "check applicability criterion against user context",
+        "check contraindications",
+        "include evidence grade when available",
+        "record whether recommendation was derived by an agent and whether it was reviewed by a person"
+      ]
+    }
+  ],
+  "memory_bindings": [
+    {"path": "knowledge.recommendation_derivations", "node": "recommendation_derivation", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
+    {"path": "knowledge.recommendation_reviews", "node": "recommendation_review", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"}
+  ],
+  "aliases": [],
+  "review_notes": [
+    "This model may represent global knowledge resources rather than user memory; user-specific storage should focus on derivations, recommendations shown, and reviews.",
+    "The screenshot does not show publication dates, citations, or evidence-grade value sets."
+  ]
+}

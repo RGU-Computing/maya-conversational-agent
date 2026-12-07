@@ -1,23 +1,55 @@
 {
-  "schema_version": "0.1.0",
-  "status": "draft_screenshot_translation",
-  "created_from": "maya/models_screenshots",
+  "models": [
+    "person_role",
+    "clinical_profile",
+    "cancer_history",
+    "cv_risk",
+    "measurement_biomarker",
+    "intervention_careplan",
+    "exercise",
+    "lifestyle_behaviour",
+    "social_context",
+    "knowledge_resource"
+  ],
   "runtime": {
     "agent_defaults": {
       "supervisor": [],
-      "health_rag": ["knowledge_resource"],
-      "phyxio_exercise_agent": ["exercise"]
+      "health_rag": [
+        "knowledge_resource"
+      ],
+      "phyxio_exercise_agent": [
+        "exercise"
+      ]
     },
     "model_dependencies": {
-      "cv_risk": ["clinical_profile", "cancer_history", "measurement_biomarker"],
-      "exercise": ["clinical_profile", "cancer_history"],
-      "intervention_careplan": ["clinical_profile", "knowledge_resource"],
-      "measurement_biomarker": ["clinical_profile"],
-      "lifestyle_behaviour": ["clinical_profile"],
-      "social_context": ["person_role"]
+      "cv_risk": [
+        "clinical_profile",
+        "cancer_history",
+        "measurement_biomarker"
+      ],
+      "exercise": [
+        "clinical_profile",
+        "cancer_history"
+      ],
+      "intervention_careplan": [
+        "clinical_profile",
+        "knowledge_resource"
+      ],
+      "measurement_biomarker": [
+        "clinical_profile"
+      ],
+      "lifestyle_behaviour": [
+        "clinical_profile"
+      ],
+      "social_context": [
+        "person_role"
+      ]
     },
     "memory_policy": {
-      "allowed_sources": ["user_reported", "trusted_tool"],
+      "allowed_sources": [
+        "user_reported",
+        "trusted_tool"
+      ],
       "user_message_source": "user_reported",
       "allow_inference": false,
       "allow_hard_delete": false,
@@ -65,67 +97,5 @@
         }
       ]
     }
-  },
-  "models": [
-    {
-      "model_id": "person_role",
-      "title": "Person & Role",
-      "path": "person_role/model.json",
-      "source_image": "maya/models_screenshots/person_role.png"
-    },
-    {
-      "model_id": "clinical_profile",
-      "title": "Clinical Profile",
-      "path": "clinical_profile/model.json",
-      "source_image": "maya/models_screenshots/clinical_profile.png"
-    },
-    {
-      "model_id": "cancer_history",
-      "title": "Cancer History & Treatment Exposure",
-      "path": "cancer_history/model.json",
-      "source_image": "maya/models_screenshots/cancer_history.png"
-    },
-    {
-      "model_id": "cv_risk",
-      "title": "Cardiovascular Risk & Prediction",
-      "path": "cv_risk/model.json",
-      "source_image": "maya/models_screenshots/cv_risk.png"
-    },
-    {
-      "model_id": "measurement_biomarker",
-      "title": "Measurement & Biomarker",
-      "path": "measurement_biomarker/model.json",
-      "source_image": "maya/models_screenshots/measurement_biomarker.png"
-    },
-    {
-      "model_id": "intervention_careplan",
-      "title": "Intervention & Care Plan",
-      "path": "intervention_careplan/model.json",
-      "source_image": "maya/models_screenshots/intervention_careplan.png"
-    },
-    {
-      "model_id": "exercise",
-      "title": "Exercise & Physical Activity",
-      "path": "exercise/model.json",
-      "source_image": "maya/models_screenshots/exercise.png"
-    },
-    {
-      "model_id": "lifestyle_behaviour",
-      "title": "Lifestyle & Behaviour",
-      "path": "lifestyle_behaviour/model.json",
-      "source_image": "maya/models_screenshots/lifestyle_behaviour.png"
-    },
-    {
-      "model_id": "social_context",
-      "title": "Social Context",
-      "path": "social_context/model.json",
-      "source_image": "maya/models_screenshots/social_context.png"
-    },
-    {
-      "model_id": "knowledge_resource",
-      "title": "Guideline & Knowledge Resource",
-      "path": "knowledge_resource/model.json",
-      "source_image": "maya/models_screenshots/knowledge_resource.png"
-    }
-  ]
+  }
 }

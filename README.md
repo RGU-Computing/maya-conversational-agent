@@ -550,7 +550,7 @@ try the question again after background processing finishes. Unprocessed input
 is never injected as clinical context; the existing extractor, verifier and schema
 checks govern durable writes. Successful processing, including rejection, removes
 the pending job. These settings and `pending_job_limit` are configured in
-`maya/framework/ontology/models/manifest.json` under `runtime.memory_policy`. No model calls are added
+`maya/framework/ontology/mappings/manifest.json` under `runtime.memory_policy`. No model calls are added
 when there is no pending work, and unrelated users/models do not wait for it.
 
 The assessment is checkpointed as a LangGraph task. Resuming a clarification
