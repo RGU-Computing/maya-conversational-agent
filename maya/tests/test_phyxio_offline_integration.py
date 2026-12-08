@@ -241,6 +241,7 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         )
         self.factory.model.with_structured_output.return_value = self.router
         memory = Mock()
+        memory.select_read_bindings.return_value = []
         memory.load_context.return_value = ("Recorded clinical context.", "")
         memory.schedule.return_value = False
         self.memory = memory
@@ -598,8 +599,10 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
                     biomarker_request=BiomarkerRequest(subject="current_user", reason="Fixture selection.",
                                                       catalog_match="matched", measurement_ids=["blood_pressure"]))
                 self.memory.load_context.reset_mock()
+                self.memory.select_read_bindings.reset_mock()
                 self.run_turn("A health question about someone else.")
                 self.memory.load_context.assert_not_called()
+                self.memory.select_read_bindings.assert_not_called()
                 kwargs = self.health.assess_clarification.call_args.kwargs
                 self.assertFalse(kwargs["allow_biomarker_lookup"])
                 self.assertEqual(kwargs["biomarker_catalog"], "")
@@ -729,6 +732,11 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         self.health.agent.invoke.assert_called_once()
         self.assertIn("previous doxorubicin", self.health.agent.invoke.call_args.args[0]["messages"][0].content)
         audit = state["messages"][-1].additional_kwargs["clarification"]
+        original, reply = [call.kwargs for call in self.memory.schedule.call_args_list]
+        self.assertEqual(original["source_text"], "Is my medicine okay with my treatments?")
+        self.assertEqual(reply["source_text"], "I mean my previous doxorubicin treatment.")
+        self.assertEqual(reply["clarification_question"], "Which treatment do you mean?")
+        self.assertNotEqual(original["source_message_id"], reply["source_message_id"])
         self.assertEqual(audit["status"], "clarified")
         self.assertEqual(audit["material_missing_fields"], ["treatment"])
         self.health.assess_clarification.assert_called_once()

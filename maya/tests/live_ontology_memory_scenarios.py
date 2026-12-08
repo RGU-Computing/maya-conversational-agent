@@ -58,6 +58,13 @@ SCENARIOS = (
         },
     ),
     Scenario(
+        "named_treatment_without_modality",
+        "I received Doxorubicin in 2019.",
+        ("cancer_history",),
+        ("cancer_history.treatment_records",),
+        {"cancer_history.treatment_records": {"treatment_name": "Doxorubicin", "treatment_period": "2019"}},
+    ),
+    Scenario(
         "multiple_facts",
         "I take Bisoprolol 2.5 mg daily and I have hypertension.",
         ("clinical_profile",),

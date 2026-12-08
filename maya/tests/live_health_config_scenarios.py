@@ -27,9 +27,8 @@ def run(selected=(), *, service=None):
     from langgraph.types import Command
     from maya.agents.health_rag.config import load_health_rag_config
     from maya.agents.health_rag.agent import HealthRagHandle, RetrieveLocalLiterature
-    from maya.framework.memory.ontology import OntologyMemoryService, OntologyMemoryExtraction, OntologyMemoryVerification
+    from maya.framework.memory.ontology import OntologyMemoryService, OntologyMemoryExtraction, OntologyMemoryVerification, _create_extractor, _create_verifier
     from maya.framework.conversation.personalization import SessionConfig
-    from maya.framework.integrations.models import model_call
     from maya.framework.supervisor import factory
     from maya.tests.model_stubs import model_call_stub
     from maya.tests.test_biomarkers import demo_service
@@ -39,10 +38,10 @@ def run(selected=(), *, service=None):
     output = Path('output/health_config_live' + ('_' + '_'.join(selected) if selected else '') + '.json')
     output.parent.mkdir(exist_ok=True)
 
-    def build(specs=None):
-        def traced_memory_model(schema):
+    def build(specs=None, *, backing_store=None):
+        def traced_memory_model(schema, factory):
             def create(model):
-                structured = model_call(model, schema, method='function_calling')
+                structured = factory(model)
                 def invoke(messages, config):
                     result = structured.invoke(messages, config)
                     memory_events.append({'stage': schema.__name__, 'input': messages[-1].content,
@@ -53,11 +52,11 @@ def run(selected=(), *, service=None):
 
         def memory_factory(**kwargs):
             worker = OntologyMemoryService(**kwargs, register_shutdown=False,
-                extractor_factory=traced_memory_model(OntologyMemoryExtraction),
-                verifier_factory=traced_memory_model(OntologyMemoryVerification))
+                extractor_factory=traced_memory_model(OntologyMemoryExtraction, _create_extractor),
+                verifier_factory=traced_memory_model(OntologyMemoryVerification, _create_verifier))
             workers.append(worker)
             return worker
-        with patch.object(factory, 'get_postgres_memory', return_value=(store, InMemorySaver())), \
+        with patch.object(factory, 'get_postgres_memory', return_value=(store if backing_store is None else backing_store, InMemorySaver())), \
                 patch.object(factory, 'OntologyMemoryService', side_effect=memory_factory), \
                 patch.object(factory, 'load_agent_specs', return_value=specs or factory.load_agent_specs()):
             return factory.build_supervisor(biomarker_service=service)
@@ -93,6 +92,7 @@ def run(selected=(), *, service=None):
                  'metadata': message.additional_kwargs, 'lookup_calls': fetch.call_count,
                  'lookup_measurements': [call.args[1] for call in fetch.call_args_list],
                  'selected_models': result.get('selected_ontology_models', []),
+                 'read_binding_paths': result.get('read_binding_paths'),
                  'question_subject': result.get('question_subject'),
                  'observations': result.get('biomarker_results', []), 'searches': searches}
         drain()
@@ -190,11 +190,28 @@ def run(selected=(), *, service=None):
             response = turn(graph, config, Command(resume='I finished doxorubicin chemotherapy six months ago.')) if first['interrupts'] else first
             cases = []
             records = workers[0].load_records(user, ['clinical_profile', 'cancer_history'])
+            # Compare the two injected faults against the same live clinical assessment.
+            # An actual interruption or failed assessment is never replaced by an approval.
+            assessments = {}
+            assess_live = HealthRagHandle.assess_clarification
+            def shared_assessment(handle, question, **kwargs):
+                context = {k: v for k, v in kwargs.items() if k not in ('model', 'config')}
+                key = (question, json.dumps(context, sort_keys=True, default=str))
+                if key not in assessments:
+                    assessments[key] = assess_live(handle, question, **kwargs)
+                return assessments[key].model_copy(deep=True)
+
             for name, rewriter in [('timeout', StubRewriteModel(error=TimeoutError('Injected rewrite timeout'))),
                                    ('empty', StubRewriteModel(' '))]:
-                # Each fault must reach retrieval rather than reuse the previous answer.
-                result = turn(build(), SessionConfig(user_id=user).graph_config(),
-                              {'messages': [HumanMessage(content=question)]}, rewrite_model=rewriter)
+                # Clone this synthetic user's verified records. Neither an answer cache nor
+                # a background write from the first trial can influence the second trial.
+                trial_store = InMemoryStore()
+                namespace = workers[0].memory_namespace(user)
+                for item in store.search(namespace, filter={"type": "ontology_memory_record"}, limit=100):
+                    trial_store.put(namespace, item.key, copy.deepcopy(item.value))
+                with patch.object(HealthRagHandle, 'assess_clarification', shared_assessment):
+                    result = turn(build(backing_store=trial_store), SessionConfig(user_id=user).graph_config(),
+                                  {'messages': [HumanMessage(content=question)]}, rewrite_model=rewriter)
                 query = result['metadata'].get('workflow_trace', [{}])[0].get('retrieval_query', '')
                 cases.append({'fault': name, 'result': result, 'checks': {
                     'rewrite_attempted_once': rewriter.calls == 1,
@@ -211,7 +228,7 @@ def run(selected=(), *, service=None):
                 'treatment_not_stored_as_condition': all(
                     'doxorubicin' not in str(r.get('properties', {}).get('condition_name', '')).lower()
                     for r in records),
-                **{case['fault']: all(case['checks'].values()) for case in cases}}, first=first, response=response, cases=cases)
+                **{case['fault']: all(case['checks'].values()) for case in cases}}, first=first, response=response, cases=cases, memory_events=list(memory_events))
 
         if enabled('biomarker_clarification'):
             question = 'Please interpret my latest blood pressure and explain whether it is safe given the cancer treatment I received.'

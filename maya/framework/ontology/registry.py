@@ -276,11 +276,13 @@ class OntologyRegistry:
                 f"{location}: {errors[0].message}"
             )
 
-    def memory_instructions(self, model_ids: Sequence[str]) -> str:
+    def memory_instructions(self, model_ids: Sequence[str], *, binding_paths: set[str] | None = None) -> str:
         """Build strict extraction instructions from active selected bindings."""
 
         contracts = []
         for model_id, binding in self.active_bindings(model_ids):
+            if binding_paths is not None and binding["path"] not in binding_paths:
+                continue
             contracts.append(
                 {
                     "model_id": model_id,
@@ -296,19 +298,22 @@ class OntologyRegistry:
         instructions.append(json.dumps(contracts, ensure_ascii=True, separators=(",", ":")))
         return "\n".join(instructions)
 
-    def memory_verification_instructions(self, model_ids: Sequence[str]) -> str:
+    def memory_verification_instructions(self, model_ids: Sequence[str], *, binding_paths: set[str] | None = None,
+                                         record_paths: set[str] | None = None) -> str:
         """Build the independent semantic verification prompt from registry policy."""
 
         policy = self.runtime.get("memory_policy") or {}
         instructions = [str(item) for item in policy.get("verification_instructions") or []]
-        instructions.append(
-            json.dumps(
-                policy.get("verification_checks") or [],
-                ensure_ascii=True,
-                separators=(",", ":"),
-            )
-        )
-        instructions.append(self.memory_instructions(model_ids))
+        checks = list(policy.get("verification_checks") or [])
+        if binding_paths is not None:
+            checks.append({"id": "binding_fit", "description": "The user's reply explicitly describes an "
+                           "instance of this binding. The clarification question supplies context only, "
+                           "never evidence for a property value."})
+        instructions.append(json.dumps(checks, ensure_ascii=True, separators=(",", ":")))
+        contracts = {b["path"]: b["capture"]["properties_schema"] for _, b in self.active_bindings(model_ids)
+                     if (binding_paths is None or b["path"] in binding_paths)
+                     and (record_paths is None or b["path"] in record_paths)}
+        instructions.append(json.dumps(contracts, ensure_ascii=False, separators=(",", ":")))
         return "\n".join(instructions)
 
     def render_context(
@@ -318,6 +323,7 @@ class OntologyRegistry:
         memories: Sequence[Mapping[str, Any]] = (),
         *,
         max_memories: int = 12,
+        memory_model_ids: Sequence[str] | None = None,
     ) -> str:
         """Render selected rules and user records for an agent system prompt."""
 
@@ -365,7 +371,8 @@ class OntologyRegistry:
                 for step in procedure.get("required_steps") or []:
                     lines.append(f"- {step}")
 
-        memory_context = self.render_memory_context(selected, memories, max_memories=max_memories)
+        memory_context = self.render_memory_context(
+            selected if memory_model_ids is None else memory_model_ids, memories, max_memories=max_memories)
         lines.append("\n" + (memory_context or "Relevant user ontology records: none found."))
         return "\n".join(lines)
 

@@ -72,8 +72,11 @@ live mirror hardware. Generated reports are written to ignored `output/`.
 
 ## Memory-aware retrieval
 
-Context loading returns the full ontology prompt and its record-only portion from
-the same participant/model-filtered memory read. HealthRAG rewrites the retrieval
+For a personal HealthRAG question, the read selector sees the question and brief
+descriptions of binding types available for that participant. Pending writes can
+also nominate a type. Only verified records from selected bindings reach the
+agent. Module definitions still follow the supervisor’s routing decision.
+The full agent prompt and its record-only portion use the same records. HealthRAG rewrites the retrieval
 query whenever those records are present, independently of the clarification
 model's PICOT source labels. Clarification replies, conversation context and
 observations also retain their existing rewrite paths. Definitions alone do not
@@ -89,5 +92,11 @@ record context supplied to retrieval, excluding older summaries that omitted it.
 The `treatment_memory` live scenario deliberately removes `ontology_profile`
 source labels to exercise the original failure. `memory_rewrite_failures` injects
 a timeout and an empty rewrite through full supervisor conversations. Both use
-real models and literature outside those fault injections. No partner model,
-disambiguation rule, clinical requirement or prompt wording changed for this fix.
+real models and literature outside those fault injections.
+
+An eligible clarification reply has its own source ID. A selector uses the reply
+to choose the applicable writable bindings. Extraction and verification receive
+only those contracts. The verifier checks the proposed fields and reviews each
+remaining schema field against the assertion. A proposed addition needs a quote
+from that assertion, schema validation and a second semantic verification before
+it can be saved.

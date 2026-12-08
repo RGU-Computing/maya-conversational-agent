@@ -76,6 +76,7 @@
         "Return exactly one decision for each proposed record_index and exactly one result for every verification check defined below.",
         "Set passed=true only when the proposed record satisfies the complete check description. Evaluate each check independently and conservatively; false negatives are safer than false memories.",
         "Return one property_check for every property proposed in each record. Mark explicitly_supported=true only when that exact property value is explicitly supported by the evidence and its binding schema description; explain the support decision independently for each property.",
+        "For every entry in fields_to_review, answer separately: does the source explicitly state this property for this particular record? Return one absent_property_checks entry per field. For a supported value give its JSON encoding and quote the words. Otherwise set both to null. A named item and an explicitly stated category may both occur in a single assertion. Do not infer a category from the item name.",
         "Mark inferred, defaulted, placeholder, invented, or unsupported optional property values explicitly_supported=false; an action or event does not by itself support a separate status property."
       ],
       "verification_checks": [
