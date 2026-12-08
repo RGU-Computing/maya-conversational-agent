@@ -54,6 +54,7 @@ class SupervisorMemoryTests(unittest.TestCase):
         self.enterContext(patch.object(self.factory, "profile_extractor", self.profile_extractor))
         self.store = InMemoryStore()
         ontology = Mock()
+        ontology.select_read_bindings.return_value = []
         ontology.load_context.return_value = ("", "")
         ontology.schedule.return_value = False
         self.enterContext(patch.object(self.factory, "OntologyMemoryService", return_value=ontology))

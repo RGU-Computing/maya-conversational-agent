@@ -165,10 +165,10 @@ class MemoryVerification(BaseModel):
 def build_supervisor(*, biomarker_service=None):
     biomarkers = biomarker_service or load_biomarker_service()
 
-    def clinical_context(user_id, agent_id, model_ids, subject):
+    def clinical_context(user_id, agent_id, model_ids, subject, read_paths=None):
         if agent_id == "health_rag" and subject != "current_user":
             return ontology_registry.render_context(agent_id, model_ids), ""
-        return ontology_memory.load_context(user_id=user_id, agent_id=agent_id, model_ids=model_ids)
+        return ontology_memory.load_context(user_id=user_id, agent_id=agent_id, model_ids=model_ids, read_paths=read_paths)
 
     def memory_unavailable(selected_models, config):
         return {
@@ -179,7 +179,7 @@ def build_supervisor(*, biomarker_service=None):
                                    "selected_ontology_models": selected_models},
             )],
             "route_type": "direct_answer", "selected_ontology_models": selected_models,
-            "resolved_user_input": "", "biomarker_results": [],
+            "resolved_user_input": "", "memory_clarification": None, "biomarker_results": [],
         }
     def _latest_user_message(messages: list[Any]) -> HumanMessage | None:
         for message in reversed(messages):
@@ -306,8 +306,11 @@ def build_supervisor(*, biomarker_service=None):
             decision.selected_ontology_models,
             agent_id=agent_id,
         )
+        read_paths = None
+        if agent_id == "health_rag" and decision.question_subject == "current_user":
+            read_paths = ontology_memory.select_read_bindings(user_id, str(latest_user.content) if latest_user else "", config)
         try:
-            ontology_context, _ = clinical_context(user_id, agent_id, selected_models, decision.question_subject)
+            ontology_context, _ = clinical_context(user_id, agent_id, selected_models, decision.question_subject, read_paths)
         except OntologyMemoryNotReady:
             return memory_unavailable(selected_models, config)
         resolved_user_input = latest_user.content.strip() if latest_user is not None else ""
@@ -316,8 +319,10 @@ def build_supervisor(*, biomarker_service=None):
             "route_type": route_type,
             "selected_ontology_models": selected_models,
             "ontology_context": ontology_context,
+            "read_binding_paths": read_paths,
             "question_subject": decision.question_subject,
             "resolved_user_input": resolved_user_input,
+            "memory_clarification": None,
             # Each user turn starts with a fresh lookup; never inherit another turn's values.
             "biomarker_results": biomarkers.fetch(user_id, decision.biomarker_request, [])
             if route_type in {"health_rag", "biomarkers"} and decision.question_subject == "current_user" else [],
@@ -479,6 +484,7 @@ def build_supervisor(*, biomarker_service=None):
             state.get("selected_ontology_models") or [],
             agent_id="health_rag",
         )
+        memory_clarification = None
         clarification_trace: dict[str, Any] = {}
         subject = state.get("question_subject", "unknown")
         biomarker_results = (state.get("biomarker_results") or []) if subject == "current_user" else []
@@ -504,6 +510,8 @@ def build_supervisor(*, biomarker_service=None):
             }
             if resolved_input:
                 update["resolved_user_input"] = resolved_input
+            if memory_clarification:
+                update["memory_clarification"] = memory_clarification
             return update
 
         # Latest user question
@@ -517,7 +525,7 @@ def build_supervisor(*, biomarker_service=None):
         policy = response_policy(preferences.response_language)
         user_id = config["configurable"]["user_id"]
         try:
-            ontology_context, ontology_memory_context = clinical_context(user_id, "health_rag", selected_models, subject)
+            ontology_context, ontology_memory_context = clinical_context(user_id, "health_rag", selected_models, subject, state.get("read_binding_paths"))
         except OntologyMemoryNotReady:
             return memory_unavailable(selected_models, config)
         agent = agent_by_name.get("health_rag")
@@ -550,6 +558,7 @@ def build_supervisor(*, biomarker_service=None):
             clarification_text = str(clarification or "").strip()
             if not clarification_text:
                 return send(prompt, resolved_input=question)
+            memory_clarification = (prompt, clarification_text)
             clarification_trace["status"] = "clarified"
             question = f"Original question: {question}\nClarification asked: {prompt}\nUser clarification: {clarification_text}"
 
@@ -719,14 +728,24 @@ def build_supervisor(*, biomarker_service=None):
             digest = hashlib.sha256(f"{thread_id}|{source_text}".encode("utf-8")).hexdigest()[:20]
             source_message_id = f"message:{digest}"
 
-        scheduled = bool(user_id and thread_id) and ontology_memory.schedule(
-            user_id=user_id,
-            thread_id=thread_id,
-            source_message_id=source_message_id,
-            source_text=source_text,
-            model_ids=state.get("selected_ontology_models") or [],
-            privacy_context=state.get("privacy_context") or {},
-        )
+        clarification = state.get("memory_clarification")
+        if clarification and latest_user is not None:
+            # Each user-authored message keeps its own evidence and provenance.
+            source_text = str(latest_user.content).strip()
+        if not user_id or not thread_id:
+            return {"memory_update_status": "skipped"}
+        schedule_args = dict(user_id=user_id, thread_id=thread_id,
+                             model_ids=state.get("selected_ontology_models") or [],
+                             privacy_context=state.get("privacy_context") or {})
+        scheduled = ontology_memory.schedule(**schedule_args, source_message_id=source_message_id,
+                                             source_text=source_text)
+        if clarification and state.get("question_subject") == "current_user":
+            prompt, reply = clarification
+            reply_scheduled = ontology_memory.schedule(
+                **schedule_args, source_message_id=f"{source_message_id}:clarification",
+                source_text=reply, clarification_question=prompt,
+            )
+            scheduled = scheduled or reply_scheduled
         return {"memory_update_status": "scheduled" if scheduled else "skipped"}
 
     def route_message(

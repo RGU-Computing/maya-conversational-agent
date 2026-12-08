@@ -7,9 +7,11 @@ from MAYA's auxiliary disambiguation policy and documents their delivery locatio
 
 ## Deployment versioning
 
-Package and deployment version [0.9.0](https://github.com/RGU-Computing/maya-conversational-agent/tree/v0.9.0) include the study retention changes. The earlier `v0.9` tag identifies the historical mirror build.
+Package version `0.9.1` separates ontology specifications from agent mappings and updates ontology memory extraction and recall.
 
-Check out and verify the tag from a clean working tree.
+The delivered study build [v0.9.0](https://github.com/RGU-Computing/maya-conversational-agent/tree/v0.9.0) includes the study retention changes. The earlier `v0.9` tag identifies the historical mirror build.
+
+To reproduce the delivered study build, check out and verify its tag from a clean working tree.
 
 ```bash
 git fetch origin tag v0.9.0

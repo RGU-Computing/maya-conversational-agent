@@ -8,10 +8,13 @@ from unittest.mock import patch
 from concurrent.futures import Executor, Future
 from typing import Any
 
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain.agents.structured_output import MultipleStructuredOutputsError
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langgraph.store.memory import InMemoryStore
 
 from maya.framework.memory.ontology import (
+    MemoryBindingSelection,
+    AbsentPropertyCheck,
     OntologyMemoryCheck,
     OntologyMemoryDecision,
     OntologyMemoryExtraction,
@@ -69,6 +72,10 @@ class StubVerifier:
                             reason="supported by test fixture",
                         )
                         for check_id in self.check_ids
+                    ],
+                    absent_property_checks=[
+                        AbsentPropertyCheck(property_name=name, finding="fixture", value_json=None, evidence_text=None)
+                        for name in item["fields_to_review"]
                     ],
                     property_checks=[
                         OntologyPropertyCheck(
@@ -175,6 +182,84 @@ class OntologyMemoryServiceTests(unittest.TestCase):
         self.assertEqual(self.records("user-2"), [])
         self.assertEqual(identity, {"name": "Alice Example", "patient_id": "patient-1"})
 
+    def test_clarification_selects_only_the_applicable_contract_and_uses_reply_evidence(self):
+        reply = "I received Doxorubicin chemotherapy."
+        question = "Which treatment did you receive?"
+        record = treatment_record(reply)
+        self.verifier.check_ids += ("binding_fit",)
+        self.extractor.responses.append([record, medication_record(reply)])
+        with patch("maya.framework.memory.ontology.model_call") as model_call:
+            selector = model_call.return_value.invoke
+            selector.return_value = MemoryBindingSelection(binding_paths=[record.binding_path])
+            self.service.schedule(user_id="user-1", thread_id="thread", source_message_id="reply",
+                                  source_text=reply, model_ids=["clinical_profile"], clarification_question=question)
+        catalog = selector.call_args.args[0][0].content
+        self.assertIn(record.binding_path, catalog)
+        self.assertNotIn("properties_schema", catalog)
+        self.assertNotIn("relations", catalog)
+        for messages, config in (self.extractor.calls[0], self.verifier.calls[0]):
+            self.assertIn(record.binding_path, messages[0].content)
+            self.assertNotIn("clinical_profile.medication_records", messages[0].content)
+            request = json.loads(messages[1].content)
+            self.assertEqual(request["clarification_question"], question)
+            self.assertEqual(request["source_message"], {"id": "reply", "text": reply})
+        self.assertEqual([r.value["binding_path"] for r in self.records()], [record.binding_path])
+        self.assertEqual(self.records("user-2"), [])
+
+    def test_clarification_does_not_enable_an_ineligible_turn_or_include_sibling_bindings(self):
+        reply = "I started Bisoprolol 2.5 mg."
+        medication = medication_record(reply)
+        self.verifier.check_ids += ("binding_fit",)
+        with patch("maya.framework.memory.ontology.model_call") as call:
+            call.return_value.invoke.return_value = MemoryBindingSelection(binding_paths=[medication.binding_path])
+            args = dict(user_id="user-1", thread_id="thread", source_message_id="reply",
+                        source_text=reply, clarification_question="Can you tell me more?")
+            self.assertFalse(self.service.schedule(**args, model_ids=["knowledge_resource"]))
+            call.assert_not_called()
+            self.extractor.responses.append([medication])
+            self.assertTrue(self.service.schedule(**args, model_ids=["cancer_history"]))
+        for calls in (self.extractor.calls, self.verifier.calls):
+            self.assertNotIn("clinical_profile.condition_records", calls[0][0][0].content)
+            self.assertNotIn("cancer_history.treatment_records", calls[0][0][0].content)
+        self.assertEqual([r.value["binding_path"] for r in self.records()], [medication.binding_path])
+
+    def test_clarification_retry_keeps_only_the_selected_binding_pending(self):
+        reply = "I received Doxorubicin."
+        record = treatment_record(reply)
+        self.verifier.check_ids += ("binding_fit",)
+        with patch("maya.framework.memory.ontology.model_call") as call:
+            call.return_value.invoke.return_value = MemoryBindingSelection(binding_paths=[record.binding_path])
+            self.extractor.error = TimeoutError("injected")
+            self.service.schedule(user_id="user-1", thread_id="thread", source_message_id="reply",
+                                  source_text=reply, model_ids=["clinical_profile"], clarification_question="Which treatment?")
+            self.assertEqual(self.pending()[0].value["selected_model_ids"], ["cancer_history"])
+            self.assertEqual(self.store.search(self.service.pending_namespace("user-1")), [])
+            self.extractor.error = None
+            self.extractor.responses.append([record])
+            self.service.load_context(user_id="user-1", agent_id="health_rag", model_ids=["cancer_history"])
+            self.assertEqual(call.return_value.invoke.call_count, 1)
+        self.assertEqual(self.pending(), [])
+        self.assertEqual(len(self.records()), 1)
+
+    def test_clarification_rejects_no_match_wrong_kind_and_assistant_only_evidence(self):
+        self.verifier.check_ids += ("binding_fit",)
+        reply = "I finished the course."
+        question = "Did you receive Doxorubicin chemotherapy?"
+        for scenario in ("no_match", "wrong_kind", "assistant_evidence"):
+            with self.subTest(scenario=scenario), patch("maya.framework.memory.ontology.model_call") as call:
+                record = treatment_record(question if scenario == "assistant_evidence" else reply)
+                paths = ["unknown.binding"] if scenario == "no_match" else [record.binding_path]
+                call.return_value.invoke.return_value = MemoryBindingSelection(binding_paths=paths)
+                if scenario != "no_match":
+                    self.extractor.responses.append([record])
+                self.verifier.failed_checks = {"binding_fit"} if scenario == "wrong_kind" else set()
+                self.service.schedule(user_id="user-1", thread_id="thread", source_message_id=scenario,
+                                      source_text=reply, model_ids=["clinical_profile"], clarification_question=question)
+                self.assertEqual(self.records(), [])
+                self.assertEqual(self.pending(), [])
+                if scenario == "no_match":
+                    self.assertEqual(self.extractor.calls, [])
+
     def test_legacy_raw_jobs_are_not_replayed(self):
         evidence = "I take Bisoprolol 2.5 mg."
         self.store.put(self.service.pending_namespace("user-1"), "legacy-job", {
@@ -226,11 +311,79 @@ class OntologyMemoryServiceTests(unittest.TestCase):
         self.assertEqual(json.loads(messages[1].content)["source_message"]["text"], evidence)
         self.assertEqual(config["configurable"]["user_id"], "user-1")
 
+    def test_scoped_recall_uses_available_paths_and_loads_only_selected_values(self):
+        source = "I had Doxorubicin chemotherapy. I take Bisoprolol."
+        treatment = treatment_record("I had Doxorubicin chemotherapy.")
+        medication = medication_record("I take Bisoprolol.", dose=None)
+        self.extractor.responses.append([treatment, medication])
+        self.schedule(source, ["clinical_profile", "cancer_history"])
+        with patch("maya.framework.memory.ontology.model_call") as call:
+            selector = call.return_value.invoke
+            selector.return_value = MemoryBindingSelection(binding_paths=[treatment.binding_path, "unknown"])
+            paths = self.service.select_read_bindings("user-1", "What about my previous treatment?", {})
+            self.assertEqual(paths, [treatment.binding_path])
+            prompt = selector.call_args.args[0][0].content
+            self.assertIn(treatment.binding_path, prompt)
+            self.assertIn(medication.binding_path, prompt)
+            self.assertNotIn("clinical_profile.condition_records", prompt)
+            self.assertNotIn("Doxorubicin", prompt)
+            self.assertNotIn("Bisoprolol", prompt)
+            self.assertEqual(self.service.select_read_bindings("user-2", "What about my treatment?", {}), [])
+            self.assertEqual(selector.call_count, 1)
+        full, memory = self.service.load_context(user_id="user-1", agent_id="health_rag",
+                                                model_ids=["clinical_profile"], read_paths=paths)
+        self.assertNotIn("[cancer_history]", full)
+        self.assertIn(treatment.binding_path, full)
+        self.assertIn("Doxorubicin", memory)
+        self.assertNotIn("Bisoprolol", full)
+        _, memory = self.service.load_context(user_id="user-1", agent_id="health_rag",
+                                             model_ids=["clinical_profile"], read_paths=[])
+        self.assertEqual(memory, "")
+
+    def test_field_repair_requires_schema_evidence_and_reverification(self):
+        record = medication_record("I take Bisoprolol twice daily.", dose=None)
+        invoke = self.verifier.invoke
+        suggestion = AbsentPropertyCheck(property_name="frequency", finding="fixture", value_json='"twice daily"', evidence_text="twice daily")
+        for name, changes, expected_calls, saved in (
+            ("verified", {}, 2, True), ("rejected_on_recheck", {}, 2, False),
+            ("wrong_type", {"value_json": "3"}, 1, False), ("absent_quote", {"evidence_text": "weekly"}, 1, False),
+
+        ):
+            with self.subTest(name=name):
+                self.verifier.calls.clear()
+                def audit(messages, config):
+                    result = invoke(messages, config)
+                    decision = result.decisions[0]
+                    if len(self.verifier.calls) == 1:
+                        decision.absent_property_checks = [
+                            suggestion.model_copy(update=changes) if f.property_name == "frequency" else f
+                            for f in decision.absent_property_checks
+                        ]
+                    elif name == "rejected_on_recheck":
+                        next(v for v in decision.property_checks if v.property_name == "frequency").explicitly_supported = False
+                    return result
+                with patch.object(self.verifier, "invoke", side_effect=audit):
+                    verified = self.service._verified_records(records=[record], source_text=record.evidence_text,
+                        source_message_id="fixture", model_ids=["clinical_profile"], config={})
+                self.assertEqual(len(self.verifier.calls), expected_calls)
+                self.assertEqual(verified[0].properties.get("frequency"), "twice daily" if saved else None)
+
+    def test_malformed_extraction_retries_once_before_verifying_or_writing(self):
+        text = "I take Bisoprolol."
+        record = medication_record(text, dose=None)
+        error = MultipleStructuredOutputsError(["record", "record"], AIMessage(content=""))
+        good = OntologyMemoryExtraction(should_write=True, records=[record])
+        with patch.object(self.extractor, "invoke", side_effect=[error, good]) as invoke:
+            self.schedule(text, ["clinical_profile"])
+        self.assertEqual(invoke.call_count, 2)
+        self.assertEqual(len(self.verifier.calls), 1)
+        self.assertEqual([r.value["record"]["properties"] for r in self.records()], [record.properties])
+
     def test_verification_retries_only_incomplete_records(self):
         records = [medication_record("I take Bisoprolol.", dose=None),
                    treatment_record("I had Doxorubicin chemotherapy.")]
         invoke = self.verifier.invoke
-        for omission in ("record", "rule", "property", "duplicate"):
+        for omission in ("record", "rule", "property", "absent_field", "duplicate"):
             with self.subTest(omission=omission):
                 self.verifier.calls.clear()
 
@@ -243,6 +396,8 @@ class OntologyMemoryServiceTests(unittest.TestCase):
                             result.decisions[-1].checks.pop()
                         elif omission == "property":
                             result.decisions[-1].property_checks.pop()
+                        elif omission == "absent_field":
+                            result.decisions[-1].absent_property_checks.pop()
                         else:
                             result.decisions.append(result.decisions[-1])
                     return result

@@ -349,7 +349,12 @@ class HealthRagHandle:
         )
         try:
             chain = prompt | model_call(model, DisambiguationDecision, strict=True)
-            inputs = {"instructions": self.config.prompts.assessment, "question": question,
+            instructions = self.config.prompts.assessment
+            if self.ontology_entity_ids:
+                instructions += ("\nFor ontology_rule_checks use exactly these disambiguation entity IDs. "
+                                 "Other ontology models and procedures provide context only. Allowed IDs: "
+                                 + json.dumps(sorted(self.ontology_entity_ids)))
+            inputs = {"instructions": instructions, "question": question,
                       "conversation_context": conversation_context, "ontology": combined_ontology,
                       "allow_biomarker_lookup": allow_biomarker_lookup}
             # One structural repair is allowed; a failed repair never authorizes an answer.
@@ -362,15 +367,17 @@ class HealthRagHandle:
                     ):
                         raise ValueError("An unsatisfied ontology rule must name its missing requirement.")
                     if self.ontology_entity_ids and not decision.urgent_safety_bypass:
-                        if {check.entity_id for check in decision.ontology_rule_checks} != self.ontology_entity_ids or any(
-                            check.rule_index < 1 for check in decision.ontology_rule_checks
-                        ):
-                            raise ValueError("Assessment must check every supplied ontology node using its exact ID.")
+                        received = {check.entity_id for check in decision.ontology_rule_checks}
+                        if received != self.ontology_entity_ids:
+                            raise ValueError(f"Missing checklist IDs: {sorted(self.ontology_entity_ids - received)}. "
+                                             f"Remove unexpected IDs: {sorted(received - self.ontology_entity_ids)}.")
+                        if any(check.rule_index < 1 for check in decision.ontology_rule_checks):
+                            raise ValueError("Rule indices start at one for each entity.")
                         for entity_id in {check.entity_id for check in decision.ontology_rule_checks}:
                             if count := self.ontology_rule_counts.get(entity_id):
                                 indices = [check.rule_index for check in decision.ontology_rule_checks if check.entity_id == entity_id]
                                 if sorted(indices) != list(range(1, count + 1)):
-                                    raise ValueError("Assessment skipped or duplicated rules in a supplied ontology node.")
+                                    raise ValueError(f"{entity_id} requires indices 1 through {count} exactly once; received {indices}.")
                     break
                 except ValueError as error:
                     if repair:

@@ -38,7 +38,7 @@
           "required": ["treatment_name"],
           "properties": {
             "treatment_name": {"type": "string", "minLength": 1, "description": "Treatment explicitly identified in the source assertion."},
-            "treatment_type": {"type": "string", "minLength": 1, "description": "Capture only a treatment type explicitly stated in the source assertion."},
+            "treatment_type": {"type": "string", "minLength": 1, "description": "The explicitly named treatment modality or treatment category. If the speaker names a modality and describes a particular intervention as part of it, record the modality here in the speaker’s words, alongside the intervention name. Leave absent when only the intervention is named. Never derive the category from clinical knowledge."},
             "treatment_period": {"type": "string", "minLength": 1, "description": "Capture only a treatment period explicitly stated in the source assertion."},
             "status": {"type": "string", "minLength": 1, "description": "Capture only treatment status explicitly stated in the source assertion; do not infer current or completed status."}
           }
