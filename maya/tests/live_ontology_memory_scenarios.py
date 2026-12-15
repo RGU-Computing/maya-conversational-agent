@@ -82,6 +82,13 @@ SCENARIOS = (
         },
     ),
     Scenario(
+        "explicit_medication_purpose",
+        "I take Bisoprolol for hypertension.",
+        ("clinical_profile",),
+        ("clinical_profile.medication_records",),
+        {"clinical_profile.medication_records": {"medication_name": "Bisoprolol", "prescribed_for": "hypertension"}},
+    ),
+    Scenario(
         "indirect_first_person",
         "My GP put me on Ramipril 5 mg each morning.",
         ("clinical_profile",),

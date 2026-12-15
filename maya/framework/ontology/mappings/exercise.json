@@ -21,13 +21,13 @@
     }
   ],
   "memory_bindings": [
-    {"path": "exercise.plans", "node": "exercise_plan", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
     {"path": "exercise.planned_sessions", "node": "planned_exercise_session", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
     {"path": "exercise.performed_sessions", "node": "performed_exercise_session", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"},
     {"path": "exercise.adherence_assessments", "node": "exercise_adherence_assessment", "cardinality": "many", "temporal": true, "provenance_required": true, "status": "draft"}
   ],
   "aliases": [],
   "review_notes": [
+    "Proposed binding exercise.plans (many, temporal, provenance required) awaits an ontology target. iCARE Onto 1.0.0 does not define exercise_plan.",
     "The direction of realises is visually interpreted as PerformedExerciseSession realises PlannedExerciseSession; confirm with ontology author.",
     "The modality list is explicitly labelled subclasses OR instances, so later runtime code should not assume class-only taxonomy."
   ]

@@ -7,9 +7,9 @@ selects enabled modules and supplies runtime policy. See [the update workflow](.
 ## Design Rules
 
 - Use stable snake_case IDs for nodes, relations, procedures, and memory paths.
-- Preserve the visual label from the screenshot in `label`.
+- Read labels and definitions from the versioned ontology export.
 - Do not encode label changes as new concepts unless the meaning changed.
-- If a future screenshot renames a concept, keep the stable ID and add an alias.
+- Preserve the term ID when only its label or definition changes.
 - Mark unclear arrows, directions, and taxonomy groups with `confidence`.
 - Keep memory bindings as draft placeholders until the memory layer is designed.
 - Activate a memory binding only after its capture fields and update policy are
@@ -20,13 +20,13 @@ selects enabled modules and supplies runtime policy. See [the update workflow](.
 
 - `model_id`: Stable model identifier.
 - `title`: Human-readable model name.
-- `version`: Draft version of this translation.
-- `status`: Current translation status.
-- `source`: Screenshot provenance.
+- `version`: Ontology model version.
+- `status`: Ontology model status.
+- `source`: Source ontology and module provenance.
 - `model_kinds`: Intended future uses, such as `data_schema`,
   `guidance_policy`, or `procedure_candidate`.
-- `nodes`: Concepts/classes/instances visible in the screenshot.
-- `relations`: Directed object-property style relations.
+- `nodes`: Classes and individuals with source labels and descriptions.
+- `relations`: Directed object properties with source and target IDs and descriptions.
 - `taxonomy_groups`: Subclass or instance lists shown as grouped boxes or
   inheritance arrows.
 - `agent_contracts`: Draft notes on which agents may need this model.
@@ -57,7 +57,7 @@ An active memory binding adds a `capture` object:
 - `relation_mappings`: Property-to-relation mappings for fields represented by
   the ontology.
 - `extension_fields`: Explicit application-memory properties not yet represented
-  by screenshot relations.
+  by mapped relations.
 - `identity_fields`: Properties used to build a stable upsert key. Leave this
   empty for event bindings that require a source-message-specific key.
 - `update_mode`: `upsert`, `append_event`, or `supersede`.

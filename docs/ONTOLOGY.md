@@ -13,13 +13,15 @@ ontology.
 
 ## Updating the shared ontology
 
-The ontology maintainer owns `maya/framework/ontology/spec/`. The checked-in baseline is the ten screenshot translations. For a formal iCARE release replace the **contents** of `spec/` with the partner's `ontology-models/` bundle (manifest, module JSON and ontology index). Include the applicable licence and notices when distributing the export. The registry verifies the released file hashes, bundle ID, and consistency between the terms and index. Use the complete export, including modules MAYA has not enabled.
+The ontology maintainer owns `maya/framework/ontology/spec/`. It contains the iCARE Onto 1.0.0 partner export. To update, replace its JSON files with the complete regenerated `ontology-models/` bundle (manifest, module JSON and ontology index), including modules MAYA has not enabled. Keep the applicable licence and notices alongside the bundle in `icareonto-notices/`. The partner verifier requires an exact inventory under `spec/`. The registry verifies the released file hashes, bundle ID, and consistency between the terms and index.
 
 The MAYA team owns `mappings/manifest.json` (ordered enabled IDs, agent defaults, dependencies and memory policy) and `mappings/<model_id>.json` (contracts, procedures, memory bindings, expected target classes for writable relations, aliases and review notes). The registry joins the two inputs by ID in memory on startup. A new spec module needs an explicit mapping and manifest entry before MAYA can use it. A new term in an existing module can affect rendered prompts. Changing a memory schema or identity field needs a separate record-compatibility review.
 
 Open a PR against the branch used for deployment. Run `python -m maya.framework.ontology.check` locally. The **Ontology compatibility** workflow uses the same startup validation, runs offline runtime tests, and attaches a diff of the ontology, datatypes, policies, rendered prompts and writable bindings against the PR base. The hosted test report lists skips that require UCLM’s separately supplied libfhir wheel. Run the full offline acceptance suite with that wheel installed to cover those checks. Review the diff for changes in meaning even when the checks pass. To enforce the checks, a repository administrator can require **Validate ontology and agent mappings** and **Test ontology conversations and memory** in the target branch's rules. After merge, deploy the reviewed commit and restart MAYA.
 
-The first 1.0.0 handoff still needs decisions on the draft bindings `exercise.plans` and `knowledge.recommendation_reviews`. Resolve those in the adoption PR with the ontology owner. The split itself preserves the baseline and the three active capture contracts.
+Agents receive the class and relationship definitions supplied in their selected modules, including configured defaults and dependencies. Routing uses titles, agent usage guidance and an optional module description when supplied by the exporter. The 1.0.0 export supplies term descriptions only. The memory selector reads the bound class definition to identify the relevant record type. Extraction and verification use the selected capture contracts and the participant’s statement. A revised definition takes effect after updating the bundle and restarting.
+
+The former draft bindings `exercise.plans` and `knowledge.recommendation_reviews` are documented in the respective mapping review notes until the ontology owner identifies suitable targets. The three active capture contracts retain their existing storage fields and identity rules.
 
 ## Auxiliary clarification policy
 
@@ -28,8 +30,10 @@ The first 1.0.0 handoff still needs decisions on the draft bindings `exercise.pl
 that loader. HealthRAG receives all rules; the route guard retains its existing
 compact view. The JSON, rule IDs, numbering and rendered prompt text are unchanged.
 
-HealthRAG combines these clarification rules with relevant main-ontology context,
-participant memory, dialogue and available observations. The policy does not
+HealthRAG combines these clarification rules with the selected procedures and agent guidance,
+verified participant records, dialogue and available observations. The answer model receives
+the selected term definitions. The search rewriter receives the records, dialogue and
+observations so an example mentioned in a definition cannot enter its prompt as patient history. The policy does not
 define partner model IDs or memory bindings and is never registered as a main
 ontology model. Keep it in the application delivery because those flows depend on
 it, while identifying it separately from the partner ontology deliverable.

@@ -79,6 +79,7 @@ class RetrievalQueryTests(unittest.TestCase):
         }, None)
         self.assertEqual(model.calls, 1)
         self.assertIn(memory, model.prompts[0])
+        self.assertNotIn('Applicable ontology context:', model.prompts[0])
         self.assertIn('doxorubicin', retriever.queries[0])
         self.assertEqual(update['retrieval_query'], retriever.queries[0])
 

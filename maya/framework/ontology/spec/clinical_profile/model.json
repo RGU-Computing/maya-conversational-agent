@@ -1,50 +1,622 @@
 {
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
   "model_id": "clinical_profile",
-  "title": "Clinical Profile",
-  "version": "0.1.0-draft",
-  "status": "draft_screenshot_translation",
-  "source": {
-    "type": "screenshot",
-    "path": "maya/models_screenshots/clinical_profile.png",
-    "extracted_at": "2026-07-08"
-  },
+  "model_kinds": [
+    "data_schema"
+  ],
   "nodes": [
-    {"id": "person", "label": "Person", "kind": "entity"},
-    {"id": "cancer_survivor_role", "label": "CancerSurvivorRole", "kind": "entity"},
-    {"id": "clinical_profile", "label": "ClinicalProfile", "kind": "entity"},
-    {"id": "clinical_record", "label": "ClinicalRecord", "kind": "entity"},
-    {"id": "medication_record", "label": "MedicationRecord", "kind": "entity"},
-    {"id": "medication", "label": "Medication", "kind": "entity"},
-    {"id": "clinical_condition_record", "label": "ClinicalConditionRecord", "kind": "entity"},
-    {"id": "clinical_condition", "label": "ClinicalCondition", "kind": "entity"},
-    {"id": "cardiovascular_condition", "label": "CardiovascularCondition", "kind": "entity"},
-    {"id": "metabolic_condition", "label": "MetabolicCondition", "kind": "entity"},
-    {"id": "psychosocial_condition", "label": "PsychosocialCondition", "kind": "entity"},
-    {"id": "late_effect_condition", "label": "LateEffectCondition", "kind": "entity"},
-    {"id": "severity", "label": "Severity", "kind": "entity"},
-    {"id": "clinical_status", "label": "ClinicalStatus", "kind": "entity"},
-    {"id": "clinical_assessment_record", "label": "ClinicalAssessmentRecord", "kind": "entity"},
-    {"id": "clinical_assessment", "label": "ClinicalAssessment", "kind": "entity"},
-    {"id": "measurement_event", "label": "MeasurementEvent", "kind": "entity"},
-    {"id": "timepoint", "label": "Timepoint", "kind": "entity"},
-    {"id": "data_source", "label": "DataSource", "kind": "entity"}
+    {
+      "description": "A clinical-status value indicating active status.",
+      "id": "active_clinical_status",
+      "kind": "entity",
+      "label": "Active clinical status"
+    },
+    {
+      "description": "A medication-status value indicating active status.",
+      "id": "active_medication_status",
+      "kind": "entity",
+      "label": "Active medication status"
+    },
+    {
+      "description": "An occurrence that realises or documents the execution of a planned activity, service interaction, assessment, session, or measurement.",
+      "id": "activity_execution",
+      "kind": "entity",
+      "label": "Activity Execution"
+    },
+    {
+      "description": "A clinical condition affecting the heart or vascular system, including hypertension, cardiomyopathy, arrhythmia, heart failure, or other cardiovascular late effects.",
+      "id": "cardiovascular_condition",
+      "kind": "entity",
+      "label": "Cardiovascular Condition"
+    },
+    {
+      "description": "An assessment activity used to evaluate clinical status, late-effect risk, symptoms, function, monitoring results, or care needs.",
+      "id": "clinical_assessment",
+      "kind": "entity",
+      "label": "Clinical Assessment"
+    },
+    {
+      "description": "A clinical record documenting an assessment performed to evaluate symptoms, conditions, risk, function, late effects, or need for follow-up.",
+      "id": "clinical_assessment_record",
+      "kind": "entity",
+      "label": "Clinical Assessment Record"
+    },
+    {
+      "description": "A clinical, psychosocial, metabolic, cardiovascular, or late-effect condition.",
+      "id": "clinical_condition",
+      "kind": "entity",
+      "label": "Clinical Condition"
+    },
+    {
+      "description": "A clinical record documenting the presence, absence, history, severity, status, or monitoring state of a clinical condition.",
+      "id": "clinical_condition_record",
+      "kind": "entity",
+      "label": "Clinical Condition Record"
+    },
+    {
+      "description": "A clinically meaningful finding that may indicate status, risk, abnormality, progression, or need for follow-up.",
+      "id": "clinical_finding",
+      "kind": "entity",
+      "label": "Clinical Finding"
+    },
+    {
+      "description": "A record documenting a clinical finding derived from examination, interpretation, measurements, imaging, or assessment.",
+      "id": "clinical_finding_record",
+      "kind": "entity",
+      "label": "Clinical Finding Record"
+    },
+    {
+      "description": "A clinical interpretation or summary derived from records, observations, assessments, or measurements.",
+      "id": "clinical_interpretation",
+      "kind": "entity",
+      "label": "Clinical Interpretation"
+    },
+    {
+      "description": "Longitudinal clinical profile grouping clinical records for conditions, medication, assessments, status and source provenance.",
+      "id": "clinical_profile",
+      "kind": "entity",
+      "label": "Clinical Profile"
+    },
+    {
+      "description": "A dated clinical statement or record about a person's health status, medication, condition, symptom, assessment, or care-relevant finding.",
+      "id": "clinical_record",
+      "kind": "entity",
+      "label": "Clinical Record"
+    },
+    {
+      "description": "A controlled concept representing the degree of intensity, seriousness or clinical impact of a symptom, condition or finding, such as mild, moderate or severe.",
+      "id": "clinical_severity_level",
+      "kind": "entity",
+      "label": "Clinical Severity Level"
+    },
+    {
+      "description": "A controlled concept representing the current state of a clinical condition or clinical record, such as active, resolved, suspected, in remission or historical.",
+      "id": "clinical_status",
+      "kind": "entity",
+      "label": "Clinical Status"
+    },
+    {
+      "description": "A medication-status value indicating completed status.",
+      "id": "completed_medication_status",
+      "kind": "entity",
+      "label": "Completed medication status"
+    },
+    {
+      "description": "A source from which a record, measurement, or contextual statement is obtained, such as a device, clinical record, questionnaire, self-report, or service.",
+      "id": "data_source",
+      "kind": "entity",
+      "label": "Data Source"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "A clinical-status value indicating historical status.",
+      "id": "historical_clinical_status",
+      "kind": "entity",
+      "label": "Historical clinical status"
+    },
+    {
+      "description": "A medication-status value indicating historical status.",
+      "id": "historical_medication_status",
+      "kind": "entity",
+      "label": "Historical medication status"
+    },
+    {
+      "description": "Event in which a physiological, behavioural, psychological, performance, engagement or reported parameter is measured.",
+      "id": "measurement_event",
+      "kind": "entity",
+      "label": "Measurement Event"
+    },
+    {
+      "description": "A medicinal product, drug, or therapeutic substance used for treatment, prevention, symptom control, or risk-factor management.",
+      "id": "medication",
+      "kind": "entity",
+      "label": "Medication"
+    },
+    {
+      "description": "A structured representation of medication dose amount, unit, frequency, or dosing instruction.",
+      "id": "medication_dose",
+      "kind": "entity",
+      "label": "Medication Dose"
+    },
+    {
+      "description": "A clinical record describing a medication a person is taking, has taken, or has been prescribed, including indication, timing, status, and dose where available.",
+      "id": "medication_record",
+      "kind": "entity",
+      "label": "Medication Record"
+    },
+    {
+      "description": "A controlled concept representing the current state of a medication prescription or use, such as planned, active, paused, stopped or completed.",
+      "id": "medication_status",
+      "kind": "entity",
+      "label": "Medication Status"
+    },
+    {
+      "description": "A clinical condition involving metabolic risk or dysfunction, such as diabetes, dyslipidaemia, obesity, insulin resistance, or metabolic syndrome.",
+      "id": "metabolic_condition",
+      "kind": "entity",
+      "label": "Metabolic Condition"
+    },
+    {
+      "description": "A clinical-severity level indicating mild clinical severity.",
+      "id": "mild_severity",
+      "kind": "entity",
+      "label": "Mild severity"
+    },
+    {
+      "description": "A clinical-severity level indicating moderate clinical severity.",
+      "id": "moderate_severity",
+      "kind": "entity",
+      "label": "Moderate severity"
+    },
+    {
+      "description": "A medication-status value indicating paused status.",
+      "id": "paused_medication_status",
+      "kind": "entity",
+      "label": "Paused medication status"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "A medication-status value indicating planned status.",
+      "id": "planned_medication_status",
+      "kind": "entity",
+      "label": "Planned medication status"
+    },
+    {
+      "description": "A condition or concern affecting psychological, emotional, social, or quality-of-life status.",
+      "id": "psychosocial_condition",
+      "kind": "entity",
+      "label": "Psychosocial Condition"
+    },
+    {
+      "description": "A clinical-status value indicating remission status.",
+      "id": "remission_clinical_status",
+      "kind": "entity",
+      "label": "Remission clinical status"
+    },
+    {
+      "description": "A clinical-status value indicating resolved status.",
+      "id": "resolved_clinical_status",
+      "kind": "entity",
+      "label": "Resolved clinical status"
+    },
+    {
+      "description": "A clinical-severity level indicating severe clinical severity.",
+      "id": "severe_severity",
+      "kind": "entity",
+      "label": "Severe severity"
+    },
+    {
+      "description": "A value or category describing the intensity, seriousness, grade, or clinical impact of a condition, symptom, finding, or adverse effect.",
+      "id": "severity",
+      "kind": "entity",
+      "label": "Severity"
+    },
+    {
+      "description": "A medication-status value indicating stopped status.",
+      "id": "stopped_medication_status",
+      "kind": "entity",
+      "label": "Stopped medication status"
+    },
+    {
+      "description": "A clinical-status value indicating suspected status.",
+      "id": "suspected_clinical_status",
+      "kind": "entity",
+      "label": "Suspected clinical status"
+    },
+    {
+      "description": "A subjective or observed health complaint relevant to monitoring, triage, assessment, or late-effect management.",
+      "id": "symptom",
+      "kind": "entity",
+      "label": "Symptom"
+    },
+    {
+      "description": "A clinical record documenting a symptom reported by a person or observed during care.",
+      "id": "symptom_record",
+      "kind": "entity",
+      "label": "Symptom Record"
+    },
+    {
+      "description": "A general temporal entity used to group instants and intervals.",
+      "id": "temporal_entity",
+      "kind": "entity",
+      "label": "Temporal Entity"
+    },
+    {
+      "description": "A temporal interval with duration or start and end bounds, used for treatment periods, schedule validity, and risk-profile validity.",
+      "id": "time_interval",
+      "kind": "entity",
+      "label": "Time Interval"
+    },
+    {
+      "description": "A temporal point or instant used to timestamp records, events, assessments, schedules, and model executions.",
+      "id": "timepoint",
+      "kind": "entity",
+      "label": "Timepoint"
+    },
+    {
+      "description": "A condition attributed to, associated with, or monitored because of prior cancer treatment exposure.",
+      "id": "treatment_related_condition",
+      "kind": "entity",
+      "label": "Treatment Related Condition"
+    },
+    {
+      "description": "A clinical-severity level indicating unknown clinical severity.",
+      "id": "unknown_severity",
+      "kind": "entity",
+      "label": "Unknown severity"
+    }
   ],
+  "procedure_contracts": [],
   "relations": [
-    {"id": "person_has_role", "label": "hasRole", "from": "person", "to": "cancer_survivor_role", "kind": "object_property", "confidence": "high"},
-    {"id": "person_has_clinical_profile", "label": "hasClinicalProfile", "from": "person", "to": "clinical_profile", "kind": "object_property", "confidence": "high"},
-    {"id": "clinical_profile_includes_condition_record", "label": "includesConditionRecord", "from": "clinical_profile", "to": "clinical_record", "kind": "object_property", "confidence": "medium"},
-    {"id": "clinical_record_recorded_at", "label": "recordedAt", "from": "clinical_record", "to": "timepoint", "kind": "object_property", "confidence": "high"},
-    {"id": "clinical_record_has_source", "label": "hasSource", "from": "clinical_record", "to": "data_source", "kind": "object_property", "confidence": "high"},
-    {"id": "medication_record_records_medication", "label": "recordsMedication", "from": "medication_record", "to": "medication", "kind": "object_property", "confidence": "high"},
-    {"id": "medication_record_prescribed_for", "label": "prescribedFor", "from": "medication_record", "to": "clinical_condition", "kind": "object_property", "confidence": "high"},
-    {"id": "clinical_condition_record_records_condition", "label": "recordsCondition", "from": "clinical_condition_record", "to": "clinical_condition", "kind": "object_property", "confidence": "high"},
-    {"id": "clinical_condition_record_has_severity", "label": "hasSeverity", "from": "clinical_condition_record", "to": "severity", "kind": "object_property", "confidence": "high"},
-    {"id": "clinical_condition_record_has_clinical_status", "label": "hasClinicalStatus", "from": "clinical_condition_record", "to": "clinical_status", "kind": "object_property", "confidence": "high"},
-    {"id": "clinical_assessment_record_records_assessment", "label": "recordsAssessment", "from": "clinical_assessment_record", "to": "clinical_assessment", "kind": "object_property", "confidence": "high"},
-    {"id": "clinical_assessment_uses_measurement", "label": "usesMeasurement", "from": "clinical_assessment", "to": "measurement_event", "kind": "object_property", "confidence": "high"}
+    {
+      "confidence": "high",
+      "description": "Relates an assessment to its interpretation or summary.",
+      "from": "clinical_assessment",
+      "id": "assessment_has_interpretation",
+      "kind": "object_property",
+      "label": "has interpretation",
+      "to": "clinical_interpretation"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Clinical Assessment Record to Clinical Assessment.",
+      "from": "clinical_assessment_record",
+      "id": "clinical_assessment_record_records_assessment",
+      "kind": "object_property",
+      "label": "records assessment",
+      "to": "clinical_assessment"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Clinical Assessment to Measurement Event.",
+      "from": "clinical_assessment",
+      "id": "clinical_assessment_uses_measurement",
+      "kind": "object_property",
+      "label": "uses measurement",
+      "to": "measurement_event"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Clinical Condition Record to Clinical Status.",
+      "from": "clinical_condition_record",
+      "id": "clinical_condition_record_has_clinical_status",
+      "kind": "object_property",
+      "label": "has clinical status",
+      "to": "clinical_status"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Clinical Condition Record to Severity.",
+      "from": "clinical_condition_record",
+      "id": "clinical_condition_record_has_severity",
+      "kind": "object_property",
+      "label": "has severity",
+      "to": "severity"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Clinical Condition Record to Clinical Condition.",
+      "from": "clinical_condition_record",
+      "id": "clinical_condition_record_records_condition",
+      "kind": "object_property",
+      "label": "records condition",
+      "to": "clinical_condition"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a clinical profile to an overall current clinical status summary.",
+      "from": "clinical_profile",
+      "id": "clinical_profile_has_current_status",
+      "kind": "object_property",
+      "label": "has current status",
+      "to": "clinical_status"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Clinical Profile to Clinical Record.",
+      "from": "clinical_profile",
+      "id": "clinical_profile_includes_condition_record",
+      "kind": "object_property",
+      "label": "includes record",
+      "to": "clinical_record"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Clinical Record to Data Source.",
+      "from": "clinical_record",
+      "id": "clinical_record_has_source",
+      "kind": "object_property",
+      "label": "has source",
+      "to": "data_source"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Clinical Record to Timepoint.",
+      "from": "clinical_record",
+      "id": "clinical_record_recorded_at",
+      "kind": "object_property",
+      "label": "recorded at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a condition record to the time the condition began or was first observed.",
+      "from": "clinical_condition_record",
+      "id": "condition_record_has_onset",
+      "kind": "object_property",
+      "label": "record has onset",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a condition record to the time the condition resolved, if known.",
+      "from": "clinical_condition_record",
+      "id": "condition_record_resolved_at",
+      "kind": "object_property",
+      "label": "record resolved at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a condition record to the interval during which the condition status applies.",
+      "from": "clinical_condition_record",
+      "id": "condition_record_valid_during",
+      "kind": "object_property",
+      "label": "record valid during",
+      "to": "time_interval"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a clinical finding to supporting measurement evidence.",
+      "from": "clinical_finding",
+      "id": "finding_derived_from_measurement",
+      "kind": "object_property",
+      "label": "derived from measurement",
+      "to": "measurement_event"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a finding record to the clinical finding being documented.",
+      "from": "clinical_finding_record",
+      "id": "finding_record_records_finding",
+      "kind": "object_property",
+      "label": "records finding",
+      "to": "clinical_finding"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a medication record to dose information.",
+      "from": "medication_record",
+      "id": "medication_record_has_dose",
+      "kind": "object_property",
+      "label": "record has dose",
+      "to": "medication_dose"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a medication record to its current or recorded medication status.",
+      "from": "medication_record",
+      "id": "medication_record_has_status",
+      "kind": "object_property",
+      "label": "record has status",
+      "to": "medication_status"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Medication Record to Clinical Condition.",
+      "from": "medication_record",
+      "id": "medication_record_prescribed_for",
+      "kind": "object_property",
+      "label": "prescribed for",
+      "to": "clinical_condition"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Medication Record to Medication.",
+      "from": "medication_record",
+      "id": "medication_record_records_medication",
+      "kind": "object_property",
+      "label": "records medication",
+      "to": "medication"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Person to Clinical Profile.",
+      "from": "person",
+      "id": "person_has_clinical_profile",
+      "kind": "object_property",
+      "label": "has clinical profile",
+      "to": "clinical_profile"
+    },
+    {
+      "confidence": "high",
+      "description": "Records the severity level, category or grade.",
+      "from": "severity",
+      "id": "severity_has_severity_level",
+      "kind": "object_property",
+      "label": "has severity level",
+      "to": "clinical_severity_level"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a symptom record to its severity.",
+      "from": "symptom_record",
+      "id": "symptom_record_has_severity",
+      "kind": "object_property",
+      "label": "has severity",
+      "to": "severity"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a symptom record to the symptom being documented.",
+      "from": "symptom_record",
+      "id": "symptom_record_records_symptom",
+      "kind": "object_property",
+      "label": "records symptom",
+      "to": "symptom"
+    }
   ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/clinical-profile",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
   "taxonomy_groups": [
-    {"id": "clinical_record_subclasses", "parent": "clinical_record", "members": ["medication_record", "clinical_condition_record", "clinical_assessment_record"], "interpretation": "subclass", "confidence": "high"},
-    {"id": "clinical_condition_subclasses", "parent": "clinical_condition", "members": ["cardiovascular_condition", "metabolic_condition", "psychosocial_condition", "late_effect_condition"], "interpretation": "subclass", "confidence": "high"}
-  ]
+    {
+      "confidence": "high",
+      "id": "activity_execution_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "clinical_assessment",
+        "measurement_event"
+      ],
+      "parent": "activity_execution"
+    },
+    {
+      "confidence": "high",
+      "id": "clinical_condition_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "cardiovascular_condition",
+        "metabolic_condition",
+        "psychosocial_condition",
+        "treatment_related_condition"
+      ],
+      "parent": "clinical_condition"
+    },
+    {
+      "confidence": "high",
+      "id": "clinical_record_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "clinical_assessment_record",
+        "clinical_condition_record",
+        "clinical_finding_record",
+        "medication_record",
+        "symptom_record"
+      ],
+      "parent": "clinical_record"
+    },
+    {
+      "confidence": "high",
+      "id": "clinical_severity_level_instances",
+      "interpretation": "instance",
+      "members": [
+        "mild_severity",
+        "moderate_severity",
+        "severe_severity",
+        "unknown_severity"
+      ],
+      "parent": "clinical_severity_level"
+    },
+    {
+      "confidence": "high",
+      "id": "clinical_status_instances",
+      "interpretation": "instance",
+      "members": [
+        "active_clinical_status",
+        "historical_clinical_status",
+        "remission_clinical_status",
+        "resolved_clinical_status",
+        "suspected_clinical_status"
+      ],
+      "parent": "clinical_status"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "clinical_severity_level",
+        "clinical_status",
+        "medication_status"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "active_clinical_status",
+        "active_medication_status",
+        "completed_medication_status",
+        "historical_clinical_status",
+        "historical_medication_status",
+        "mild_severity",
+        "moderate_severity",
+        "paused_medication_status",
+        "planned_medication_status",
+        "remission_clinical_status",
+        "resolved_clinical_status",
+        "severe_severity",
+        "stopped_medication_status",
+        "suspected_clinical_status",
+        "unknown_severity"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "medication_status_instances",
+      "interpretation": "instance",
+      "members": [
+        "active_medication_status",
+        "completed_medication_status",
+        "historical_medication_status",
+        "paused_medication_status",
+        "planned_medication_status",
+        "stopped_medication_status"
+      ],
+      "parent": "medication_status"
+    },
+    {
+      "confidence": "high",
+      "id": "temporal_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "time_interval",
+        "timepoint"
+      ],
+      "parent": "temporal_entity"
+    }
+  ],
+  "title": "Clinical Profile",
+  "version": "1.0.0"
 }

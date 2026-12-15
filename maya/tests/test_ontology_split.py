@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from maya.framework.ontology.check import snapshot
+from maya.framework.ontology.check import memory_review, snapshot
 from maya.framework.ontology.registry import OntologyRegistry
 from maya.framework.ontology.specification import STRUCTURE
 
@@ -59,6 +59,47 @@ class SplitOntologyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "new_module.*duplicate node"):
             OntologyRegistry(self.root)
 
+    def test_spec_only_definitions_reach_selected_prompts_after_reload(self):
+        path = "spec/clinical_profile/model.json"
+        def evolve(model):
+            model["description"] = "Scope supplied by the ontology owner."
+            model["nodes"].append({"id": "partner_example", "label": "Partner example",
+                                   "description": "A newly released concept."})
+            model["relations"].append({"id": "partner_edge", "label": "points to",
+                                       "from": "medication_record", "to": "partner_example",
+                                       "description": "A newly released relationship."})
+            node = next(n for n in model["nodes"] if n["id"] == "medication_record")
+            node["description"] = "A revised medication record definition."
+
+        self.edit(path, evolve)
+        registry = OntologyRegistry(self.root)
+        catalog = registry.catalog_for_agent("supervisor")
+        self.assertIn("Scope supplied by the ontology owner.", catalog)
+        self.assertNotIn("A newly released concept.", catalog)
+        for agent in ("supervisor", "health_rag", "phyxio_exercise_agent"):
+            context = registry.render_context(agent, ["clinical_profile"])
+            for description in ("Scope supplied by the ontology owner.", "A newly released concept.",
+                                "A newly released relationship.", "A revised medication record definition."):
+                self.assertIn(description, context)
+        self.assertNotIn("A newly released concept.", registry.render_context("health_rag", ["knowledge_resource"]))
+        self.assertEqual(registry.active_bindings(), self.original.active_bindings())
+        paths = {"clinical_profile.medication_records"}
+        selected = [(mid, b) for mid, b in registry.active_bindings() if b["path"] in paths]
+        choices = registry.binding_catalog(selected)
+        self.assertEqual(set(choices), paths)
+        self.assertIn("A revised medication record definition.", choices["clinical_profile.medication_records"])
+        for build in (registry.memory_instructions, registry.memory_verification_instructions):
+            prompt = build(["clinical_profile"], binding_paths=paths)
+            self.assertNotIn("A revised medication record definition.", prompt)
+            self.assertNotIn("A newly released relationship.", prompt)
+            self.assertNotIn("A newly released concept.", prompt)
+            self.assertNotIn("clinical_profile.condition_records", prompt)
+            self.assertNotIn("A revised medication record definition.", build([]))
+        self.edit(path, lambda m: m["nodes"][-1].update(description="Updated definition after restart."))
+        reloaded = OntologyRegistry(self.root).render_context("health_rag", ["clinical_profile"])
+        self.assertIn("Updated definition after restart.", reloaded)
+        self.assertNotIn("A newly released concept.", reloaded)
+
     def test_mapped_relation_removal_or_reversal_names_affected_binding(self):
         path = "spec/clinical_profile/model.json"
         relation = "medication_record_prescribed_for"
@@ -73,6 +114,46 @@ class SplitOntologyTests(unittest.TestCase):
         self.edit(path, lambda m: m.update(relations=[r for r in m["relations"] if r["id"] != relation]))
         with self.assertRaisesRegex(ValueError, "medication_records.*unknown relations.*prescribed_for"):
             OntologyRegistry(self.root)
+
+    def test_memory_review_finds_connected_changes_without_enabling_new_fields(self):
+        def evolve(model):
+            model["nodes"].extend({"id": key} for key in ("new_detail", "new_kind", "unrelated"))
+            model["relations"].extend([
+                {"id": "incoming", "from": "new_detail", "to": "medication_record"},
+                {"id": "outgoing", "from": "medication_record", "to": "new_detail"},
+                {"id": "other", "from": "new_detail", "to": "unrelated"},
+            ])
+            model["taxonomy_groups"].append({"id": "kinds", "interpretation": "subclass",
+                                             "parent": "medication", "members": ["new_kind"]})
+            next(n for n in model["nodes"] if n["id"] == "medication")["description"] = "Revised meaning"
+            edge = next(e for e in model["relations"] if e["id"] == "medication_record_prescribed_for")
+            edge["description"] = "Revised purpose"
+
+        self.edit("spec/clinical_profile/model.json", evolve)
+        updated = OntologyRegistry(self.root)
+        report = "\n".join(memory_review(self.original, updated))
+        for item in ("--incoming-->", "--outgoing-->", "new connected concept new_detail",
+                     "new connected concept new_kind", "changed definition of medication",
+                     "changed mapped relation medication_record --medication_record_prescribed_for-->"):
+            self.assertIn(item, report)
+        self.assertNotIn("unrelated", report)
+        self.assertNotIn("condition_records", report)
+        self.assertEqual(updated.active_bindings(), self.original.active_bindings())
+        self.assertEqual(memory_review(updated, updated), [])
+
+    def test_new_inherited_relation_is_reviewed_for_each_affected_binding(self):
+        def extend_parent(model):
+            model["relations"].append({"id": "new_link", "from": "clinical_record", "to": "medication"})
+
+        self.edit("spec/clinical_profile/model.json", extend_parent)
+        findings = memory_review(self.original, OntologyRegistry(self.root))
+        self.assertCountEqual([line.split(":")[0] for line in findings if "--new_link-->" in line],
+                              ["clinical_profile.medication_records", "clinical_profile.condition_records"])
+
+    def test_initial_memory_review_lists_only_writable_bindings(self):
+        findings = memory_review(None, self.original)
+        self.assertCountEqual(findings, [f"{b['path']}: review new writable binding"
+                                         for _, b in self.original.active_bindings()])
 
     def test_each_side_rejects_fields_owned_by_the_other(self):
         self.edit("spec/exercise/model.json", lambda m: m.update(agent_contracts={"supervisor": {}}))
@@ -130,6 +211,11 @@ class SplitOntologyTests(unittest.TestCase):
             manifest["files"][name] = hashlib.sha256(encoded).hexdigest()
         (folder / "manifest.json").write_text(json.dumps(manifest))
         self.assertEqual(OntologyRegistry(self.root).index, index)
+        extra = folder / "notes.txt"
+        extra.write_text("Outside the partner bundle")
+        with self.assertRaisesRegex(ValueError, "Unexpected or missing spec files.*notes"):
+            OntologyRegistry(self.root)
+        extra.unlink()
         self.edit("spec/ontology-index.json", lambda i: i["entities"].clear())
         with self.assertRaisesRegex(ValueError, "checksum mismatch.*ontology-index"):
             OntologyRegistry(self.root)

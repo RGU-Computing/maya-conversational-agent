@@ -47,6 +47,17 @@ class OntologyRegistryTests(unittest.TestCase):
             ["clinical_profile"],
         )
 
+    def test_selected_modules_render_their_exported_definitions_for_each_agent(self):
+        for mid, model in self.registry.models.items():
+            for agent in model["agent_contracts"]:
+                with self.subTest(model=mid, agent=agent):
+                    context = self.registry.render_context(agent, [mid])
+                    for selected in self.registry.resolve_model_ids([mid], agent_id=agent):
+                        selected_model = self.registry.models[selected]
+                        for term in (*selected_model["nodes"], *selected_model["relations"]):
+                            if term.get("description"):
+                                self.assertIn(term["description"], context)
+
     def test_disambiguation_policy_is_not_a_partner_model_or_memory_binding(self) -> None:
         policy = load_disambiguation_policy()
         policy_ids = [policy["ontology_name"], *(item["concept_id"] for item in policy["entities"])]

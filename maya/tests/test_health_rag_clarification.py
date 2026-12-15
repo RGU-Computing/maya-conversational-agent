@@ -101,6 +101,9 @@ class HealthRagClarificationTests(unittest.TestCase):
         self.assertEqual(result.clarification_question, "What value?")
         self.assertEqual(model.schemas, [DisambiguationDecision, ClarificationQuestion])
         self.assertIn("Observation lookup allowed: False", model.inputs[0].to_messages()[0].content)
+        assessment = model.inputs[0].to_messages()
+        self.assertNotIn("Lookup completed: no data.", assessment[0].content)
+        self.assertIn("Lookup completed: no data.", assessment[1].content)
 
     def test_unresolved_measurement_does_not_defer_clarification_wording(self):
         from maya.tests.test_biomarkers import request

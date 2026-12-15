@@ -430,15 +430,6 @@ class OntologyMemoryService:
         validator = Draft202012Validator(schema)
         return additions if validator.is_valid({**record.properties, **additions}) else {}
 
-    @staticmethod
-    def _binding_catalog(bindings):
-        catalog = {}
-        for binding in bindings:
-            schema = binding["capture"]["properties_schema"]
-            catalog[binding["path"]] = [schema["properties"][key].get("description") or key
-                                        for key in schema.get("required", [])] or [binding["node"]]
-        return catalog
-
     def select_read_bindings(self, user_id, question, config):
         """Use only available binding descriptions to route a participant's health question."""
         namespace = self.memory_namespace(user_id)
@@ -455,8 +446,8 @@ class OntologyMemoryService:
                           else mid in job.value["selected_model_ids"] for job in pending)
             if waiting or self.store.search(namespace, filter={"type": "ontology_memory_record",
                                                                "binding_path": path}, limit=1):
-                available.append(binding)
-        catalog = self._binding_catalog(available)
+                available.append((mid, binding))
+        catalog = self.registry.binding_catalog(available)
         if not catalog or not question:
             return []
         selection = model_call(self.model, MemoryBindingSelection, strict=True).invoke([
@@ -470,7 +461,7 @@ class OntologyMemoryService:
 
     def _clarification_bindings(self, source_text: str, source_message_id: str,
                                 question_context: dict, config: dict) -> set[str]:
-        catalog = self._binding_catalog(binding for _, binding in self.registry.active_bindings())
+        catalog = self.registry.binding_catalog(self.registry.active_bindings())
         selection = model_call(self.model, MemoryBindingSelection, strict=True).invoke([
             SystemMessage(content="Select the most specific writable binding for each explicit personal "
                           "fact in the user's reply. Use the clarification question only to interpret the "

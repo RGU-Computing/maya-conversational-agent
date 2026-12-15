@@ -29,6 +29,7 @@ def run(selected=()):
     from langgraph.checkpoint.memory import InMemorySaver
     from langgraph.store.memory import InMemoryStore
     from langgraph.types import Command
+    from maya.agents.health_rag.agent import HealthRagHandle
     from maya.framework.memory.ontology import OntologyMemoryService
     from maya.framework.conversation.personalization import SessionConfig
     from maya.framework.supervisor import factory
@@ -52,7 +53,15 @@ def run(selected=()):
 
     def turn(graph, config, value):
         start = monotonic()
-        result = graph.invoke(value, config)
+        assessments = []
+        assess_live = HealthRagHandle.assess_clarification
+        def traced_assessment(handle, *args, **kwargs):
+            decision = assess_live(handle, *args, **kwargs)
+            assessments.append({"lookup_allowed": kwargs["allow_biomarker_lookup"],
+                                "observations": kwargs["biomarker_context"], "decision": decision.model_dump()})
+            return decision
+        with patch.object(HealthRagHandle, "assess_clarification", traced_assessment):
+            result = graph.invoke(value, config)
         message = result["messages"][-1]
         return {
             "seconds": round(monotonic() - start, 2),
@@ -60,6 +69,7 @@ def run(selected=()):
             "answer": message.content if isinstance(message, AIMessage) else "",
             "metadata": message.additional_kwargs,
             "selected_models": result.get("selected_ontology_models", []),
+            "assessments": assessments,
             "memory_update_status": result.get("memory_update_status"),
         }
 
@@ -90,7 +100,9 @@ def run(selected=()):
 
                     def invoke(*args, **kw):
                         nonlocal failed
-                        if fail and not failed:
+                        # Inject the failed write for the reply, independently of when
+                        # the original question's background extraction finishes.
+                        if fail and not failed and "clarification_question" in json.loads(args[0][-1].content):
                             failed = True
                             raise TimeoutError("Injected first-save timeout")
                         return real.invoke(*args, **kw)

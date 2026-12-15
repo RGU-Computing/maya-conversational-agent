@@ -67,6 +67,16 @@ def _load_agents() -> Tuple[List[Any], Dict[str, str]]:
     return agents, descriptions
 
 
+_EXERCISE_REFERENCE = ("For an exercise route quote the exact phrase naming the activity in the request. "
+                       "For a follow-up, copy that phrase from the relevant earlier turn, even when the current "
+                       "turn omits it. Performance alone does not identify an activity. Otherwise return empty.")
+
+
+def _grounded_exercise_reference(reference, dialogue):
+    quote = " ".join(reference.casefold().split())
+    return bool(quote and any(quote in " ".join(str(message.content).casefold().split()) for message in dialogue))
+
+
 class SupervisorRouteDecision(BaseModel):
     """Validated supervisor route decision for the current turn."""
 
@@ -95,6 +105,7 @@ class SupervisorRouteDecision(BaseModel):
         )
     )
     biomarker_request: BiomarkerRequest | None = None
+    exercise_reference: str = Field(default="", description=_EXERCISE_REFERENCE)
     selected_ontology_models: list[str] = Field(
         description="Every relevant model_id from the supplied ontology catalog; use an empty list when none apply."
     )
@@ -106,9 +117,7 @@ class HealthRouteGuardDecision(BaseModel):
     route_type: Literal["direct_answer", "health_rag", "phyxio_exercise_agent"] = Field(
         description="Choose a specialist route for health or exercise requests; otherwise direct_answer."
     )
-    exercise_reference: str = Field(
-        default="", description="For an exercise override, quote exact dialogue text explicitly naming an exercise, routine or exercise operation. Performance alone does not name an activity. Return an empty string if absent or for other routes."
-    )
+    exercise_reference: str = Field(default="", description=_EXERCISE_REFERENCE)
 
 class Memory(BaseModel):
     content: str = Field(
@@ -279,6 +288,8 @@ def build_supervisor(*, biomarker_service=None):
         decision = model_call(model, SupervisorRouteDecision, strict=True).invoke(
             routing_messages, config=config
         )
+        if decision.route_type == "phyxio_exercise_agent" and not _grounded_exercise_reference(decision.exercise_reference, dialogue):
+            decision = decision.model_copy(update={"route_type": "direct_answer", "selected_ontology_models": []})
 
         if (
             isinstance(decision, SupervisorRouteDecision)
@@ -292,13 +303,11 @@ def build_supervisor(*, biomarker_service=None):
                     *dialogue,
                 ], config=config,
             )
-            if health_guard.route_type == "phyxio_exercise_agent" and not (
-                health_guard.exercise_reference.strip()
-                and any(health_guard.exercise_reference in str(message.content) for message in dialogue)
-            ):
-                health_guard = health_guard.model_copy(update={"route_type": "direct_answer"})
-            if isinstance(health_guard, HealthRouteGuardDecision) and health_guard.route_type != "direct_answer":
-                decision = decision.model_copy(update={"route_type": health_guard.route_type})
+            if (isinstance(health_guard, HealthRouteGuardDecision) and health_guard.route_type != "direct_answer"
+                    and (health_guard.route_type != "phyxio_exercise_agent" or
+                         _grounded_exercise_reference(health_guard.exercise_reference, dialogue))):
+                decision = decision.model_copy(update={"route_type": health_guard.route_type,
+                                                      "exercise_reference": health_guard.exercise_reference})
 
         route_type = decision.route_type
         agent_id = route_type if route_type in {"health_rag", "phyxio_exercise_agent"} else "supervisor"
@@ -537,7 +546,8 @@ def build_supervisor(*, biomarker_service=None):
         get_stream_writer()({"event": "health_processing_started"})
         try:
             assessed = assess_health_clarification(
-                question, health_context, ontology_context, preferences.response_style(),
+                question, health_context, ontology_registry.assessment_context("health_rag", selected_models, ontology_memory_context),
+                preferences.response_style(),
                 user_id, biomarker_results, subject, state.get("privacy_context") or {},
             ).result()
             biomarker_results = assessed["biomarkers"]

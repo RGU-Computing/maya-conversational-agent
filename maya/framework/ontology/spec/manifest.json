@@ -1,68 +1,140 @@
 {
-  "kind": "maya_screenshot_translation",
-  "schema_version": "0.1.0",
-  "status": "draft_screenshot_translation",
-  "created_from": "maya/models_screenshots",
+  "bundle_id": "aa3f8c6adf4b2623603729d2",
+  "exporter": {
+    "sha256": "c5f5016b02cc3d56571a38fe97dfd4fd9791f3b636e3862402c6a78de04f6dbd",
+    "version": "1.0.0"
+  },
+  "files": {
+    "agent/model.json": "30d6bf87d423c1ea3166620d2e57508dbc5d182a2547de02167ceeb899d532dc",
+    "cancer_history/model.json": "79771956c0b6008c36a6360f63f45873b6c3818cb555bd78f1bcb83ee7db395d",
+    "clinical_profile/model.json": "d79d0ea88eb73aa7028c182244db2d0e905c48a307ae9c4fa07b3b1b397a6423",
+    "core/model.json": "a58079a586539b924fb4eb3a28665e1a7b3e829ebbbc51f19d524502640be820",
+    "cv_risk/model.json": "f0fdd1fdbd48578ca692d4eb97180b937cbae7dbfc028a4d1ab07540b9a95928",
+    "dialogue/model.json": "9fce23ecbef958aaa3010b2164ae681584d72b9576c70b267091ad187e4f5687",
+    "exercise/model.json": "1f7c48bf30d3bdf4fef827991be25c1e07b80a5946d0ab617fde6f0f2b720aa3",
+    "healthhub_service/model.json": "e5ba9eca194e47e4f938d7e98e1a0567b8bc549ab53420d538c7745dcb2e608b",
+    "intervention_careplan/model.json": "c779ee0f8477e419c9a22e381a89a24231f88edac0df44f56e5c01f95801cf6b",
+    "knowledge_resource/model.json": "381f1ee32a6e12199abb86f84d4891a6ea6f7504f3cd21dcebc80055afb5976c",
+    "lifestyle_behaviour/model.json": "c6fa71bb3b55358b1cf79ea5e418db768e83eadf96e138fe744f6d295b3d87aa",
+    "measurement_biomarker/model.json": "64156dfffac4561780f2c4607d29d7975e8f17e181017a32626f4315f3bd4578",
+    "nutrition/model.json": "92195cb8e46e320027ab9f333f81c85e79201035e703e03ee663850c02cd3de2",
+    "ontology-index.json": "6516f7d734bf082bd7d18357d81ea48ad93717c4d790d50ba8ce37fb403daa0a",
+    "person_role/model.json": "3be485cfad1a3af9e8e8fbd9dea5e514d61241afe7ef2625db2b2fa0c716e2e3",
+    "pilot/model.json": "2bccb7ccfe13b67a33d466dbd5e9dd296f27a442fc09e2fe6e769584122bf123",
+    "provenance_governance/model.json": "5661e264e6d84d02c06d4f3077a3c3d0ce540919d58cb1db96292005c831eeee",
+    "social_context/model.json": "484e77a4a85c70c18e7905496d2f452d151e0f4b7bd51ef5409d2e1e41a0566b"
+  },
+  "kind": "icareonto_agent_models",
+  "licensing": {
+    "contributors": [
+      "MAYA consortium partners"
+    ],
+    "creator": [
+      "Robert Gordon University"
+    ],
+    "original_content_license": "https://creativecommons.org/licenses/by/4.0/",
+    "rights": "Copyright (c) 2026 Robert Gordon University and contributing MAYA consortium partners, for their respective contributions. Third-party material retains its applicable terms.",
+    "scope": "Original ontology-derived fields and index only; imported vocabulary material retains its applicable terms.",
+    "third_party_notices": "https://github.com/RGU-Computing/icareonto/blob/main/THIRD_PARTY_NOTICES.md"
+  },
   "models": [
     {
-      "model_id": "person_role",
-      "title": "Person & Role",
-      "path": "person_role/model.json",
-      "source_image": "maya/models_screenshots/person_role.png"
-    },
-    {
-      "model_id": "clinical_profile",
-      "title": "Clinical Profile",
-      "path": "clinical_profile/model.json",
-      "source_image": "maya/models_screenshots/clinical_profile.png"
+      "model_id": "agent",
+      "path": "agent/model.json",
+      "title": "Agent"
     },
     {
       "model_id": "cancer_history",
-      "title": "Cancer History & Treatment Exposure",
       "path": "cancer_history/model.json",
-      "source_image": "maya/models_screenshots/cancer_history.png"
+      "title": "Cancer History & Treatment Exposure"
+    },
+    {
+      "model_id": "clinical_profile",
+      "path": "clinical_profile/model.json",
+      "title": "Clinical Profile"
+    },
+    {
+      "model_id": "core",
+      "path": "core/model.json",
+      "title": "Core"
     },
     {
       "model_id": "cv_risk",
-      "title": "Cardiovascular Risk & Prediction",
       "path": "cv_risk/model.json",
-      "source_image": "maya/models_screenshots/cv_risk.png"
+      "title": "Cardiovascular Risk & Prediction"
     },
     {
-      "model_id": "measurement_biomarker",
-      "title": "Measurement & Biomarker",
-      "path": "measurement_biomarker/model.json",
-      "source_image": "maya/models_screenshots/measurement_biomarker.png"
-    },
-    {
-      "model_id": "intervention_careplan",
-      "title": "Intervention & Care Plan",
-      "path": "intervention_careplan/model.json",
-      "source_image": "maya/models_screenshots/intervention_careplan.png"
+      "model_id": "dialogue",
+      "path": "dialogue/model.json",
+      "title": "Dialogue"
     },
     {
       "model_id": "exercise",
-      "title": "Exercise & Physical Activity",
       "path": "exercise/model.json",
-      "source_image": "maya/models_screenshots/exercise.png"
+      "title": "Exercise & Physical Activity"
     },
     {
-      "model_id": "lifestyle_behaviour",
-      "title": "Lifestyle & Behaviour",
-      "path": "lifestyle_behaviour/model.json",
-      "source_image": "maya/models_screenshots/lifestyle_behaviour.png"
+      "model_id": "healthhub_service",
+      "path": "healthhub_service/model.json",
+      "title": "Health Hub Service"
     },
     {
-      "model_id": "social_context",
-      "title": "Social Context",
-      "path": "social_context/model.json",
-      "source_image": "maya/models_screenshots/social_context.png"
+      "model_id": "intervention_careplan",
+      "path": "intervention_careplan/model.json",
+      "title": "Intervention & Care Plan"
     },
     {
       "model_id": "knowledge_resource",
-      "title": "Guideline & Knowledge Resource",
       "path": "knowledge_resource/model.json",
-      "source_image": "maya/models_screenshots/knowledge_resource.png"
+      "title": "Guideline & Knowledge Resource"
+    },
+    {
+      "model_id": "lifestyle_behaviour",
+      "path": "lifestyle_behaviour/model.json",
+      "title": "Lifestyle & Behaviour"
+    },
+    {
+      "model_id": "measurement_biomarker",
+      "path": "measurement_biomarker/model.json",
+      "title": "Measurement & Biomarker"
+    },
+    {
+      "model_id": "nutrition",
+      "path": "nutrition/model.json",
+      "title": "Nutrition"
+    },
+    {
+      "model_id": "person_role",
+      "path": "person_role/model.json",
+      "title": "Person & Role"
+    },
+    {
+      "model_id": "pilot",
+      "path": "pilot/model.json",
+      "title": "Pilot"
+    },
+    {
+      "model_id": "provenance_governance",
+      "path": "provenance_governance/model.json",
+      "title": "Provenance and Governance"
+    },
+    {
+      "model_id": "social_context",
+      "path": "social_context/model.json",
+      "title": "Social Context"
     }
-  ]
+  ],
+  "ontology": {
+    "iri": "https://w3id.org/icareonto/",
+    "sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "version": "1.0.0",
+    "version_iri": "https://w3id.org/icareonto/releases/1.0.0/icareonto"
+  },
+  "profile": {
+    "sha256": "ca1a8445712453c24051e9ad7c2275e8b05ed03978220fc57cf0dc8c0e78ebed",
+    "version": "1.0.0"
+  },
+  "runtime": {},
+  "schema_version": "1.0.0",
+  "status": "ontology_export"
 }

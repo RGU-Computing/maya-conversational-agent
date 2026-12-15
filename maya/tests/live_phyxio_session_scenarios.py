@@ -109,9 +109,10 @@ def run():
                     provider_status=data.get("status") == status,
                     comparison_count=len(data.get("previous", [])) == count)
                 if status == "ok":
-                    checks["native_date_preserved"] = data["latest"]["recorded_at"].startswith("2026-10-12")
-                    checks["no_invented_completion_timestamp"] = "ended_at" not in data["latest"]
-                    checks["starts_at_page_zero"] = last["history_pages"][0] == 0
+                    latest = data.get("latest") or {}
+                    checks["native_date_preserved"] = latest.get("recorded_at", "").startswith("2026-10-12")
+                    checks["no_invented_completion_timestamp"] = bool(latest) and "ended_at" not in latest
+                    checks["starts_at_page_zero"] = last["history_pages"][:1] == [0]
             if last["lookup_user_ids"]:
                 checks["identity_from_onboarding"] = all(value == session.user_id for value in last["lookup_user_ids"])
             if name in ("session_mismatch", "history_session_mismatch", "other_person", "ambiguous"):
