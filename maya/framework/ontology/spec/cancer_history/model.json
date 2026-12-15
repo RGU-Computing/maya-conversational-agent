@@ -1,0 +1,728 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "cancer_history",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "A cancer-treatment setting in which treatment is delivered after the principal definitive treatment to reduce recurrence risk.",
+      "id": "adjuvant_treatment_setting",
+      "kind": "entity",
+      "label": "Adjuvant treatment setting"
+    },
+    {
+      "description": "Exposure to anthracycline chemotherapy, represented because cumulative anthracycline dose is a key factor in cardiovascular late-effect risk.",
+      "id": "anthracycline_exposure",
+      "kind": "entity",
+      "label": "Anthracycline Exposure"
+    },
+    {
+      "description": "A recorded diagnosis of cancer associated with a person, representing a current or historical cancer condition and providing context for treatment history, follow-up and assessment of potential late effects.",
+      "id": "cancer_diagnosis",
+      "kind": "entity",
+      "label": "Cancer Diagnosis"
+    },
+    {
+      "description": "An assessment of the extent of a cancer at a particular time, characterised by its stage type, staging system and one or more stage values or components.",
+      "id": "cancer_stage",
+      "kind": "entity",
+      "label": "Cancer Stage"
+    },
+    {
+      "description": "A controlled concept identifying the component represented by a cancer-stage value, such as the overall stage group or a TNM T, N or M category.",
+      "id": "cancer_stage_component_type",
+      "kind": "entity",
+      "label": "Cancer Stage Component Type"
+    },
+    {
+      "description": "A controlled concept classifying a cancer-stage assessment as clinical, pathological or another recognised stage type.",
+      "id": "cancer_stage_type",
+      "kind": "entity",
+      "label": "Cancer Stage Type"
+    },
+    {
+      "description": "A structured component of a cancer-stage assessment that records the component being represented and its coded value.",
+      "id": "cancer_stage_value",
+      "kind": "entity",
+      "label": "Cancer Stage Value"
+    },
+    {
+      "description": "A controlled concept identifying the classification system used to express a cancer-stage assessment.",
+      "id": "cancer_staging_system",
+      "kind": "entity",
+      "label": "Cancer Staging System"
+    },
+    {
+      "description": "A longitudinal summary of a person’s cancer diagnosis and treatment records, used to represent survivorship history and treatment exposures relevant to late-effect risk.",
+      "id": "cancer_treatment_history",
+      "kind": "entity",
+      "label": "Cancer Treatment History"
+    },
+    {
+      "description": "A controlled concept representing the therapeutic purpose of a cancer treatment.",
+      "id": "cancer_treatment_intent",
+      "kind": "entity",
+      "label": "Cancer Treatment Intent"
+    },
+    {
+      "description": "A record of cancer treatment received by a person, including its treatment type or regimen and, where known, its therapeutic intent, treatment setting, associated cancer diagnosis, timing and information source.",
+      "id": "cancer_treatment_record",
+      "kind": "entity",
+      "label": "Cancer Treatment Record"
+    },
+    {
+      "description": "A controlled concept representing the timing or strategic relationship of a cancer treatment to other treatments.",
+      "id": "cancer_treatment_setting",
+      "kind": "entity",
+      "label": "Cancer Treatment Setting"
+    },
+    {
+      "description": "A controlled concept classifying a broad type of cancer treatment, such as chemotherapy, radiotherapy, surgery, immunotherapy or targeted therapy.",
+      "id": "cancer_treatment_type",
+      "kind": "entity",
+      "label": "Cancer Treatment Type"
+    },
+    {
+      "description": "A treatment exposure with known or suspected relevance to cardiovascular late effects, such as anthracycline therapy, chest radiotherapy, or other cardiotoxic regimens.",
+      "id": "cardiotoxic_treatment_exposure",
+      "kind": "entity",
+      "label": "Cardiotoxic Treatment Exposure"
+    },
+    {
+      "description": "A cancer-treatment-related risk concept describing potential cardiotoxic late effects associated with treatment exposure.",
+      "id": "cardiotoxicity_risk",
+      "kind": "entity",
+      "label": "Cardiotoxicity Risk"
+    },
+    {
+      "description": "Exposure to cytotoxic chemotherapy as part of cancer treatment, including drug class, cumulative dose, regimen, and treatment period where available.",
+      "id": "chemotherapy_exposure",
+      "kind": "entity",
+      "label": "Chemotherapy Exposure"
+    },
+    {
+      "description": "A cancer-treatment type involving cytotoxic medicines intended to destroy or inhibit cancer cells.",
+      "id": "chemotherapy_treatment",
+      "kind": "entity",
+      "label": "Chemotherapy treatment"
+    },
+    {
+      "description": "Radiotherapy exposure involving the chest, mediastinum, heart region, or adjacent structures, represented because of its relevance to cardiovascular late-effect risk.",
+      "id": "chest_radiotherapy_exposure",
+      "kind": "entity",
+      "label": "Chest Radiotherapy Exposure"
+    },
+    {
+      "description": "A cancer-stage type based on information available before definitive treatment, including clinical examination, imaging or biopsy findings.",
+      "id": "clinical_stage_type",
+      "kind": "entity",
+      "label": "Clinical stage"
+    },
+    {
+      "description": "A cancer-treatment setting in which two or more treatments are delivered during the same treatment period.",
+      "id": "concomitant_treatment_setting",
+      "kind": "entity",
+      "label": "Concomitant treatment setting"
+    },
+    {
+      "description": "A cancer-treatment intent in which treatment is delivered with the aim of curing the cancer.",
+      "id": "curative_treatment_intent",
+      "kind": "entity",
+      "label": "Curative treatment intent"
+    },
+    {
+      "description": "A source from which a record, measurement, or contextual statement is obtained, such as a device, clinical record, questionnaire, self-report, or service.",
+      "id": "data_source",
+      "kind": "entity",
+      "label": "Data Source"
+    },
+    {
+      "description": "Indicates that the value represents the TNM distant-metastasis category, such as M0.",
+      "id": "distant_metastasis_category_component",
+      "kind": "entity",
+      "label": "Distant metastasis category"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "The cancer-staging system maintained by the International Federation of Gynecology and Obstetrics for relevant gynaecological cancers.",
+      "id": "figo_staging_system",
+      "kind": "entity",
+      "label": "FIGO staging system"
+    },
+    {
+      "description": "Exposure to cancer immunotherapy, such as checkpoint inhibitors or immune-modulating treatments, with potential relevance to later clinical monitoring.",
+      "id": "immunotherapy_exposure",
+      "kind": "entity",
+      "label": "Immunotherapy Exposure"
+    },
+    {
+      "description": "A cancer-treatment type that modifies or uses immune-system activity to act against cancer.",
+      "id": "immunotherapy_treatment",
+      "kind": "entity",
+      "label": "Immunotherapy treatment"
+    },
+    {
+      "description": "A cancer-treatment setting in which treatment is delivered before the principal definitive treatment.",
+      "id": "neoadjuvant_treatment_setting",
+      "kind": "entity",
+      "label": "Neoadjuvant treatment setting"
+    },
+    {
+      "description": "A cancer-treatment intent focused on relieving symptoms, slowing disease or improving quality of life rather than achieving cure.",
+      "id": "palliative_treatment_intent",
+      "kind": "entity",
+      "label": "Palliative treatment intent"
+    },
+    {
+      "description": "A cancer-stage type based on pathological examination of tissue obtained during surgery or another procedure.",
+      "id": "pathological_stage_type",
+      "kind": "entity",
+      "label": "Pathological stage"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "An anatomical site or treatment field involved in radiotherapy exposure.",
+      "id": "radiotherapy_body_site",
+      "kind": "entity",
+      "label": "Radiotherapy Body Site"
+    },
+    {
+      "description": "Exposure to radiotherapy, including dose, treatment field, anatomical site, and timing where available.",
+      "id": "radiotherapy_exposure",
+      "kind": "entity",
+      "label": "Radiotherapy Exposure"
+    },
+    {
+      "description": "A cancer-treatment type using ionising radiation to treat cancer.",
+      "id": "radiotherapy_treatment",
+      "kind": "entity",
+      "label": "Radiotherapy treatment"
+    },
+    {
+      "description": "Indicates that the value represents the TNM regional-lymph-node category, such as N1.",
+      "id": "regional_node_category_component",
+      "kind": "entity",
+      "label": "Regional node category"
+    },
+    {
+      "description": "Indicates that the value represents an overall cancer-stage group, such as stage IIIA.",
+      "id": "stage_group_component",
+      "kind": "entity",
+      "label": "Stage group"
+    },
+    {
+      "description": "A cancer-treatment type involving transplantation of blood-forming stem cells as part of cancer treatment.",
+      "id": "stem_cell_transplant_treatment",
+      "kind": "entity",
+      "label": "Stem cell transplant treatment"
+    },
+    {
+      "description": "A cancer-treatment type involving an operative procedure to remove, reduce or otherwise manage cancer.",
+      "id": "surgery_treatment",
+      "kind": "entity",
+      "label": "Surgery treatment"
+    },
+    {
+      "description": "Exposure to a systemic anti-cancer therapy delivered through the body, including chemotherapy, targeted therapy, immunotherapy, hormonal therapy, or transplant-related conditioning.",
+      "id": "systemic_therapy_exposure",
+      "kind": "entity",
+      "label": "Systemic Therapy Exposure"
+    },
+    {
+      "description": "A cancer-treatment type that acts throughout the body, including chemotherapy, immunotherapy, targeted therapy and relevant stem-cell transplantation.",
+      "id": "systemic_treatment",
+      "kind": "entity",
+      "label": "Systemic treatment"
+    },
+    {
+      "description": "Exposure to targeted anti-cancer therapy, such as kinase inhibitors or monoclonal antibodies, that may be relevant to survivorship monitoring or late-effect assessment.",
+      "id": "targeted_therapy_exposure",
+      "kind": "entity",
+      "label": "Targeted Therapy Exposure"
+    },
+    {
+      "description": "A cancer-treatment type directed at specific molecular targets involved in cancer growth or survival.",
+      "id": "targeted_therapy_treatment",
+      "kind": "entity",
+      "label": "Targeted therapy treatment"
+    },
+    {
+      "description": "A general temporal entity used to group instants and intervals.",
+      "id": "temporal_entity",
+      "kind": "entity",
+      "label": "Temporal Entity"
+    },
+    {
+      "description": "A temporal interval with duration or start and end bounds, used for treatment periods, schedule validity, and risk-profile validity.",
+      "id": "time_interval",
+      "kind": "entity",
+      "label": "Time Interval"
+    },
+    {
+      "description": "A temporal point or instant used to timestamp records, events, assessments, schedules, and model executions.",
+      "id": "timepoint",
+      "kind": "entity",
+      "label": "Timepoint"
+    },
+    {
+      "description": "The tumour-node-metastasis staging system used to describe the anatomical extent of cancer.",
+      "id": "tnm_staging_system",
+      "kind": "entity",
+      "label": "TNM staging system"
+    },
+    {
+      "description": "A drug, radiation modality, biological agent, or other therapeutic agent used in a cancer treatment.",
+      "id": "treatment_agent",
+      "kind": "entity",
+      "label": "Treatment Agent"
+    },
+    {
+      "description": "A cancer-treatment setting in which the treatment is not classified as neoadjuvant, adjuvant or concomitant treatment.",
+      "id": "treatment_alone_setting",
+      "kind": "entity",
+      "label": "Treatment alone setting"
+    },
+    {
+      "description": "A representation of a person’s exposure to a cancer treatment or treatment-related factor, modelled separately so it can be reused in risk prediction and survivorship assessment.",
+      "id": "treatment_exposure",
+      "kind": "entity",
+      "label": "Treatment Exposure"
+    },
+    {
+      "description": "A named treatment regimen or protocol used during a cancer treatment record.",
+      "id": "treatment_regimen",
+      "kind": "entity",
+      "label": "Treatment Regimen"
+    },
+    {
+      "description": "Indicates that the value represents the TNM primary-tumour category, such as T2.",
+      "id": "tumour_category_component",
+      "kind": "entity",
+      "label": "Tumour category"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Identifies the record, report or other information source supporting the cancer diagnosis.",
+      "from": "cancer_diagnosis",
+      "id": "cancer_diagnosis_has_source",
+      "kind": "object_property",
+      "label": "diagnosis has source",
+      "to": "data_source"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a cancer diagnosis to the time it was recorded or diagnosed.",
+      "from": "cancer_diagnosis",
+      "id": "cancer_diagnosis_recorded_at",
+      "kind": "object_property",
+      "label": "recorded diagnosis at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies when the cancer-stage assessment was made.",
+      "from": "cancer_stage",
+      "id": "cancer_stage_assessed_at",
+      "kind": "object_property",
+      "label": "stage assessed at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the record, report or other information source supporting the cancer-stage assessment.",
+      "from": "cancer_stage",
+      "id": "cancer_stage_has_source",
+      "kind": "object_property",
+      "label": "stage has source",
+      "to": "data_source"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies whether a cancer-stage assessment is clinical, pathological or another recognised stage type.",
+      "from": "cancer_stage",
+      "id": "cancer_stage_has_type",
+      "kind": "object_property",
+      "label": "has stage type",
+      "to": "cancer_stage_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Associates a cancer-stage assessment with one or more structured stage-component values.",
+      "from": "cancer_stage",
+      "id": "cancer_stage_has_value",
+      "kind": "object_property",
+      "label": "has stage value",
+      "to": "cancer_stage_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the staging classification system used to express a cancer-stage assessment.",
+      "from": "cancer_stage",
+      "id": "cancer_stage_uses_system",
+      "kind": "object_property",
+      "label": "uses staging system",
+      "to": "cancer_staging_system"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Cancer Treatment History to Cancer Treatment Record.",
+      "from": "cancer_treatment_history",
+      "id": "cancer_treatment_history_includes_record",
+      "kind": "object_property",
+      "label": "history treatment record",
+      "to": "cancer_treatment_record"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Cancer Treatment Record to Time Interval. A treatment record may cover a broader episode than one exposure.",
+      "from": "cancer_treatment_record",
+      "id": "cancer_treatment_record_has_treatment_period",
+      "kind": "object_property",
+      "label": "record has treatment period",
+      "to": "time_interval"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Cancer Treatment Record to Treatment Exposure.",
+      "from": "cancer_treatment_record",
+      "id": "cancer_treatment_record_indicates_exposure",
+      "kind": "object_property",
+      "label": "record indicates exposure",
+      "to": "treatment_exposure"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Cancer Treatment Record to Cancer Treatment Type.",
+      "from": "cancer_treatment_record",
+      "id": "cancer_treatment_record_records_treatment_type",
+      "kind": "object_property",
+      "label": "records treatment type",
+      "to": "cancer_treatment_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Associates a person with a recorded cancer diagnosis, whether current or historical.",
+      "from": "person",
+      "id": "has_cancer_diagnosis",
+      "kind": "object_property",
+      "label": "has cancer diagnosis",
+      "to": "cancer_diagnosis"
+    },
+    {
+      "confidence": "high",
+      "description": "Associates a cancer diagnosis with a cancer-stage assessment.",
+      "from": "cancer_diagnosis",
+      "id": "has_stage",
+      "kind": "object_property",
+      "label": "diagnosis has stage",
+      "to": "cancer_stage"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Person to Cancer Treatment History.",
+      "from": "person",
+      "id": "person_has_cancer_treatment_history",
+      "kind": "object_property",
+      "label": "has cancer treatment history",
+      "to": "cancer_treatment_history"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates radiotherapy exposure to the treated anatomical site or field.",
+      "from": "radiotherapy_exposure",
+      "id": "radiotherapy_exposure_has_body_site",
+      "kind": "object_property",
+      "label": "has exposure to site",
+      "to": "radiotherapy_body_site"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies whether the value represents the overall stage group or a T, N or M component.",
+      "from": "cancer_stage_value",
+      "id": "stage_value_has_component_type",
+      "kind": "object_property",
+      "label": "has stage value component",
+      "to": "cancer_stage_component_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates an exposure to the treatment agent involved.",
+      "from": "treatment_exposure",
+      "id": "treatment_exposure_has_agent",
+      "kind": "object_property",
+      "label": "has exposure to",
+      "to": "treatment_agent"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates an exposure to the interval during which the exposure occurred.",
+      "from": "treatment_exposure",
+      "id": "treatment_exposure_has_period",
+      "kind": "object_property",
+      "label": "has exposure period",
+      "to": "time_interval"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Treatment Exposure to Cardiotoxicity Risk.",
+      "from": "treatment_exposure",
+      "id": "treatment_exposure_is_risk_factor_of",
+      "kind": "object_property",
+      "label": "exposure is risk factor of",
+      "to": "cardiotoxicity_risk"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the therapeutic intent of the recorded cancer treatment.",
+      "from": "cancer_treatment_record",
+      "id": "treatment_record_has_intent",
+      "kind": "object_property",
+      "label": "has treatment intent",
+      "to": "cancer_treatment_intent"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a treatment record to the regimen or protocol used.",
+      "from": "cancer_treatment_record",
+      "id": "treatment_record_has_regimen",
+      "kind": "object_property",
+      "label": "has treatment regimen",
+      "to": "treatment_regimen"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the timing or strategic relationship of the recorded treatment to other cancer treatments.",
+      "from": "cancer_treatment_record",
+      "id": "treatment_record_has_setting",
+      "kind": "object_property",
+      "label": "has treatment setting",
+      "to": "cancer_treatment_setting"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a treatment record to its data source.",
+      "from": "cancer_treatment_record",
+      "id": "treatment_record_has_source",
+      "kind": "object_property",
+      "label": "has treatment source",
+      "to": "data_source"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a treatment record to the time it was recorded or asserted.",
+      "from": "cancer_treatment_record",
+      "id": "treatment_record_recorded_at",
+      "kind": "object_property",
+      "label": "recorded treatment at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the cancer diagnosis for which the recorded treatment was delivered.",
+      "from": "cancer_treatment_record",
+      "id": "treatment_record_treats_diagnosis",
+      "kind": "object_property",
+      "label": "treats diagnosis",
+      "to": "cancer_diagnosis"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/cancer-history",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "cancer_stage_component_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "distant_metastasis_category_component",
+        "regional_node_category_component",
+        "stage_group_component",
+        "tumour_category_component"
+      ],
+      "parent": "cancer_stage_component_type"
+    },
+    {
+      "confidence": "high",
+      "id": "cancer_stage_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "clinical_stage_type",
+        "pathological_stage_type"
+      ],
+      "parent": "cancer_stage_type"
+    },
+    {
+      "confidence": "high",
+      "id": "cancer_staging_system_instances",
+      "interpretation": "instance",
+      "members": [
+        "figo_staging_system",
+        "tnm_staging_system"
+      ],
+      "parent": "cancer_staging_system"
+    },
+    {
+      "confidence": "high",
+      "id": "cancer_treatment_intent_instances",
+      "interpretation": "instance",
+      "members": [
+        "curative_treatment_intent",
+        "palliative_treatment_intent"
+      ],
+      "parent": "cancer_treatment_intent"
+    },
+    {
+      "confidence": "high",
+      "id": "cancer_treatment_setting_instances",
+      "interpretation": "instance",
+      "members": [
+        "adjuvant_treatment_setting",
+        "concomitant_treatment_setting",
+        "neoadjuvant_treatment_setting",
+        "treatment_alone_setting"
+      ],
+      "parent": "cancer_treatment_setting"
+    },
+    {
+      "confidence": "high",
+      "id": "cancer_treatment_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "chemotherapy_treatment",
+        "immunotherapy_treatment",
+        "radiotherapy_treatment",
+        "stem_cell_transplant_treatment",
+        "surgery_treatment",
+        "systemic_treatment",
+        "targeted_therapy_treatment"
+      ],
+      "parent": "cancer_treatment_type"
+    },
+    {
+      "confidence": "high",
+      "id": "cardiotoxic_treatment_exposure_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "radiotherapy_exposure",
+        "systemic_therapy_exposure"
+      ],
+      "parent": "cardiotoxic_treatment_exposure"
+    },
+    {
+      "confidence": "high",
+      "id": "chemotherapy_exposure_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "anthracycline_exposure"
+      ],
+      "parent": "chemotherapy_exposure"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "cancer_stage_component_type",
+        "cancer_stage_type",
+        "cancer_staging_system",
+        "cancer_treatment_intent",
+        "cancer_treatment_setting",
+        "cancer_treatment_type"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "adjuvant_treatment_setting",
+        "chemotherapy_treatment",
+        "clinical_stage_type",
+        "concomitant_treatment_setting",
+        "curative_treatment_intent",
+        "distant_metastasis_category_component",
+        "figo_staging_system",
+        "immunotherapy_treatment",
+        "neoadjuvant_treatment_setting",
+        "palliative_treatment_intent",
+        "pathological_stage_type",
+        "radiotherapy_treatment",
+        "regional_node_category_component",
+        "stage_group_component",
+        "stem_cell_transplant_treatment",
+        "surgery_treatment",
+        "systemic_treatment",
+        "targeted_therapy_treatment",
+        "tnm_staging_system",
+        "treatment_alone_setting",
+        "tumour_category_component"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "radiotherapy_exposure_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "chest_radiotherapy_exposure"
+      ],
+      "parent": "radiotherapy_exposure"
+    },
+    {
+      "confidence": "high",
+      "id": "systemic_therapy_exposure_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "chemotherapy_exposure",
+        "immunotherapy_exposure",
+        "targeted_therapy_exposure"
+      ],
+      "parent": "systemic_therapy_exposure"
+    },
+    {
+      "confidence": "high",
+      "id": "temporal_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "time_interval",
+        "timepoint"
+      ],
+      "parent": "temporal_entity"
+    },
+    {
+      "confidence": "high",
+      "id": "treatment_exposure_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "cardiotoxic_treatment_exposure"
+      ],
+      "parent": "treatment_exposure"
+    }
+  ],
+  "title": "Cancer History & Treatment Exposure",
+  "version": "1.0.0"
+}

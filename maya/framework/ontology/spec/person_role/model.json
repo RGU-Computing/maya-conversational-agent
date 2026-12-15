@@ -1,0 +1,430 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "person_role",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "A cancer survivor role held by a person whose cancer diagnosis or treatment occurred during adolescence or young adulthood, typically between 15 and 39 years of age.",
+      "id": "aya_cancer_survivor_role",
+      "kind": "entity",
+      "label": "AYA Cancer Survivor Role"
+    },
+    {
+      "description": "An information-detail preference indicating brief information.",
+      "id": "brief_information",
+      "kind": "entity",
+      "label": "Brief information"
+    },
+    {
+      "description": "A role held by a person who has completed, is living after, or is receiving follow-up after a cancer diagnosis or cancer treatment.",
+      "id": "cancer_survivor_role",
+      "kind": "entity",
+      "label": "Cancer Survivor Role"
+    },
+    {
+      "description": "A support role held by a person who provides practical, emotional, health-related, or daily-living support to a survivor.",
+      "id": "caregiver_role",
+      "kind": "entity",
+      "label": "Caregiver Role"
+    },
+    {
+      "description": "A care delivery role held by a healthcare professional involved in assessment, follow-up, treatment, monitoring, counselling, or clinical oversight.",
+      "id": "clinician_role",
+      "kind": "entity",
+      "label": "Clinician Role"
+    },
+    {
+      "description": "A controlled concept classifying the medium or interface through which communication is delivered or accessed, such as a smart mirror, mobile application, telephone or in-person interaction.",
+      "id": "communication_channel_type",
+      "kind": "entity",
+      "label": "Communication Channel Type"
+    },
+    {
+      "description": "A preference specifying how a person prefers to communicate or receive contact, such as channel, timing, frequency, format, or level of detail.",
+      "id": "communication_preference",
+      "kind": "entity",
+      "label": "Communication Preference"
+    },
+    {
+      "description": "A preference describing preferred contact channels, timing, or communication method.",
+      "id": "contact_preference",
+      "kind": "entity",
+      "label": "Contact Preference"
+    },
+    {
+      "description": "A source from which a record, measurement, or contextual statement is obtained, such as a device, clinical record, questionnaire, self-report, or service.",
+      "id": "data_source",
+      "kind": "entity",
+      "label": "Data Source"
+    },
+    {
+      "description": "A demographic attribute of a person, such as age group, sex, gender, country, or education-related demographic data.",
+      "id": "demographic_attribute",
+      "kind": "entity",
+      "label": "Demographic Attribute"
+    },
+    {
+      "description": "An information-detail preference indicating detailed information.",
+      "id": "detailed_information",
+      "kind": "entity",
+      "label": "Detailed information"
+    },
+    {
+      "description": "A communication-channel type delivered through email.",
+      "id": "email_channel",
+      "kind": "entity",
+      "label": "Email channel"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "A relationship-based support role held by a person who is a family member of a survivor and may contribute to care, support, communication, or contextual knowledge.",
+      "id": "family_member_role",
+      "kind": "entity",
+      "label": "Family Member Role"
+    },
+    {
+      "description": "A communication-channel type involving face-to-face interaction.",
+      "id": "in_person_channel",
+      "kind": "entity",
+      "label": "In person channel"
+    },
+    {
+      "description": "A controlled concept representing the level of detail a person prefers when receiving health information, such as brief, standard or detailed.",
+      "id": "information_detail_level_value",
+      "kind": "entity",
+      "label": "Information Detail Level Value"
+    },
+    {
+      "description": "A preference describing how a person wants information to be presented, such as detail level, format, or tone.",
+      "id": "information_preference",
+      "kind": "entity",
+      "label": "Information Preference"
+    },
+    {
+      "description": "A preference specifying the language in which a person prefers to receive communication, education, dialogue, or service content.",
+      "id": "language_preference",
+      "kind": "entity",
+      "label": "Language Preference"
+    },
+    {
+      "description": "A communication-channel type delivered through a mobile application.",
+      "id": "mobile_app_channel",
+      "kind": "entity",
+      "label": "Mobile app channel"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "A recorded characteristic of a person that may be used for personalisation, risk assessment, eligibility, care planning, or study analysis.",
+      "id": "person_attribute",
+      "kind": "entity",
+      "label": "Person Attribute"
+    },
+    {
+      "description": "A recorded preference describing how a person wants information, interaction, monitoring, or support to be adapted.",
+      "id": "person_preference",
+      "kind": "entity",
+      "label": "Person Preference"
+    },
+    {
+      "description": "A contextual role held by a person in care delivery, survivorship support, family support, research participation, or study operations.",
+      "id": "person_role",
+      "kind": "entity",
+      "label": "Person Role"
+    },
+    {
+      "description": "A role held by a person involved in study delivery, analysis, coordination, or research oversight.",
+      "id": "researcher_role",
+      "kind": "entity",
+      "label": "Researcher Role"
+    },
+    {
+      "description": "A communication-channel type delivered through the smart-mirror interface.",
+      "id": "smart_mirror_channel",
+      "kind": "entity",
+      "label": "Smart mirror channel"
+    },
+    {
+      "description": "A communication-channel type delivered through SMS text messaging.",
+      "id": "sms_channel",
+      "kind": "entity",
+      "label": "SMS channel"
+    },
+    {
+      "description": "An information-detail preference indicating standard information.",
+      "id": "standard_information",
+      "kind": "entity",
+      "label": "Standard information"
+    },
+    {
+      "description": "A role held by a person participating in a study or pilot activity.",
+      "id": "study_participant_role",
+      "kind": "entity",
+      "label": "Study Participant Role"
+    },
+    {
+      "description": "A communication-channel type delivered through a telephone call.",
+      "id": "telephone_channel",
+      "kind": "entity",
+      "label": "Telephone channel"
+    },
+    {
+      "description": "A general temporal entity used to group instants and intervals.",
+      "id": "temporal_entity",
+      "kind": "entity",
+      "label": "Temporal Entity"
+    },
+    {
+      "description": "A temporal interval with duration or start and end bounds, used for treatment periods, schedule validity, and risk-profile validity.",
+      "id": "time_interval",
+      "kind": "entity",
+      "label": "Time Interval"
+    },
+    {
+      "description": "A controlled concept representing a broad period within a day during which an activity, communication or reminder is preferred or scheduled, such as morning, afternoon or evening.",
+      "id": "time_of_day",
+      "kind": "entity",
+      "label": "Time Of Day"
+    },
+    {
+      "description": "A temporal point or instant used to timestamp records, events, assessments, schedules, and model executions.",
+      "id": "timepoint",
+      "kind": "entity",
+      "label": "Timepoint"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Relates information preference to level of detail.",
+      "from": "information_preference",
+      "id": "information_preference_has_detail_level",
+      "kind": "object_property",
+      "label": "has detail level",
+      "to": "information_detail_level_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a person attribute to the source that supplied it.",
+      "from": "person_attribute",
+      "id": "person_attribute_has_source",
+      "kind": "object_property",
+      "label": "person attribute has source",
+      "to": "data_source"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a person attribute to the time it was recorded or asserted.",
+      "from": "person_attribute",
+      "id": "person_attribute_recorded_at",
+      "kind": "object_property",
+      "label": "person attribute recorded at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Person to Person Attribute.",
+      "from": "person",
+      "id": "person_has_attribute",
+      "kind": "object_property",
+      "label": "has attribute",
+      "to": "person_attribute"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Person to Person Preference.",
+      "from": "person",
+      "id": "person_has_preference",
+      "kind": "object_property",
+      "label": "has preference",
+      "to": "person_preference"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Person to Person Role.",
+      "from": "person",
+      "id": "person_has_role",
+      "kind": "object_property",
+      "label": "has role",
+      "to": "person_role"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a preference to the time it was recorded or updated.",
+      "from": "person_preference",
+      "id": "preference_recorded_at",
+      "kind": "object_property",
+      "label": "preference recorded at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the preferred channel of communication.",
+      "from": "communication_preference",
+      "id": "preferred_communication_channel",
+      "kind": "object_property",
+      "label": "preferred communication channel",
+      "to": "communication_channel_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Records a preferred contact time window.",
+      "from": "contact_preference",
+      "id": "preferred_contact_time",
+      "kind": "object_property",
+      "label": "preferred contact time",
+      "to": "time_of_day"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a role to the interval during which it applies.",
+      "from": "person_role",
+      "id": "role_valid_during",
+      "kind": "object_property",
+      "label": "role valid during",
+      "to": "time_interval"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/person-role",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "cancer_survivor_role_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "aya_cancer_survivor_role"
+      ],
+      "parent": "cancer_survivor_role"
+    },
+    {
+      "confidence": "high",
+      "id": "communication_channel_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "email_channel",
+        "in_person_channel",
+        "mobile_app_channel",
+        "smart_mirror_channel",
+        "sms_channel",
+        "telephone_channel"
+      ],
+      "parent": "communication_channel_type"
+    },
+    {
+      "confidence": "high",
+      "id": "communication_preference_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "contact_preference",
+        "information_preference"
+      ],
+      "parent": "communication_preference"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "communication_channel_type",
+        "information_detail_level_value",
+        "time_of_day"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "brief_information",
+        "detailed_information",
+        "email_channel",
+        "in_person_channel",
+        "mobile_app_channel",
+        "smart_mirror_channel",
+        "sms_channel",
+        "standard_information",
+        "telephone_channel"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "information_detail_level_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "brief_information",
+        "detailed_information",
+        "standard_information"
+      ],
+      "parent": "information_detail_level_value"
+    },
+    {
+      "confidence": "high",
+      "id": "person_attribute_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "demographic_attribute"
+      ],
+      "parent": "person_attribute"
+    },
+    {
+      "confidence": "high",
+      "id": "person_preference_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "communication_preference",
+        "language_preference"
+      ],
+      "parent": "person_preference"
+    },
+    {
+      "confidence": "high",
+      "id": "person_role_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "cancer_survivor_role",
+        "caregiver_role",
+        "clinician_role",
+        "family_member_role",
+        "researcher_role",
+        "study_participant_role"
+      ],
+      "parent": "person_role"
+    },
+    {
+      "confidence": "high",
+      "id": "temporal_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "time_interval",
+        "timepoint"
+      ],
+      "parent": "temporal_entity"
+    }
+  ],
+  "title": "Person & Role",
+  "version": "1.0.0"
+}

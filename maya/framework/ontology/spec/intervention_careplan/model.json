@@ -1,0 +1,829 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "intervention_careplan",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "A goal-achievement status indicating achieved.",
+      "id": "achieved_goal_achievement_status",
+      "kind": "entity",
+      "label": "Achieved goal achievement status"
+    },
+    {
+      "description": "A care-plan status indicating that the care plan is in the active state.",
+      "id": "active_care_plan",
+      "kind": "entity",
+      "label": "Active care plan"
+    },
+    {
+      "description": "A goal-lifecycle status indicating active.",
+      "id": "active_goal_lifecycle_status",
+      "kind": "entity",
+      "label": "Active goal lifecycle status"
+    },
+    {
+      "description": "An occurrence that realises or documents the execution of a planned activity, service interaction, assessment, session, or measurement.",
+      "id": "activity_execution",
+      "kind": "entity",
+      "label": "Activity Execution"
+    },
+    {
+      "description": "The result or outcome of a care-plan activity after it has been performed or reviewed.",
+      "id": "activity_outcome",
+      "kind": "entity",
+      "label": "Activity Outcome"
+    },
+    {
+      "description": "A controlled concept representing the relative importance or urgency assigned to a care-plan activity, such as routine, important, urgent or requiring escalation.",
+      "id": "activity_priority",
+      "kind": "entity",
+      "label": "Activity Priority"
+    },
+    {
+      "description": "A controlled concept representing the operational or lifecycle state of a care-plan activity, such as planned, scheduled, in progress, completed, cancelled or missed.",
+      "id": "activity_status",
+      "kind": "entity",
+      "label": "Activity Status"
+    },
+    {
+      "description": "An activity status indicating that the activity is cancelled.",
+      "id": "cancelled_activity",
+      "kind": "entity",
+      "label": "Cancelled activity"
+    },
+    {
+      "description": "A care-plan status indicating that the care plan is in the cancelled state.",
+      "id": "cancelled_care_plan",
+      "kind": "entity",
+      "label": "Cancelled care plan"
+    },
+    {
+      "description": "A goal-lifecycle status indicating cancelled.",
+      "id": "cancelled_goal_lifecycle_status",
+      "kind": "entity",
+      "label": "Cancelled goal lifecycle status"
+    },
+    {
+      "description": "Personalised plan of goals and activities used to support cardiovascular risk management, lifestyle change and follow-up.",
+      "id": "care_plan",
+      "kind": "entity",
+      "label": "Care Plan"
+    },
+    {
+      "description": "A planned activity within a care plan, including interventions, monitoring, assessment, follow-up, and surveillance.",
+      "id": "care_plan_activity",
+      "kind": "entity",
+      "label": "Care Plan Activity"
+    },
+    {
+      "description": "A representation of a person's role in a care plan, such as survivor, clinician, caregiver, or reviewer.",
+      "id": "care_plan_participation",
+      "kind": "entity",
+      "label": "Care Plan Participation"
+    },
+    {
+      "description": "A controlled concept representing the lifecycle state of a care plan, such as draft, active, paused, completed or cancelled.",
+      "id": "care_plan_status",
+      "kind": "entity",
+      "label": "Care Plan Status"
+    },
+    {
+      "description": "A reason or event that causes a care plan or activity to be created, updated, escalated, or reviewed.",
+      "id": "care_plan_trigger",
+      "kind": "entity",
+      "label": "Care Plan Trigger"
+    },
+    {
+      "description": "A care-plan activity involving clinical review, examination, assessment, or interpretation of health status.",
+      "id": "clinical_assessment_activity",
+      "kind": "entity",
+      "label": "Clinical Assessment Activity"
+    },
+    {
+      "description": "A dated clinical statement or record about a person's health status, medication, condition, symptom, assessment, or care-relevant finding.",
+      "id": "clinical_record",
+      "kind": "entity",
+      "label": "Clinical Record"
+    },
+    {
+      "description": "An activity status indicating that the activity is completed.",
+      "id": "completed_activity",
+      "kind": "entity",
+      "label": "Completed activity"
+    },
+    {
+      "description": "A care-plan status indicating that the care plan is in the completed state.",
+      "id": "completed_care_plan",
+      "kind": "entity",
+      "label": "Completed care plan"
+    },
+    {
+      "description": "A goal-lifecycle status indicating completed.",
+      "id": "completed_goal_lifecycle_status",
+      "kind": "entity",
+      "label": "Completed goal lifecycle status"
+    },
+    {
+      "description": "A care-plan status indicating that the care plan is in the draft state.",
+      "id": "draft_care_plan",
+      "kind": "entity",
+      "label": "Draft care plan"
+    },
+    {
+      "description": "A care-plan activity that provides educational or self-management content.",
+      "id": "education_activity",
+      "kind": "entity",
+      "label": "Education Activity"
+    },
+    {
+      "description": "A care-plan activity that routes a concern for clinical review, urgent follow-up, or safety oversight.",
+      "id": "escalation_activity",
+      "kind": "entity",
+      "label": "Escalation Activity"
+    },
+    {
+      "description": "An activity-priority value indicating escalation required priority.",
+      "id": "escalation_required_priority",
+      "kind": "entity",
+      "label": "Escalation required priority"
+    },
+    {
+      "description": "An intervention involving prescribed, guided, or monitored physical activity or exercise.",
+      "id": "exercise_intervention",
+      "kind": "entity",
+      "label": "Exercise Intervention"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "A planned activity that continues review, monitoring, communication, or care after a prior assessment, event, or intervention.",
+      "id": "followup_activity",
+      "kind": "entity",
+      "label": "Follow Up Activity"
+    },
+    {
+      "description": "A desired care, monitoring, behavioural, or clinical outcome that care-plan activities are intended to support.",
+      "id": "goal",
+      "kind": "entity",
+      "label": "Goal"
+    },
+    {
+      "description": "A controlled concept representing progress toward or achievement of a goal against its intended target.",
+      "id": "goal_achievement_status",
+      "kind": "entity",
+      "label": "Goal Achievement Status"
+    },
+    {
+      "description": "A controlled concept representing the operational state of a goal throughout its lifecycle and whether it remains subject to active pursuit.",
+      "id": "goal_lifecycle_status",
+      "kind": "entity",
+      "label": "Goal Lifecycle Status"
+    },
+    {
+      "description": "An intervention intended to improve a person's understanding, confidence, or ability to act on health information.",
+      "id": "health_literacy_intervention",
+      "kind": "entity",
+      "label": "Health Literacy Intervention"
+    },
+    {
+      "description": "A controlled concept classifying an actionable health-literacy support need identified through assessment or dialogue.",
+      "id": "health_literacy_need_type",
+      "kind": "entity",
+      "label": "Health Literacy Need Type"
+    },
+    {
+      "description": "An activity-priority value indicating important priority.",
+      "id": "important_priority",
+      "kind": "entity",
+      "label": "Important priority"
+    },
+    {
+      "description": "A goal-achievement status indicating improving.",
+      "id": "improving_goal_achievement_status",
+      "kind": "entity",
+      "label": "Improving goal achievement status"
+    },
+    {
+      "description": "An activity status indicating that the activity is in-progress.",
+      "id": "in_progress_activity",
+      "kind": "entity",
+      "label": "In-progress activity"
+    },
+    {
+      "description": "A goal-achievement status indicating in-progress.",
+      "id": "in_progress_goal_achievement_status",
+      "kind": "entity",
+      "label": "In-progress goal achievement status"
+    },
+    {
+      "description": "A planned care-plan activity intended to reduce risk, manage symptoms, improve health behaviour, support monitoring, or address survivorship needs.",
+      "id": "intervention",
+      "kind": "entity",
+      "label": "Intervention"
+    },
+    {
+      "description": "A trigger based on a measurement, observation result, threshold, or monitoring change.",
+      "id": "measurement_based_trigger",
+      "kind": "entity",
+      "label": "Measurement Based Trigger"
+    },
+    {
+      "description": "A scheduled clinical check-up used for routine follow-up, monitoring, or review of survivorship care needs.",
+      "id": "medical_checkup_activity",
+      "kind": "entity",
+      "label": "Medical Check Up Activity"
+    },
+    {
+      "description": "An activity status indicating that the activity is missed.",
+      "id": "missed_activity",
+      "kind": "entity",
+      "label": "Missed activity"
+    },
+    {
+      "description": "A care-plan activity that collects or reviews data to track symptoms, clinical status, measurements, adherence, or late-effect risk.",
+      "id": "monitoring_activity",
+      "kind": "entity",
+      "label": "Monitoring Activity"
+    },
+    {
+      "description": "A goal-achievement status indicating not-achieved.",
+      "id": "not_achieved_goal_achievement_status",
+      "kind": "entity",
+      "label": "Not-achieved goal achievement status"
+    },
+    {
+      "description": "A goal-achievement status indicating not-attainable.",
+      "id": "not_attainable_goal_achievement_status",
+      "kind": "entity",
+      "label": "Not-attainable goal achievement status"
+    },
+    {
+      "description": "An intervention involving dietary guidance, nutrition coaching, or behaviour change related to cardiometabolic risk.",
+      "id": "nutrition_intervention",
+      "kind": "entity",
+      "label": "Nutrition Intervention"
+    },
+    {
+      "description": "The result produced by a measurement event, including numeric, categorical, score, textual, unit, threshold, and interpretation information.",
+      "id": "observation_result",
+      "kind": "entity",
+      "label": "Observation Result"
+    },
+    {
+      "description": "A goal-lifecycle status indicating on-hold.",
+      "id": "on_hold_goal_lifecycle_status",
+      "kind": "entity",
+      "label": "On-hold goal lifecycle status"
+    },
+    {
+      "description": "A care-plan status indicating that the care plan is in the paused state.",
+      "id": "paused_care_plan",
+      "kind": "entity",
+      "label": "Paused care plan"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "A contextual role held by a person in care delivery, survivorship support, family support, research participation, or study operations.",
+      "id": "person_role",
+      "kind": "entity",
+      "label": "Person Role"
+    },
+    {
+      "description": "An activity status indicating that the activity is planned.",
+      "id": "planned_activity",
+      "kind": "entity",
+      "label": "Planned activity"
+    },
+    {
+      "description": "A goal-lifecycle status indicating planned.",
+      "id": "planned_goal_lifecycle_status",
+      "kind": "entity",
+      "label": "Planned goal lifecycle status"
+    },
+    {
+      "description": "A care-plan activity involving referral to another clinician, service, programme, or specialist.",
+      "id": "referral_activity",
+      "kind": "entity",
+      "label": "Referral Activity"
+    },
+    {
+      "description": "A trigger based on a risk profile, risk estimate, or risk interpretation.",
+      "id": "risk_based_trigger",
+      "kind": "entity",
+      "label": "Risk Based Trigger"
+    },
+    {
+      "description": "A factor that may increase, reduce, or modify a person's cardiovascular or late-effect risk.",
+      "id": "risk_factor",
+      "kind": "entity",
+      "label": "Risk Factor"
+    },
+    {
+      "description": "A person-specific cardiovascular risk summary derived from cancer treatment exposures, clinical records, observations, lifestyle factors, and model outputs.",
+      "id": "risk_profile",
+      "kind": "entity",
+      "label": "Risk Profile"
+    },
+    {
+      "description": "An activity-priority value indicating routine priority.",
+      "id": "routine_priority",
+      "kind": "entity",
+      "label": "Routine priority"
+    },
+    {
+      "description": "A structured plan for when an activity, protocol, visit, or reminder should occur.",
+      "id": "schedule",
+      "kind": "entity",
+      "label": "Schedule"
+    },
+    {
+      "description": "An activity status indicating that the activity is scheduled.",
+      "id": "scheduled_activity",
+      "kind": "entity",
+      "label": "Scheduled activity"
+    },
+    {
+      "description": "A time- and source-qualified statement or observation about a social context factor affecting a person.",
+      "id": "social_context_record",
+      "kind": "entity",
+      "label": "Social Context Record"
+    },
+    {
+      "description": "A planned activity for ongoing detection or monitoring of late effects, recurrence concerns, risk change, or clinically relevant deterioration.",
+      "id": "surveillance_activity",
+      "kind": "entity",
+      "label": "Surveillance Activity"
+    },
+    {
+      "description": "A trigger based on a reported or recorded symptom.",
+      "id": "symptom_based_trigger",
+      "kind": "entity",
+      "label": "Symptom Based Trigger"
+    },
+    {
+      "description": "A clinical record documenting a symptom reported by a person or observed during care.",
+      "id": "symptom_record",
+      "kind": "entity",
+      "label": "Symptom Record"
+    },
+    {
+      "description": "A general temporal entity used to group instants and intervals.",
+      "id": "temporal_entity",
+      "kind": "entity",
+      "label": "Temporal Entity"
+    },
+    {
+      "description": "A temporal point or instant used to timestamp records, events, assessments, schedules, and model executions.",
+      "id": "timepoint",
+      "kind": "entity",
+      "label": "Timepoint"
+    },
+    {
+      "description": "An activity-priority value indicating urgent priority.",
+      "id": "urgent_priority",
+      "kind": "entity",
+      "label": "Urgent priority"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Relates Care Plan Activity to Goal.",
+      "from": "care_plan_activity",
+      "id": "activity_contributes_to_goal",
+      "kind": "object_property",
+      "label": "contributes to",
+      "to": "goal"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a care-plan activity to its result or outcome.",
+      "from": "care_plan_activity",
+      "id": "activity_has_outcome",
+      "kind": "object_property",
+      "label": "activity has outcome",
+      "to": "activity_outcome"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a care-plan activity to its priority.",
+      "from": "care_plan_activity",
+      "id": "activity_has_priority",
+      "kind": "object_property",
+      "label": "activity has priority",
+      "to": "activity_priority"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Care Plan Activity to Schedule.",
+      "from": "care_plan_activity",
+      "id": "activity_has_schedule",
+      "kind": "object_property",
+      "label": "has schedule",
+      "to": "schedule"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Care Plan Activity to Activity Status.",
+      "from": "care_plan_activity",
+      "id": "activity_has_status",
+      "kind": "object_property",
+      "label": "has status",
+      "to": "activity_status"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a care-plan activity to the trigger that caused or justified it.",
+      "from": "care_plan_activity",
+      "id": "activity_has_trigger",
+      "kind": "object_property",
+      "label": "activity has trigger",
+      "to": "care_plan_trigger"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Care Plan Activity to Activity Execution.",
+      "from": "care_plan_activity",
+      "id": "activity_realised_by",
+      "kind": "object_property",
+      "label": "realised by",
+      "to": "activity_execution"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates an activity to the role expected to review it.",
+      "from": "care_plan_activity",
+      "id": "activity_requires_review_by",
+      "kind": "object_property",
+      "label": "requires review by",
+      "to": "person_role"
+    },
+    {
+      "confidence": "high",
+      "description": "Indicates that a care-plan activity was selected or adapted in response to recorded social context.",
+      "from": "care_plan_activity",
+      "id": "care_plan_activity_adapted_to_social_context",
+      "kind": "object_property",
+      "label": "adapted to",
+      "to": "social_context_record"
+    },
+    {
+      "confidence": "high",
+      "description": "Connects a revised Care Plan Activity to the version it replaces.",
+      "from": "care_plan_activity",
+      "id": "care_plan_activity_supersedes",
+      "kind": "object_property",
+      "label": "supersedes",
+      "to": "care_plan_activity"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a care plan to its creation time.",
+      "from": "care_plan",
+      "id": "care_plan_created_at",
+      "kind": "object_property",
+      "label": "created at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Care Plan to Goal.",
+      "from": "care_plan",
+      "id": "care_plan_has_goal",
+      "kind": "object_property",
+      "label": "has goal",
+      "to": "goal"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Care Plan to Care Plan Participation.",
+      "from": "care_plan",
+      "id": "care_plan_has_participation",
+      "kind": "object_property",
+      "label": "has participation",
+      "to": "care_plan_participation"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Care Plan to Care Plan Status.",
+      "from": "care_plan",
+      "id": "care_plan_has_status",
+      "kind": "object_property",
+      "label": "has status",
+      "to": "care_plan_status"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a care plan to the trigger or reason that caused it to be created or updated.",
+      "from": "care_plan",
+      "id": "care_plan_has_trigger",
+      "kind": "object_property",
+      "label": "plan has trigger",
+      "to": "care_plan_trigger"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Care Plan to Care Plan Activity.",
+      "from": "care_plan",
+      "id": "care_plan_includes_activity",
+      "kind": "object_property",
+      "label": "includes",
+      "to": "care_plan_activity"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Care Plan to Person.",
+      "from": "care_plan",
+      "id": "care_plan_intended_for",
+      "kind": "object_property",
+      "label": "intended for",
+      "to": "person"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a care plan to its most recent update time.",
+      "from": "care_plan",
+      "id": "care_plan_updated_at",
+      "kind": "object_property",
+      "label": "updated at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the current progress or outcome of a goal against its intended target.",
+      "from": "goal",
+      "id": "goal_has_achievement_status",
+      "kind": "object_property",
+      "label": "has achievement status",
+      "to": "goal_achievement_status"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the current operational state of a goal in its lifecycle.",
+      "from": "goal",
+      "id": "goal_has_lifecycle_status",
+      "kind": "object_property",
+      "label": "has lifecycle status",
+      "to": "goal_lifecycle_status"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the health-literacy need an intervention is intended to address.",
+      "from": "health_literacy_intervention",
+      "id": "health_literacy_intervention_addresses_need",
+      "kind": "object_property",
+      "label": "intervention addresses need",
+      "to": "health_literacy_need_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Intervention to Modifiable Risk Factor.",
+      "from": "intervention",
+      "id": "intervention_targets_risk_factor",
+      "kind": "object_property",
+      "label": "targets risk factor",
+      "to": "risk_factor"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a measurement-based trigger to the observation result that caused it.",
+      "from": "measurement_based_trigger",
+      "id": "measurement_based_trigger_uses_observation",
+      "kind": "object_property",
+      "label": "uses observation",
+      "to": "observation_result"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Care Plan Participation to Person.",
+      "from": "care_plan_participation",
+      "id": "participation_has_participant",
+      "kind": "object_property",
+      "label": "has participant",
+      "to": "person"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Care Plan Participation to Person Role.",
+      "from": "care_plan_participation",
+      "id": "participation_has_role",
+      "kind": "object_property",
+      "label": "has participation role",
+      "to": "person_role"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a risk-based trigger to the risk profile that caused it.",
+      "from": "risk_based_trigger",
+      "id": "risk_based_trigger_uses_risk_profile",
+      "kind": "object_property",
+      "label": "uses risk profile",
+      "to": "risk_profile"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a symptom-based trigger to the symptom record that caused it.",
+      "from": "symptom_based_trigger",
+      "id": "symptom_based_trigger_uses_symptom_record",
+      "kind": "object_property",
+      "label": "uses symptom record",
+      "to": "symptom_record"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/intervention-careplan",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "activity_priority_instances",
+      "interpretation": "instance",
+      "members": [
+        "escalation_required_priority",
+        "important_priority",
+        "routine_priority",
+        "urgent_priority"
+      ],
+      "parent": "activity_priority"
+    },
+    {
+      "confidence": "high",
+      "id": "activity_status_instances",
+      "interpretation": "instance",
+      "members": [
+        "cancelled_activity",
+        "completed_activity",
+        "in_progress_activity",
+        "missed_activity",
+        "planned_activity",
+        "scheduled_activity"
+      ],
+      "parent": "activity_status"
+    },
+    {
+      "confidence": "high",
+      "id": "care_plan_activity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "clinical_assessment_activity",
+        "education_activity",
+        "escalation_activity",
+        "followup_activity",
+        "intervention",
+        "medical_checkup_activity",
+        "monitoring_activity",
+        "referral_activity",
+        "surveillance_activity"
+      ],
+      "parent": "care_plan_activity"
+    },
+    {
+      "confidence": "high",
+      "id": "care_plan_status_instances",
+      "interpretation": "instance",
+      "members": [
+        "active_care_plan",
+        "cancelled_care_plan",
+        "completed_care_plan",
+        "draft_care_plan",
+        "paused_care_plan"
+      ],
+      "parent": "care_plan_status"
+    },
+    {
+      "confidence": "high",
+      "id": "care_plan_trigger_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "measurement_based_trigger",
+        "risk_based_trigger",
+        "symptom_based_trigger"
+      ],
+      "parent": "care_plan_trigger"
+    },
+    {
+      "confidence": "high",
+      "id": "clinical_record_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "symptom_record"
+      ],
+      "parent": "clinical_record"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "activity_priority",
+        "activity_status",
+        "care_plan_status",
+        "goal_achievement_status",
+        "goal_lifecycle_status",
+        "health_literacy_need_type"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "achieved_goal_achievement_status",
+        "active_care_plan",
+        "active_goal_lifecycle_status",
+        "cancelled_activity",
+        "cancelled_care_plan",
+        "cancelled_goal_lifecycle_status",
+        "completed_activity",
+        "completed_care_plan",
+        "completed_goal_lifecycle_status",
+        "draft_care_plan",
+        "escalation_required_priority",
+        "important_priority",
+        "improving_goal_achievement_status",
+        "in_progress_activity",
+        "in_progress_goal_achievement_status",
+        "missed_activity",
+        "not_achieved_goal_achievement_status",
+        "not_attainable_goal_achievement_status",
+        "on_hold_goal_lifecycle_status",
+        "paused_care_plan",
+        "planned_activity",
+        "planned_goal_lifecycle_status",
+        "routine_priority",
+        "scheduled_activity",
+        "urgent_priority"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "goal_achievement_status_instances",
+      "interpretation": "instance",
+      "members": [
+        "achieved_goal_achievement_status",
+        "improving_goal_achievement_status",
+        "in_progress_goal_achievement_status",
+        "not_achieved_goal_achievement_status",
+        "not_attainable_goal_achievement_status"
+      ],
+      "parent": "goal_achievement_status"
+    },
+    {
+      "confidence": "high",
+      "id": "goal_lifecycle_status_instances",
+      "interpretation": "instance",
+      "members": [
+        "active_goal_lifecycle_status",
+        "cancelled_goal_lifecycle_status",
+        "completed_goal_lifecycle_status",
+        "on_hold_goal_lifecycle_status",
+        "planned_goal_lifecycle_status"
+      ],
+      "parent": "goal_lifecycle_status"
+    },
+    {
+      "confidence": "high",
+      "id": "intervention_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "exercise_intervention",
+        "health_literacy_intervention",
+        "nutrition_intervention"
+      ],
+      "parent": "intervention"
+    },
+    {
+      "confidence": "high",
+      "id": "temporal_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "timepoint"
+      ],
+      "parent": "temporal_entity"
+    }
+  ],
+  "title": "Intervention & Care Plan",
+  "version": "1.0.0"
+}

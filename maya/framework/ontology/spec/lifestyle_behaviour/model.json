@@ -1,0 +1,627 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "lifestyle_behaviour",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "A behaviour-change stage in which the person is actively making the relevant change.",
+      "id": "action_stage",
+      "kind": "entity",
+      "label": "Action stage"
+    },
+    {
+      "description": "A lifestyle behaviour describing whether a person follows planned monitoring, medication, intervention, or care-plan activities.",
+      "id": "adherence_behaviour",
+      "kind": "entity",
+      "label": "Adherence Behaviour"
+    },
+    {
+      "description": "A behaviour metric representing adherence as a percentage of expected or prescribed activity.",
+      "id": "adherence_percentage",
+      "kind": "entity",
+      "label": "Adherence percentage"
+    },
+    {
+      "description": "A behaviour metric representing alcohol consumption expressed as units per week.",
+      "id": "alcohol_units_per_week",
+      "kind": "entity",
+      "label": "Alcohol units per week"
+    },
+    {
+      "description": "A behaviour describing alcohol consumption frequency, quantity, or risk level.",
+      "id": "alcohol_use_behaviour",
+      "kind": "entity",
+      "label": "Alcohol Use Behaviour"
+    },
+    {
+      "description": "A controlled concept representing a person's stage of readiness or action in relation to changing a behaviour, according to an identified behaviour-change model (transtheoretical model).",
+      "id": "behaviour_change_stage",
+      "kind": "entity",
+      "label": "Behaviour Change Stage"
+    },
+    {
+      "description": "A measurable quantity or descriptor used to characterise a behaviour record.",
+      "id": "behaviour_metric",
+      "kind": "entity",
+      "label": "Behaviour Metric"
+    },
+    {
+      "description": "A controlled concept classifying the aspect of a lifestyle behaviour represented by a behaviour metric, such as sleep duration, daily step count or sedentary duration.",
+      "id": "behaviour_metric_type",
+      "kind": "entity",
+      "label": "Behaviour Metric Type"
+    },
+    {
+      "description": "A dated record describing a reported, observed, measured, or inferred lifestyle behaviour.",
+      "id": "behaviour_record",
+      "kind": "entity",
+      "label": "Behaviour Record"
+    },
+    {
+      "description": "A status describing whether a behaviour is current, historical, improved, worsening, stable, target met, or target not met.",
+      "id": "behaviour_status",
+      "kind": "entity",
+      "label": "Behaviour Status"
+    },
+    {
+      "description": "A planned activity within a care plan, including interventions, monitoring, assessment, follow-up, and surveillance.",
+      "id": "care_plan_activity",
+      "kind": "entity",
+      "label": "Care Plan Activity"
+    },
+    {
+      "description": "Adherence behaviour specific to planned care-plan activities.",
+      "id": "care_plan_adherence_behaviour",
+      "kind": "entity",
+      "label": "Care Plan Adherence Behaviour"
+    },
+    {
+      "description": "A behaviour metric representing the number of cigarettes smoked per day.",
+      "id": "cigarettes_per_day",
+      "kind": "entity",
+      "label": "Cigarettes per day"
+    },
+    {
+      "description": "A behaviour-change stage in which the person is considering making the relevant change.",
+      "id": "contemplation_stage",
+      "kind": "entity",
+      "label": "Contemplation stage"
+    },
+    {
+      "description": "A smoking-status value indicating current smoking.",
+      "id": "current_smoker",
+      "kind": "entity",
+      "label": "Current smoker"
+    },
+    {
+      "description": "A behaviour metric representing the number of steps recorded during a day.",
+      "id": "daily_step_count",
+      "kind": "entity",
+      "label": "Daily step count"
+    },
+    {
+      "description": "A source from which a record, measurement, or contextual statement is obtained, such as a device, clinical record, questionnaire, self-report, or service.",
+      "id": "data_source",
+      "kind": "entity",
+      "label": "Data Source"
+    },
+    {
+      "description": "A nutrition behaviour representing an overall dietary pattern, such as Mediterranean diet, high-salt diet, or low-fibre diet.",
+      "id": "dietary_pattern",
+      "kind": "entity",
+      "label": "Dietary Pattern"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "A smoking-status value indicating previous smoking but no current smoking.",
+      "id": "former_smoker",
+      "kind": "entity",
+      "label": "Former smoker"
+    },
+    {
+      "description": "A desired care, monitoring, behavioural, or clinical outcome that care-plan activities are intended to support.",
+      "id": "goal",
+      "kind": "entity",
+      "label": "Goal"
+    },
+    {
+      "description": "A barrier affecting lifestyle behaviour change, such as time, fatigue, cost, symptoms, access, confidence, or social support.",
+      "id": "lifestyle_barrier",
+      "kind": "entity",
+      "label": "Lifestyle Barrier"
+    },
+    {
+      "description": "A behaviour pattern or activity relevant to health, survivorship, cardiovascular risk, or care-plan adherence.",
+      "id": "lifestyle_behaviour",
+      "kind": "entity",
+      "label": "Lifestyle Behaviour"
+    },
+    {
+      "description": "A factor that supports positive lifestyle behaviour change or adherence.",
+      "id": "lifestyle_facilitator",
+      "kind": "entity",
+      "label": "Lifestyle Facilitator"
+    },
+    {
+      "description": "A person-specific profile grouping lifestyle and behaviour records relevant to cardiovascular risk, late-effect monitoring, self-management, and care planning.",
+      "id": "lifestyle_profile",
+      "kind": "entity",
+      "label": "Lifestyle Profile"
+    },
+    {
+      "description": "A behaviour-change stage in which the person is working to sustain a change already made.",
+      "id": "maintenance_stage",
+      "kind": "entity",
+      "label": "Maintenance stage"
+    },
+    {
+      "description": "Adherence behaviour specific to medication use.",
+      "id": "medication_adherence_behaviour",
+      "kind": "entity",
+      "label": "Medication Adherence Behaviour"
+    },
+    {
+      "description": "A risk factor that may be changed or managed through lifestyle, clinical intervention, monitoring, education, medication, or care planning.",
+      "id": "modifiable_risk_factor",
+      "kind": "entity",
+      "label": "Modifiable Risk Factor"
+    },
+    {
+      "description": "Adherence behaviour specific to home monitoring, check-ins, measurements, or follow-up tasks.",
+      "id": "monitoring_adherence_behaviour",
+      "kind": "entity",
+      "label": "Monitoring Adherence Behaviour"
+    },
+    {
+      "description": "A smoking-status value indicating that the person has never smoked according to the adopted definition.",
+      "id": "never_smoker",
+      "kind": "entity",
+      "label": "Never smoker"
+    },
+    {
+      "description": "A lifestyle behaviour related to diet, food intake, dietary pattern, nutrition quality, or nutrition-related risk.",
+      "id": "nutrition_behaviour",
+      "kind": "entity",
+      "label": "Nutrition Behaviour"
+    },
+    {
+      "description": "The result produced by a measurement event, including numeric, categorical, score, textual, unit, threshold, and interpretation information.",
+      "id": "observation_result",
+      "kind": "entity",
+      "label": "Observation Result"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "A lifestyle behaviour describing daily movement, activity level, exercise participation, or physical activity pattern.",
+      "id": "physical_activity_behaviour",
+      "kind": "entity",
+      "label": "Physical Activity Behaviour"
+    },
+    {
+      "description": "A behaviour metric representing time spent performing physical activity during a defined period.",
+      "id": "physical_activity_duration",
+      "kind": "entity",
+      "label": "Physical activity duration"
+    },
+    {
+      "description": "A behaviour-change stage in which the person is not currently intending to make the relevant change.",
+      "id": "precontemplation_stage",
+      "kind": "entity",
+      "label": "Precontemplation stage"
+    },
+    {
+      "description": "A behaviour-change stage in which the person is preparing or planning to make the relevant change.",
+      "id": "preparation_stage",
+      "kind": "entity",
+      "label": "Preparation stage"
+    },
+    {
+      "description": "A factor that may increase, reduce, or modify a person's cardiovascular or late-effect risk.",
+      "id": "risk_factor",
+      "kind": "entity",
+      "label": "Risk Factor"
+    },
+    {
+      "description": "A lifestyle behaviour describing low-energy sitting, reclining, screen time, or prolonged inactivity.",
+      "id": "sedentary_behaviour",
+      "kind": "entity",
+      "label": "Sedentary Behaviour"
+    },
+    {
+      "description": "A behaviour metric representing time spent in sedentary behaviour during a defined period.",
+      "id": "sedentary_duration",
+      "kind": "entity",
+      "label": "Sedentary duration"
+    },
+    {
+      "description": "A lifestyle behaviour describing sleep duration, timing, quality, regularity, or sleep-related habits.",
+      "id": "sleep_behaviour",
+      "kind": "entity",
+      "label": "Sleep Behaviour"
+    },
+    {
+      "description": "A behaviour metric representing the amount of time a person sleeps during a defined period.",
+      "id": "sleep_duration",
+      "kind": "entity",
+      "label": "Sleep duration"
+    },
+    {
+      "description": "A behaviour metric representing the perceived or measured quality of a person's sleep.",
+      "id": "sleep_quality",
+      "kind": "entity",
+      "label": "Sleep quality"
+    },
+    {
+      "description": "A lifestyle behaviour describing current, past, or never smoking status, tobacco exposure, vaping, or cessation behaviour.",
+      "id": "smoking_behaviour",
+      "kind": "entity",
+      "label": "Smoking Behaviour"
+    },
+    {
+      "description": "A controlled concept representing a person’s current or historical tobacco-smoking status, such as never smoked, former smoker, current smoker or unknown.",
+      "id": "smoking_status_value",
+      "kind": "entity",
+      "label": "Smoking Status Value"
+    },
+    {
+      "description": "A time- and source-qualified statement or observation about a social context factor affecting a person.",
+      "id": "social_context_record",
+      "kind": "entity",
+      "label": "Social Context Record"
+    },
+    {
+      "description": "A behaviour describing non-tobacco substance use where relevant to clinical or psychosocial monitoring.",
+      "id": "substance_use_behaviour",
+      "kind": "entity",
+      "label": "Substance Use Behaviour"
+    },
+    {
+      "description": "A general temporal entity used to group instants and intervals.",
+      "id": "temporal_entity",
+      "kind": "entity",
+      "label": "Temporal Entity"
+    },
+    {
+      "description": "A temporal interval with duration or start and end bounds, used for treatment periods, schedule validity, and risk-profile validity.",
+      "id": "time_interval",
+      "kind": "entity",
+      "label": "Time Interval"
+    },
+    {
+      "description": "A temporal point or instant used to timestamp records, events, assessments, schedules, and model executions.",
+      "id": "timepoint",
+      "kind": "entity",
+      "label": "Timepoint"
+    },
+    {
+      "description": "A smoking-status value indicating that current and historical smoking status is unknown.",
+      "id": "unknown_smoking_status",
+      "kind": "entity",
+      "label": "Unknown smoking status"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Relates a behaviour record to a readiness or behaviour-change stage.",
+      "from": "behaviour_record",
+      "id": "behaviour_has_change_stage",
+      "kind": "object_property",
+      "label": "has change stage",
+      "to": "behaviour_change_stage"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Lifestyle Behaviour to Modifiable Risk Factor.",
+      "from": "lifestyle_behaviour",
+      "id": "behaviour_influences_risk_factor",
+      "kind": "object_property",
+      "label": "influences risk factor",
+      "to": "modifiable_risk_factor"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies what the metric represents.",
+      "from": "behaviour_metric",
+      "id": "behaviour_metric_has_type",
+      "kind": "object_property",
+      "label": "has type",
+      "to": "behaviour_metric_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a behaviour record to measurement evidence used to derive it.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_derived_from_observation",
+      "kind": "object_property",
+      "label": "derived from observation",
+      "to": "observation_result"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a behaviour record to a barrier affecting the behaviour.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_has_barrier",
+      "kind": "object_property",
+      "label": "has barrier",
+      "to": "lifestyle_barrier"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a behaviour record to a facilitator supporting the behaviour.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_has_facilitator",
+      "kind": "object_property",
+      "label": "has facilitator",
+      "to": "lifestyle_facilitator"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a behaviour record to a measured or reported behaviour metric.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_has_metric",
+      "kind": "object_property",
+      "label": "has metric",
+      "to": "behaviour_metric"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the smoking-status category reported or determined for a behaviour record.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_has_smoking_status",
+      "kind": "object_property",
+      "label": "has smoking status",
+      "to": "smoking_status_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a behaviour record to its source, such as self-report, device, questionnaire, or clinical record.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_has_source",
+      "kind": "object_property",
+      "label": "has source",
+      "to": "data_source"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Behaviour Record to Behaviour Status.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_has_status",
+      "kind": "object_property",
+      "label": "has behaviour status",
+      "to": "behaviour_status"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Behaviour Record to Timepoint.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_recorded_at",
+      "kind": "object_property",
+      "label": "recorded at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Behaviour Record to Lifestyle Behaviour.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_records_behaviour",
+      "kind": "object_property",
+      "label": "records behaviour",
+      "to": "lifestyle_behaviour"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Behaviour Record to Care Plan Activity.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_relates_to_activity",
+      "kind": "object_property",
+      "label": "relates to activity",
+      "to": "care_plan_activity"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a behaviour record to a goal that the behaviour supports, tracks, or evaluates.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_relates_to_goal",
+      "kind": "object_property",
+      "label": "relates to goal",
+      "to": "goal"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a behaviour record to the interval during which the behaviour summary applies.",
+      "from": "behaviour_record",
+      "id": "behaviour_record_valid_during",
+      "kind": "object_property",
+      "label": "valid during",
+      "to": "time_interval"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Lifestyle Profile to Behaviour Record.",
+      "from": "lifestyle_profile",
+      "id": "lifestyle_profile_includes_behaviour_record",
+      "kind": "object_property",
+      "label": "includes behaviour record",
+      "to": "behaviour_record"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Person to Lifestyle Profile.",
+      "from": "person",
+      "id": "person_has_lifestyle_profile",
+      "kind": "object_property",
+      "label": "has lifestyle profile",
+      "to": "lifestyle_profile"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates contextual information to a relevant behaviour record without asserting an unsupported causal direction.",
+      "from": "social_context_record",
+      "id": "social_context_record_relates_to_behaviour_record",
+      "kind": "object_property",
+      "label": "relates to",
+      "to": "behaviour_record"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/lifestyle-behaviour",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "adherence_behaviour_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "care_plan_adherence_behaviour",
+        "medication_adherence_behaviour",
+        "monitoring_adherence_behaviour"
+      ],
+      "parent": "adherence_behaviour"
+    },
+    {
+      "confidence": "high",
+      "id": "behaviour_change_stage_instances",
+      "interpretation": "instance",
+      "members": [
+        "action_stage",
+        "contemplation_stage",
+        "maintenance_stage",
+        "precontemplation_stage",
+        "preparation_stage"
+      ],
+      "parent": "behaviour_change_stage"
+    },
+    {
+      "confidence": "high",
+      "id": "behaviour_metric_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "adherence_percentage",
+        "alcohol_units_per_week",
+        "cigarettes_per_day",
+        "daily_step_count",
+        "physical_activity_duration",
+        "sedentary_duration",
+        "sleep_duration",
+        "sleep_quality"
+      ],
+      "parent": "behaviour_metric_type"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "behaviour_change_stage",
+        "behaviour_metric_type",
+        "smoking_status_value"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "action_stage",
+        "adherence_percentage",
+        "alcohol_units_per_week",
+        "cigarettes_per_day",
+        "contemplation_stage",
+        "current_smoker",
+        "daily_step_count",
+        "former_smoker",
+        "maintenance_stage",
+        "never_smoker",
+        "physical_activity_duration",
+        "precontemplation_stage",
+        "preparation_stage",
+        "sedentary_duration",
+        "sleep_duration",
+        "sleep_quality",
+        "unknown_smoking_status"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "lifestyle_behaviour_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "adherence_behaviour",
+        "alcohol_use_behaviour",
+        "nutrition_behaviour",
+        "physical_activity_behaviour",
+        "sedentary_behaviour",
+        "sleep_behaviour",
+        "smoking_behaviour",
+        "substance_use_behaviour"
+      ],
+      "parent": "lifestyle_behaviour"
+    },
+    {
+      "confidence": "high",
+      "id": "nutrition_behaviour_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "dietary_pattern"
+      ],
+      "parent": "nutrition_behaviour"
+    },
+    {
+      "confidence": "high",
+      "id": "risk_factor_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "modifiable_risk_factor"
+      ],
+      "parent": "risk_factor"
+    },
+    {
+      "confidence": "high",
+      "id": "smoking_status_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "current_smoker",
+        "former_smoker",
+        "never_smoker",
+        "unknown_smoking_status"
+      ],
+      "parent": "smoking_status_value"
+    },
+    {
+      "confidence": "high",
+      "id": "temporal_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "time_interval",
+        "timepoint"
+      ],
+      "parent": "temporal_entity"
+    }
+  ],
+  "title": "Lifestyle & Behaviour",
+  "version": "1.0.0"
+}

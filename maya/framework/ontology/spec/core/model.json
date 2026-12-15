@@ -1,0 +1,340 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "core",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "An occurrence that realises or documents the execution of a planned activity, service interaction, assessment, session, or measurement.",
+      "id": "activity_execution",
+      "kind": "entity",
+      "label": "Activity Execution"
+    },
+    {
+      "description": "A time-of-day value representing the afternoon period.",
+      "id": "afternoon_time_of_day",
+      "kind": "entity",
+      "label": "Afternoon time of day"
+    },
+    {
+      "description": "A time-of-day value indicating that no particular period of the day is required or preferred.",
+      "id": "any_time_of_day",
+      "kind": "entity",
+      "label": "Any time of day"
+    },
+    {
+      "description": "A recurrence pattern in which an activity occurs when needed rather than at fixed recurring intervals.",
+      "id": "as_needed_recurrence",
+      "kind": "entity",
+      "label": "As needed recurrence"
+    },
+    {
+      "description": "A recurrence pattern defined by a schedule that does not correspond to the standard daily, weekly or monthly patterns.",
+      "id": "custom_recurrence",
+      "kind": "entity",
+      "label": "Custom recurrence"
+    },
+    {
+      "description": "A recurrence pattern in which an activity is expected to recur each day.",
+      "id": "daily_recurrence",
+      "kind": "entity",
+      "label": "Daily recurrence"
+    },
+    {
+      "description": "A source from which a record, measurement, or contextual statement is obtained, such as a device, clinical record, questionnaire, self-report, or service.",
+      "id": "data_source",
+      "kind": "entity",
+      "label": "Data Source"
+    },
+    {
+      "description": "A physical device used to support interaction, collect data or provide access to a digital service.",
+      "id": "device",
+      "kind": "entity",
+      "label": "Device"
+    },
+    {
+      "description": "A time-of-day value representing the evening period.",
+      "id": "evening_time_of_day",
+      "kind": "entity",
+      "label": "Evening time of day"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "A value describing how often a scheduled activity should occur.",
+      "id": "frequency",
+      "kind": "entity",
+      "label": "Frequency"
+    },
+    {
+      "description": "A regional, linguistic and operational context used to localise services, dialogue and knowledge resources.",
+      "id": "locale",
+      "kind": "entity",
+      "label": "Locale"
+    },
+    {
+      "description": "A recurrence pattern in which an activity is expected to recur each month.",
+      "id": "monthly_recurrence",
+      "kind": "entity",
+      "label": "Monthly recurrence"
+    },
+    {
+      "description": "A time-of-day value representing the morning period.",
+      "id": "morning_time_of_day",
+      "kind": "entity",
+      "label": "Morning time of day"
+    },
+    {
+      "description": "A time-of-day value representing the night period.",
+      "id": "night_time_of_day",
+      "kind": "entity",
+      "label": "Night time of day"
+    },
+    {
+      "description": "A controlled concept classifying the repeated temporal pattern according to which an activity, assessment, intervention or reminder is scheduled, such as daily, weekly or monthly.",
+      "id": "recurrence_pattern",
+      "kind": "entity",
+      "label": "Recurrence Pattern"
+    },
+    {
+      "description": "A structured plan for when an activity, protocol, visit, or reminder should occur.",
+      "id": "schedule",
+      "kind": "entity",
+      "label": "Schedule"
+    },
+    {
+      "description": "A general temporal entity used to group instants and intervals.",
+      "id": "temporal_entity",
+      "kind": "entity",
+      "label": "Temporal Entity"
+    },
+    {
+      "description": "A temporal interval with duration or start and end bounds, used for treatment periods, schedule validity, and risk-profile validity.",
+      "id": "time_interval",
+      "kind": "entity",
+      "label": "Time Interval"
+    },
+    {
+      "description": "A controlled concept representing a broad period within a day during which an activity, communication or reminder is preferred or scheduled, such as morning, afternoon or evening.",
+      "id": "time_of_day",
+      "kind": "entity",
+      "label": "Time Of Day"
+    },
+    {
+      "description": "A temporal point or instant used to timestamp records, events, assessments, schedules, and model executions.",
+      "id": "timepoint",
+      "kind": "entity",
+      "label": "Timepoint"
+    },
+    {
+      "description": "A recurrence pattern in which an activity is expected to recur each week.",
+      "id": "weekly_recurrence",
+      "kind": "entity",
+      "label": "Weekly recurrence"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Relates an activity execution to its schedule.",
+      "from": "activity_execution",
+      "id": "activity_execution_follows_schedule",
+      "kind": "object_property",
+      "label": "activity execution follows schedule",
+      "to": "schedule"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates an activity execution to the source that recorded, generated, or supplied evidence for it.",
+      "from": "activity_execution",
+      "id": "activity_execution_has_source",
+      "kind": "object_property",
+      "label": "activity execution has source",
+      "to": "data_source"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates an activity execution to the timepoint at which it occurred.",
+      "from": "activity_execution",
+      "id": "activity_execution_occurs_at",
+      "kind": "object_property",
+      "label": "activity execution occurs at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates an activity execution to the interval during which it occurred.",
+      "from": "activity_execution",
+      "id": "activity_execution_occurs_during",
+      "kind": "object_property",
+      "label": "activity execution occurs during",
+      "to": "time_interval"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates an activity execution to a physical device used during its performance or recording.",
+      "from": "activity_execution",
+      "id": "activity_execution_uses_device",
+      "kind": "object_property",
+      "label": "activity execution uses device",
+      "to": "device"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a temporal interval to its ending timepoint.",
+      "from": "time_interval",
+      "id": "interval_ends_at",
+      "kind": "object_property",
+      "label": "interval ends at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a temporal interval to its starting timepoint.",
+      "from": "time_interval",
+      "id": "interval_starts_at",
+      "kind": "object_property",
+      "label": "interval starts at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Schedule to Frequency.",
+      "from": "schedule",
+      "id": "schedule_has_frequency",
+      "kind": "object_property",
+      "label": "schedule has frequency",
+      "to": "frequency"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Schedule to Time Of Day.",
+      "from": "schedule",
+      "id": "schedule_has_preferred_time_of_day",
+      "kind": "object_property",
+      "label": "has preferred time of day",
+      "to": "time_of_day"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Schedule to Recurrence Pattern.",
+      "from": "schedule",
+      "id": "schedule_has_recurrence_pattern",
+      "kind": "object_property",
+      "label": "schedule has recurrence pattern",
+      "to": "recurrence_pattern"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a schedule to one of its planned timepoints.",
+      "from": "schedule",
+      "id": "schedule_includes_timepoint",
+      "kind": "object_property",
+      "label": "schedule includes timepoint",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a schedule to the next planned or expected due time.",
+      "from": "schedule",
+      "id": "schedule_next_due_at",
+      "kind": "object_property",
+      "label": "schedule next due at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a schedule to the interval during which it applies.",
+      "from": "schedule",
+      "id": "schedule_valid_during",
+      "kind": "object_property",
+      "label": "schedule valid during",
+      "to": "time_interval"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/core",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "recurrence_pattern",
+        "time_of_day"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "afternoon_time_of_day",
+        "any_time_of_day",
+        "as_needed_recurrence",
+        "custom_recurrence",
+        "daily_recurrence",
+        "evening_time_of_day",
+        "monthly_recurrence",
+        "morning_time_of_day",
+        "night_time_of_day",
+        "weekly_recurrence"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "recurrence_pattern_instances",
+      "interpretation": "instance",
+      "members": [
+        "as_needed_recurrence",
+        "custom_recurrence",
+        "daily_recurrence",
+        "monthly_recurrence",
+        "weekly_recurrence"
+      ],
+      "parent": "recurrence_pattern"
+    },
+    {
+      "confidence": "high",
+      "id": "temporal_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "time_interval",
+        "timepoint"
+      ],
+      "parent": "temporal_entity"
+    },
+    {
+      "confidence": "high",
+      "id": "time_of_day_instances",
+      "interpretation": "instance",
+      "members": [
+        "afternoon_time_of_day",
+        "any_time_of_day",
+        "evening_time_of_day",
+        "morning_time_of_day",
+        "night_time_of_day"
+      ],
+      "parent": "time_of_day"
+    }
+  ],
+  "title": "Core",
+  "version": "1.0.0"
+}

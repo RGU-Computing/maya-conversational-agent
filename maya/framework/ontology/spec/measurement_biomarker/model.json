@@ -1,0 +1,802 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "measurement_biomarker",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "A threshold category indicating that the observed value is above the applicable reference range.",
+      "id": "above_reference_range",
+      "kind": "entity",
+      "label": "Above reference range"
+    },
+    {
+      "description": "An occurrence that realises or documents the execution of a planned activity, service interaction, assessment, session, or measurement.",
+      "id": "activity_execution",
+      "kind": "entity",
+      "label": "Activity Execution"
+    },
+    {
+      "description": "A threshold used to identify values requiring attention, review, warning, escalation, or clinical interpretation.",
+      "id": "alert_threshold",
+      "kind": "entity",
+      "label": "Alert Threshold"
+    },
+    {
+      "description": "A body-size or body-composition parameter, such as weight, height, BMI, waist circumference, or body fat percentage.",
+      "id": "anthropometric_parameter",
+      "kind": "entity",
+      "label": "Anthropometric Parameter"
+    },
+    {
+      "description": "A measurable parameter describing behaviour relevant to health, monitoring, adherence, or lifestyle risk.",
+      "id": "behavioural_parameter",
+      "kind": "entity",
+      "label": "Behavioural Parameter"
+    },
+    {
+      "description": "A threshold category indicating that the observed value is below the applicable reference range.",
+      "id": "below_reference_range",
+      "kind": "entity",
+      "label": "Below reference range"
+    },
+    {
+      "description": "A measurable biological indicator used to assess health status, disease process, treatment effect, organ function, or late-effect risk.",
+      "id": "biomarker",
+      "kind": "entity",
+      "label": "Biomarker"
+    },
+    {
+      "description": "A protocol specifying how an activity, measurement, assessment, or clinical process should be performed.",
+      "id": "blood_pressure_measurement_protocol",
+      "kind": "entity",
+      "label": "Blood Pressure Measurement Protocol"
+    },
+    {
+      "description": "A protocol specifying how an activity, measurement, assessment, or clinical process should be performed.",
+      "id": "body_composition_protocol",
+      "kind": "entity",
+      "label": "Body Composition Protocol"
+    },
+    {
+      "description": "A biomarker relevant to cardiac function, injury, or cardiovascular risk monitoring.",
+      "id": "cardiac_biomarker",
+      "kind": "entity",
+      "label": "Cardiac Biomarker"
+    },
+    {
+      "description": "A data source in which information was obtained from a clinical record or electronic health record.",
+      "id": "clinical_record_data_source",
+      "kind": "entity",
+      "label": "Clinical Record Data Source"
+    },
+    {
+      "description": "A measurement context in which a measurement is performed as part of a scheduled or unscheduled clinical visit or assessment.",
+      "id": "clinical_visit_context",
+      "kind": "entity",
+      "label": "Clinical Visit Context"
+    },
+    {
+      "description": "A threshold category indicating a result that meets a defined critical threshold and may require prompt review.",
+      "id": "critical_result",
+      "kind": "entity",
+      "label": "Critical result"
+    },
+    {
+      "description": "A source from which a record, measurement, or contextual statement is obtained, such as a device, clinical record, questionnaire, self-report, or service.",
+      "id": "data_source",
+      "kind": "entity",
+      "label": "Data Source"
+    },
+    {
+      "description": "A measurable parameter calculated from other observations, such as BMI, average heart rate, heart-rate variability, or risk-relevant summary metrics.",
+      "id": "derived_parameter",
+      "kind": "entity",
+      "label": "Derived Parameter"
+    },
+    {
+      "description": "A physical device used to support interaction, collect data or provide access to a digital service.",
+      "id": "device",
+      "kind": "entity",
+      "label": "Device"
+    },
+    {
+      "description": "A data source in which information was produced, captured or transmitted by a measurement or monitoring device.",
+      "id": "device_data_source",
+      "kind": "entity",
+      "label": "Device Data Source"
+    },
+    {
+      "description": "A protocol specifying how an activity, measurement, assessment, or clinical process should be performed.",
+      "id": "ecg_monitoring_protocol",
+      "kind": "entity",
+      "label": "ECG Monitoring Protocol"
+    },
+    {
+      "description": "A measurable parameter describing interaction with services, adherence to monitoring, app use, session participation, or user engagement.",
+      "id": "engagement_parameter",
+      "kind": "entity",
+      "label": "Engagement Parameter"
+    },
+    {
+      "description": "A publication, study, review, dataset, or other knowledge resource that reports or synthesises supporting evidence.",
+      "id": "evidence_source",
+      "kind": "entity",
+      "label": "Evidence Source"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "A measurement context in which a measurement is performed outside a clinical setting as part of home-based or self-monitoring.",
+      "id": "home_monitoring_context",
+      "kind": "entity",
+      "label": "Home Monitoring Context"
+    },
+    {
+      "description": "A measurement-quality value indicating that required measurement information or steps are missing.",
+      "id": "incomplete_measurement",
+      "kind": "entity",
+      "label": "Incomplete measurement"
+    },
+    {
+      "description": "A threshold category indicating that the result cannot be reliably classified against the applicable range or threshold.",
+      "id": "indeterminate_result",
+      "kind": "entity",
+      "label": "Indeterminate result"
+    },
+    {
+      "description": "A measurement-quality value indicating that the measurement should not be used as a valid result.",
+      "id": "invalid_measurement",
+      "kind": "entity",
+      "label": "Invalid measurement"
+    },
+    {
+      "description": "An identifiable information resource used to support education, evidence-grounded dialogue, recommendations, care activities, or clinical and study procedures.",
+      "id": "knowledge_resource",
+      "kind": "entity",
+      "label": "Knowledge Resource"
+    },
+    {
+      "description": "A protocol specifying how an activity, measurement, assessment, or clinical process should be performed.",
+      "id": "laboratory_protocol",
+      "kind": "entity",
+      "label": "Laboratory Protocol"
+    },
+    {
+      "description": "A clinical, physiological, behavioural, psychological, performance, engagement, or reported variable that can be measured or observed.",
+      "id": "measurable_parameter",
+      "kind": "entity",
+      "label": "Measurable Parameter"
+    },
+    {
+      "description": "Circumstantial information relevant to understanding or interpreting a measurement event, including its setting, trigger or monitoring situation.",
+      "id": "measurement_context",
+      "kind": "entity",
+      "label": "Measurement Context"
+    },
+    {
+      "description": "A physical measurement instrument used to collect or generate data about a measurable parameter.",
+      "id": "measurement_device",
+      "kind": "entity",
+      "label": "Measurement Device"
+    },
+    {
+      "description": "Event in which a physiological, behavioural, psychological, performance, engagement or reported parameter is measured.",
+      "id": "measurement_event",
+      "kind": "entity",
+      "label": "Measurement Event"
+    },
+    {
+      "description": "An instruction associated with a protocol, activity, or user-facing task.",
+      "id": "measurement_instruction",
+      "kind": "entity",
+      "label": "Measurement Instruction"
+    },
+    {
+      "description": "A device, questionnaire, tool, protocol, or assessment instrument used to collect or produce a measurement.",
+      "id": "measurement_instrument",
+      "kind": "entity",
+      "label": "Measurement Instrument"
+    },
+    {
+      "description": "An interpretation derived from one or more observation results, thresholds, reference ranges, or clinical context.",
+      "id": "measurement_interpretation",
+      "kind": "entity",
+      "label": "Measurement Interpretation"
+    },
+    {
+      "description": "The method used to produce a measurement, such as resting blood pressure, 12-lead ECG, wearable PPG, blood test, questionnaire, or performance test.",
+      "id": "measurement_method",
+      "kind": "entity",
+      "label": "Measurement Method"
+    },
+    {
+      "description": "A grouped set of related measurable parameters or biomarkers measured together, such as a lipid panel, cardiac biomarker panel, or body composition panel.",
+      "id": "measurement_panel",
+      "kind": "entity",
+      "label": "Measurement Panel"
+    },
+    {
+      "description": "A protocol specifying how an activity, measurement, assessment, or clinical process should be performed.",
+      "id": "measurement_protocol",
+      "kind": "entity",
+      "label": "Measurement Protocol"
+    },
+    {
+      "description": "A controlled concept representing an assessment of the validity, reliability or usability of a measurement or observation result, such as valid, suspect, incomplete or invalid.",
+      "id": "measurement_quality",
+      "kind": "entity",
+      "label": "Measurement Quality"
+    },
+    {
+      "description": "The result produced by a measurement event, including numeric, categorical, score, textual, unit, threshold, and interpretation information.",
+      "id": "observation_result",
+      "kind": "entity",
+      "label": "Observation Result"
+    },
+    {
+      "description": "A measurable outcome reported directly by a person, such as symptoms, quality of life, fatigue, distress, function, or wellbeing.",
+      "id": "patient_reported_outcome",
+      "kind": "entity",
+      "label": "Patient Reported Outcome"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "A measurable parameter describing physical function, exercise capacity, strength, mobility, endurance, or activity tolerance.",
+      "id": "physical_performance_parameter",
+      "kind": "entity",
+      "label": "Physical Performance Parameter"
+    },
+    {
+      "description": "A protocol specifying how an activity, measurement, assessment, or clinical process should be performed.",
+      "id": "physical_performance_protocol",
+      "kind": "entity",
+      "label": "Physical Performance Protocol"
+    },
+    {
+      "description": "A measurable parameter describing bodily function, physical state, or biological status.",
+      "id": "physiological_parameter",
+      "kind": "entity",
+      "label": "Physiological Parameter"
+    },
+    {
+      "description": "A measurable parameter describing mental health, emotional wellbeing, cognition, distress, or psychological symptoms.",
+      "id": "psychological_parameter",
+      "kind": "entity",
+      "label": "Psychological Parameter"
+    },
+    {
+      "description": "A measurement-quality value indicating that quality has not been evaluated.",
+      "id": "quality_not_assessed",
+      "kind": "entity",
+      "label": "Quality not assessed"
+    },
+    {
+      "description": "A value object representing a recorded quantity, score, unit, category, or textual value.",
+      "id": "quantity_value",
+      "kind": "entity",
+      "label": "Quantity Value"
+    },
+    {
+      "description": "A structured instrument containing questions or scales used to collect patient-reported outcomes, symptoms, behaviours, or psychosocial measures.",
+      "id": "questionnaire",
+      "kind": "entity",
+      "label": "Questionnaire"
+    },
+    {
+      "description": "A data source in which information was obtained from responses to, or scores calculated from, a questionnaire.",
+      "id": "questionnaire_data_source",
+      "kind": "entity",
+      "label": "Questionnaire Data Source"
+    },
+    {
+      "description": "A protocol specifying how an activity, measurement, assessment, or clinical process should be performed.",
+      "id": "questionnaire_protocol",
+      "kind": "entity",
+      "label": "Questionnaire Protocol"
+    },
+    {
+      "description": "A normal, expected, or clinically relevant value range used to interpret an observation result.",
+      "id": "reference_range",
+      "kind": "entity",
+      "label": "Reference Range"
+    },
+    {
+      "description": "A procedure describing how a sample or reading was obtained, especially for laboratory or repeated home measurements.",
+      "id": "sampling_procedure",
+      "kind": "entity",
+      "label": "Sampling Procedure"
+    },
+    {
+      "description": "A structured plan for when an activity, protocol, visit, or reminder should occur.",
+      "id": "schedule",
+      "kind": "entity",
+      "label": "Schedule"
+    },
+    {
+      "description": "A value object representing a recorded quantity, score, unit, category, or textual value.",
+      "id": "score_value",
+      "kind": "entity",
+      "label": "Score Value"
+    },
+    {
+      "description": "A data source in which information was reported directly by the person to whom it relates, rather than obtained from a device or clinical record.",
+      "id": "self_reported_data_source",
+      "kind": "entity",
+      "label": "Self Reported Data Source"
+    },
+    {
+      "description": "A biological specimen used in a laboratory measurement, such as blood, serum, plasma, urine, or saliva.",
+      "id": "specimen",
+      "kind": "entity",
+      "label": "Specimen"
+    },
+    {
+      "description": "A measurement-quality value indicating possible error or uncertainty requiring review.",
+      "id": "suspect_measurement",
+      "kind": "entity",
+      "label": "Suspect measurement"
+    },
+    {
+      "description": "A measurement context in which a measurement is initiated in response to a reported, observed or detected symptom.",
+      "id": "symptom_triggered_context",
+      "kind": "entity",
+      "label": "Symptom Triggered Context"
+    },
+    {
+      "description": "A controlled concept classifying an observation result according to its relationship with an applicable threshold or reference range, such as below range, within range, above range or critical.",
+      "id": "threshold_category",
+      "kind": "entity",
+      "label": "Threshold Category"
+    },
+    {
+      "description": "A unit of measurement used to qualify a numeric observation value.",
+      "id": "unit",
+      "kind": "entity",
+      "label": "Unit"
+    },
+    {
+      "description": "A measurement-quality value indicating that the measurement meets the applicable validity or quality requirements.",
+      "id": "valid_measurement",
+      "kind": "entity",
+      "label": "Valid measurement"
+    },
+    {
+      "description": "A routinely monitored physiological parameter such as blood pressure, heart rate, respiratory rate, oxygen saturation, or temperature.",
+      "id": "vital_sign",
+      "kind": "entity",
+      "label": "Vital Sign"
+    },
+    {
+      "description": "A threshold category indicating that the observed value falls within the applicable reference range.",
+      "id": "within_reference_range",
+      "kind": "entity",
+      "label": "Within reference range"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Relates a derived parameter to source parameters used to calculate it.",
+      "from": "derived_parameter",
+      "id": "derived_parameter_derived_from",
+      "kind": "object_property",
+      "label": "derived from",
+      "to": "measurable_parameter"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Measurement Event to Measurement Protocol.",
+      "from": "measurement_event",
+      "id": "measurement_event_follows_protocol",
+      "kind": "object_property",
+      "label": "follows protocol",
+      "to": "measurement_protocol"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a measurement event to its sampling or collection procedure.",
+      "from": "measurement_event",
+      "id": "measurement_event_follows_sampling_procedure",
+      "kind": "object_property",
+      "label": "follows sampling procedure",
+      "to": "sampling_procedure"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the circumstances or setting in which a measurement event occurred.",
+      "from": "measurement_event",
+      "id": "measurement_event_has_context",
+      "kind": "object_property",
+      "label": "has context",
+      "to": "measurement_context"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Measurement Event to Observation Result.",
+      "from": "measurement_event",
+      "id": "measurement_event_has_output",
+      "kind": "object_property",
+      "label": "has output",
+      "to": "observation_result"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a measurement event to an assessment of measurement quality.",
+      "from": "measurement_event",
+      "id": "measurement_event_has_quality",
+      "kind": "object_property",
+      "label": "has quality",
+      "to": "measurement_quality"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Measurement Event to Measurable Parameter.",
+      "from": "measurement_event",
+      "id": "measurement_event_measures",
+      "kind": "object_property",
+      "label": "measures",
+      "to": "measurable_parameter"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a measurement event to a grouped panel of measurements.",
+      "from": "measurement_event",
+      "id": "measurement_event_part_of_panel",
+      "kind": "object_property",
+      "label": "part of panel",
+      "to": "measurement_panel"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Measurement Event to Measurement Instrument.",
+      "from": "measurement_event",
+      "id": "measurement_event_uses_instrument",
+      "kind": "object_property",
+      "label": "uses instrument",
+      "to": "measurement_instrument"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a measurement event to the method used to perform it.",
+      "from": "measurement_event",
+      "id": "measurement_event_uses_method",
+      "kind": "object_property",
+      "label": "uses method",
+      "to": "measurement_method"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a laboratory measurement event to the specimen used.",
+      "from": "measurement_event",
+      "id": "measurement_event_uses_specimen",
+      "kind": "object_property",
+      "label": "uses specimen",
+      "to": "specimen"
+    },
+    {
+      "confidence": "high",
+      "description": "Links a measurement instrument to an evidence source reporting a validation study or evaluation of that instrument.",
+      "from": "measurement_instrument",
+      "id": "measurement_instrument_has_validation_evidence",
+      "kind": "object_property",
+      "label": "has validation evidence",
+      "to": "evidence_source"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a panel to the parameters it includes.",
+      "from": "measurement_panel",
+      "id": "measurement_panel_includes_parameter",
+      "kind": "object_property",
+      "label": "includes parameter",
+      "to": "measurable_parameter"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Observation Result to Alert Threshold.",
+      "from": "observation_result",
+      "id": "observation_compared_against",
+      "kind": "object_property",
+      "label": "compared against",
+      "to": "alert_threshold"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a derived observation result to one or more source observation results used to calculate, infer, or summarise it.",
+      "from": "observation_result",
+      "id": "observation_derived_from_observation",
+      "kind": "object_property",
+      "label": "derived from observation",
+      "to": "observation_result"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates an observation result to its interpretation.",
+      "from": "observation_result",
+      "id": "observation_has_interpretation",
+      "kind": "object_property",
+      "label": "has interpretation",
+      "to": "measurement_interpretation"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Observation Result to Quantity Value.",
+      "from": "observation_result",
+      "id": "observation_has_quantity_value",
+      "kind": "object_property",
+      "label": "has quantity value",
+      "to": "quantity_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates an observation result to the reference range used for interpretation.",
+      "from": "observation_result",
+      "id": "observation_has_reference_range",
+      "kind": "object_property",
+      "label": "has reference range",
+      "to": "reference_range"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Observation Result to Score Value.",
+      "from": "observation_result",
+      "id": "observation_has_score_value",
+      "kind": "object_property",
+      "label": "has score value",
+      "to": "score_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates an observation result to an interpreted threshold category.",
+      "from": "observation_result",
+      "id": "observation_has_threshold_category",
+      "kind": "object_property",
+      "label": "has threshold category",
+      "to": "threshold_category"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Person to Measurement Event.",
+      "from": "person",
+      "id": "person_participates_in_measurement",
+      "kind": "object_property",
+      "label": "participates in",
+      "to": "measurement_event"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Measurement Protocol to Measurement Instruction.",
+      "from": "measurement_protocol",
+      "id": "protocol_has_instruction",
+      "kind": "object_property",
+      "label": "has instruction",
+      "to": "measurement_instruction"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Measurement Protocol to Schedule.",
+      "from": "measurement_protocol",
+      "id": "protocol_has_schedule",
+      "kind": "object_property",
+      "label": "has schedule",
+      "to": "schedule"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the measurement method prescribed or recommended by a protocol.",
+      "from": "measurement_protocol",
+      "id": "protocol_specifies_method",
+      "kind": "object_property",
+      "label": "specifies method",
+      "to": "measurement_method"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the parameter that the protocol is designed to measure.",
+      "from": "measurement_protocol",
+      "id": "protocol_specifies_parameter",
+      "kind": "object_property",
+      "label": "specifies parameter",
+      "to": "measurable_parameter"
+    },
+    {
+      "confidence": "high",
+      "description": "Associates a quantitative value with the unit in which it is expressed.",
+      "from": "quantity_value",
+      "id": "quantity_value_has_unit",
+      "kind": "object_property",
+      "label": "has unit",
+      "to": "unit"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/measurement-biomarker",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "activity_execution_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "measurement_event"
+      ],
+      "parent": "activity_execution"
+    },
+    {
+      "confidence": "high",
+      "id": "biomarker_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "cardiac_biomarker"
+      ],
+      "parent": "biomarker"
+    },
+    {
+      "confidence": "high",
+      "id": "data_source_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "clinical_record_data_source",
+        "device_data_source",
+        "questionnaire_data_source",
+        "self_reported_data_source"
+      ],
+      "parent": "data_source"
+    },
+    {
+      "confidence": "high",
+      "id": "device_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "measurement_device"
+      ],
+      "parent": "device"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "measurement_quality",
+        "threshold_category"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "above_reference_range",
+        "below_reference_range",
+        "critical_result",
+        "incomplete_measurement",
+        "indeterminate_result",
+        "invalid_measurement",
+        "quality_not_assessed",
+        "suspect_measurement",
+        "valid_measurement",
+        "within_reference_range"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "knowledge_resource_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "evidence_source"
+      ],
+      "parent": "knowledge_resource"
+    },
+    {
+      "confidence": "high",
+      "id": "measurable_parameter_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "behavioural_parameter",
+        "biomarker",
+        "derived_parameter",
+        "engagement_parameter",
+        "patient_reported_outcome",
+        "physical_performance_parameter",
+        "physiological_parameter",
+        "psychological_parameter",
+        "vital_sign"
+      ],
+      "parent": "measurable_parameter"
+    },
+    {
+      "confidence": "high",
+      "id": "measurement_context_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "clinical_visit_context",
+        "home_monitoring_context",
+        "symptom_triggered_context"
+      ],
+      "parent": "measurement_context"
+    },
+    {
+      "confidence": "high",
+      "id": "measurement_instrument_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "measurement_device",
+        "questionnaire"
+      ],
+      "parent": "measurement_instrument"
+    },
+    {
+      "confidence": "high",
+      "id": "measurement_protocol_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "blood_pressure_measurement_protocol",
+        "body_composition_protocol",
+        "ecg_monitoring_protocol",
+        "laboratory_protocol",
+        "physical_performance_protocol",
+        "questionnaire_protocol"
+      ],
+      "parent": "measurement_protocol"
+    },
+    {
+      "confidence": "high",
+      "id": "measurement_quality_instances",
+      "interpretation": "instance",
+      "members": [
+        "incomplete_measurement",
+        "invalid_measurement",
+        "quality_not_assessed",
+        "suspect_measurement",
+        "valid_measurement"
+      ],
+      "parent": "measurement_quality"
+    },
+    {
+      "confidence": "high",
+      "id": "physiological_parameter_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "anthropometric_parameter"
+      ],
+      "parent": "physiological_parameter"
+    },
+    {
+      "confidence": "high",
+      "id": "threshold_category_instances",
+      "interpretation": "instance",
+      "members": [
+        "above_reference_range",
+        "below_reference_range",
+        "critical_result",
+        "indeterminate_result",
+        "within_reference_range"
+      ],
+      "parent": "threshold_category"
+    }
+  ],
+  "title": "Measurement & Biomarker",
+  "version": "1.0.0"
+}

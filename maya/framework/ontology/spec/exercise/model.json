@@ -1,0 +1,596 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "exercise",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "An occurrence that realises or documents the execution of a planned activity, service interaction, assessment, session, or measurement.",
+      "id": "activity_execution",
+      "kind": "entity",
+      "label": "Activity Execution"
+    },
+    {
+      "description": "A controlled concept representing the operational or lifecycle state of a care-plan activity, such as planned, scheduled, in progress, completed, cancelled or missed.",
+      "id": "activity_status",
+      "kind": "entity",
+      "label": "Activity Status"
+    },
+    {
+      "description": "An exercise modality primarily involving sustained activity that increases cardiorespiratory demand.",
+      "id": "aerobic_exercise",
+      "kind": "entity",
+      "label": "Aerobic exercise"
+    },
+    {
+      "description": "An exercise modality intended to maintain or improve balance and postural control.",
+      "id": "balance_training",
+      "kind": "entity",
+      "label": "Balance training"
+    },
+    {
+      "description": "A planned activity within a care plan, including interventions, monitoring, assessment, follow-up, and surveillance.",
+      "id": "care_plan_activity",
+      "kind": "entity",
+      "label": "Care Plan Activity"
+    },
+    {
+      "description": "An exercise-training pattern involving a sequence of different exercises or stations.",
+      "id": "circuit_training",
+      "kind": "entity",
+      "label": "Circuit training"
+    },
+    {
+      "description": "An exercise modality combining two or more distinct exercise modalities within a programme or session.",
+      "id": "combined_training",
+      "kind": "entity",
+      "label": "Combined training"
+    },
+    {
+      "description": "An exercise-training pattern involving sustained activity without planned recovery intervals.",
+      "id": "continuous_training",
+      "kind": "entity",
+      "label": "Continuous training"
+    },
+    {
+      "description": "An exercise-activity type involving cycling on a bicycle or stationary cycle.",
+      "id": "cycling",
+      "kind": "entity",
+      "label": "Cycling"
+    },
+    {
+      "description": "A physical device used to support interaction, collect data or provide access to a digital service.",
+      "id": "device",
+      "kind": "entity",
+      "label": "Device"
+    },
+    {
+      "description": "A specific exercise activity included in a planned or performed session, such as walking, cycling, squats, sit-ups, stretching, or resistance exercise.",
+      "id": "exercise_activity",
+      "kind": "entity",
+      "label": "Exercise Activity"
+    },
+    {
+      "description": "A controlled concept representing a specific named exercise activity or movement, such as walking, cycling, squatting or resistance-band rowing.",
+      "id": "exercise_activity_type",
+      "kind": "entity",
+      "label": "Exercise Activity Type"
+    },
+    {
+      "description": "An assessment comparing planned exercise with performed exercise to determine completion, adherence, deviation, or barriers.",
+      "id": "exercise_adherence_assessment",
+      "kind": "entity",
+      "label": "Exercise Adherence Assessment"
+    },
+    {
+      "description": "The result of an exercise adherence assessment, such as adherence percentage, completion status, missed session, partial completion, or exceeded target.",
+      "id": "exercise_adherence_result",
+      "kind": "entity",
+      "label": "Exercise Adherence Result"
+    },
+    {
+      "description": "A value object representing planned or actual exercise intensity, such as light, moderate, vigorous, RPE, target heart-rate zone, or workload.",
+      "id": "exercise_intensity",
+      "kind": "entity",
+      "label": "Intensity"
+    },
+    {
+      "description": "A controlled concept representing a qualitative band of intended or performed exercise effort, such as light, moderate, vigorous or maximal intensity.",
+      "id": "exercise_intensity_level",
+      "kind": "entity",
+      "label": "Exercise Intensity Level"
+    },
+    {
+      "description": "An intervention involving prescribed, guided, or monitored physical activity or exercise.",
+      "id": "exercise_intervention",
+      "kind": "entity",
+      "label": "Exercise Intervention"
+    },
+    {
+      "description": "A controlled concept representing the broad physiological or training mode of an exercise activity, such as aerobic, resistance, flexibility or balance exercise.",
+      "id": "exercise_modality",
+      "kind": "entity",
+      "label": "Exercise Modality"
+    },
+    {
+      "description": "A person-specific information specification defining intended exercise activities and their frequency, intensity, duration, sets, repetitions, load, rest, and progression.",
+      "id": "exercise_prescription",
+      "kind": "entity",
+      "label": "Exercise Prescription"
+    },
+    {
+      "description": "A set within an exercise prescription or performed session, grouping repeated executions of an activity.",
+      "id": "exercise_set",
+      "kind": "entity",
+      "label": "Exercise Set"
+    },
+    {
+      "description": "A controlled concept representing the organisational pattern through which an exercise activity is performed, such as continuous, interval, high-intensity interval or circuit training.",
+      "id": "exercise_training_pattern",
+      "kind": "entity",
+      "label": "Exercise Training Pattern"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "An exercise modality intended to maintain or improve range of motion and flexibility.",
+      "id": "flexibility_exercise",
+      "kind": "entity",
+      "label": "Flexibility exercise"
+    },
+    {
+      "description": "An interval-training pattern using repeated high-intensity work periods separated by recovery periods.",
+      "id": "high_intensity_interval_training",
+      "kind": "entity",
+      "label": "High-intensity interval training"
+    },
+    {
+      "description": "An exercise-training pattern alternating work periods with recovery or lower-intensity periods.",
+      "id": "interval_training",
+      "kind": "entity",
+      "label": "Interval training"
+    },
+    {
+      "description": "A planned care-plan activity intended to reduce risk, manage symptoms, improve health behaviour, support monitoring, or address survivorship needs.",
+      "id": "intervention",
+      "kind": "entity",
+      "label": "Intervention"
+    },
+    {
+      "description": "An exercise-intensity level representing light physical effort.",
+      "id": "light_intensity",
+      "kind": "entity",
+      "label": "Light intensity"
+    },
+    {
+      "description": "An exercise-intensity level representing effort at or near a person's maximum capacity.",
+      "id": "maximal_intensity",
+      "kind": "entity",
+      "label": "Maximal intensity"
+    },
+    {
+      "description": "Event in which a physiological, behavioural, psychological, performance, engagement or reported parameter is measured.",
+      "id": "measurement_event",
+      "kind": "entity",
+      "label": "Measurement Event"
+    },
+    {
+      "description": "An exercise-intensity level representing moderate physical effort.",
+      "id": "moderate_intensity",
+      "kind": "entity",
+      "label": "Moderate intensity"
+    },
+    {
+      "description": "The result produced by a measurement event, including numeric, categorical, score, textual, unit, threshold, and interpretation information.",
+      "id": "observation_result",
+      "kind": "entity",
+      "label": "Observation Result"
+    },
+    {
+      "description": "An exercise session that was actually performed by a person, including completed activities, actual duration, intensity, monitoring data, and adherence evidence.",
+      "id": "performed_exercise_session",
+      "kind": "entity",
+      "label": "Performed Exercise Session"
+    },
+    {
+      "description": "A scheduled occurrence of exercise that follows a particular prescription. It represents intention, not actual performance.",
+      "id": "planned_exercise_session",
+      "kind": "entity",
+      "label": "Planned Exercise Session"
+    },
+    {
+      "description": "An exercise-activity type involving performance of a press-up movement.",
+      "id": "press_up",
+      "kind": "entity",
+      "label": "Press-up"
+    },
+    {
+      "description": "An exercise-activity type involving a rowing movement performed with a resistance band.",
+      "id": "resistance_band_row",
+      "kind": "entity",
+      "label": "Resistance band row"
+    },
+    {
+      "description": "An exercise modality using resistance to improve muscular strength, endurance or function.",
+      "id": "resistance_training",
+      "kind": "entity",
+      "label": "Resistance training"
+    },
+    {
+      "description": "An exercise-activity type involving running on a suitable surface or route.",
+      "id": "running",
+      "kind": "entity",
+      "label": "Running"
+    },
+    {
+      "description": "An exercise-activity type involving performance of a squat movement.",
+      "id": "squat",
+      "kind": "entity",
+      "label": "Squat"
+    },
+    {
+      "description": "A general temporal entity used to group instants and intervals.",
+      "id": "temporal_entity",
+      "kind": "entity",
+      "label": "Temporal Entity"
+    },
+    {
+      "description": "A temporal point or instant used to timestamp records, events, assessments, schedules, and model executions.",
+      "id": "timepoint",
+      "kind": "entity",
+      "label": "Timepoint"
+    },
+    {
+      "description": "An exercise-activity type involving walking on a treadmill.",
+      "id": "treadmill_walking",
+      "kind": "entity",
+      "label": "Treadmill walking"
+    },
+    {
+      "description": "An exercise-intensity level representing vigorous physical effort.",
+      "id": "vigorous_intensity",
+      "kind": "entity",
+      "label": "Vigorous intensity"
+    },
+    {
+      "description": "An exercise-activity type involving walking on a suitable surface or route.",
+      "id": "walking",
+      "kind": "entity",
+      "label": "Walking"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Relates Exercise Activity Type to Exercise Modality.",
+      "from": "exercise_activity_type",
+      "id": "activity_type_has_modality",
+      "kind": "object_property",
+      "label": "has modality",
+      "to": "exercise_modality"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the prescription whose adherence is being assessed.",
+      "from": "exercise_adherence_assessment",
+      "id": "adherence_assessment_evaluates_prescription",
+      "kind": "object_property",
+      "label": "evaluates prescription",
+      "to": "exercise_prescription"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Exercise Adherence Assessment to Exercise Adherence Result.",
+      "from": "exercise_adherence_assessment",
+      "id": "adherence_assessment_has_result",
+      "kind": "object_property",
+      "label": "has adherence result",
+      "to": "exercise_adherence_result"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies performed sessions used as adherence evidence.",
+      "from": "exercise_adherence_assessment",
+      "id": "adherence_assessment_uses_performed_session",
+      "kind": "object_property",
+      "label": "uses performed session",
+      "to": "performed_exercise_session"
+    },
+    {
+      "confidence": "high",
+      "description": "Classifies the activity as walking, cycling, squat, etc.",
+      "from": "exercise_activity",
+      "id": "exercise_activity_has_activity_type",
+      "kind": "object_property",
+      "label": "has activity type",
+      "to": "exercise_activity_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Associates an activity with prescribed or reported intensity.",
+      "from": "exercise_activity",
+      "id": "exercise_activity_has_intensity",
+      "kind": "object_property",
+      "label": "has intensity",
+      "to": "exercise_intensity"
+    },
+    {
+      "confidence": "high",
+      "description": "Associates an activity with set, repetition, load, and rest information.",
+      "from": "exercise_activity",
+      "id": "exercise_activity_has_set",
+      "kind": "object_property",
+      "label": "has set",
+      "to": "exercise_set"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies continuous, interval, HIIT, circuit, or another pattern.",
+      "from": "exercise_activity",
+      "id": "exercise_activity_has_training_pattern",
+      "kind": "object_property",
+      "label": "has training pattern",
+      "to": "exercise_training_pattern"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the level of intensity.",
+      "from": "exercise_intensity",
+      "id": "exercise_intensity_has_level",
+      "kind": "object_property",
+      "label": "has level",
+      "to": "exercise_intensity_level"
+    },
+    {
+      "confidence": "high",
+      "description": "Associates the intervention with one or more operational prescriptions.",
+      "from": "exercise_intervention",
+      "id": "exercise_intervention_has_prescription",
+      "kind": "object_property",
+      "label": "has prescription",
+      "to": "exercise_prescription"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a prescription to the exercise activity it prescribes.",
+      "from": "exercise_prescription",
+      "id": "exercise_prescription_includes_activity",
+      "kind": "object_property",
+      "label": "includes activity",
+      "to": "exercise_activity"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies activities prescribed by the specification.",
+      "from": "exercise_prescription",
+      "id": "exercise_prescription_specifies_activity",
+      "kind": "object_property",
+      "label": "specifies activity",
+      "to": "exercise_activity"
+    },
+    {
+      "confidence": "high",
+      "description": "Associates physiological or performance measurements with the session.",
+      "from": "measurement_event",
+      "id": "measurement_event_occurs_during_performed_session",
+      "kind": "object_property",
+      "label": "occurs during",
+      "to": "performed_exercise_session"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Performed Exercise Session to Exercise Activity.",
+      "from": "performed_exercise_session",
+      "id": "performed_session_includes_activity",
+      "kind": "object_property",
+      "label": "includes activity",
+      "to": "exercise_activity"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Performed Exercise Session to Device.",
+      "from": "performed_exercise_session",
+      "id": "performed_session_monitored_by",
+      "kind": "object_property",
+      "label": "monitored by",
+      "to": "device"
+    },
+    {
+      "confidence": "high",
+      "description": "Connects a performed session to its planned occurrence, when one exists.",
+      "from": "performed_exercise_session",
+      "id": "performed_session_realises",
+      "kind": "object_property",
+      "label": "realises",
+      "to": "planned_exercise_session"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the prescription applicable to a planned session.",
+      "from": "planned_exercise_session",
+      "id": "planned_session_follows_prescription",
+      "kind": "object_property",
+      "label": "follows prescription",
+      "to": "exercise_prescription"
+    },
+    {
+      "confidence": "high",
+      "description": "Records states such as scheduled, cancelled, missed, or rescheduled.",
+      "from": "planned_exercise_session",
+      "id": "planned_session_has_status",
+      "kind": "object_property",
+      "label": "has status",
+      "to": "activity_status"
+    },
+    {
+      "confidence": "high",
+      "description": "Gives an individual planned session a specific scheduled time.",
+      "from": "planned_exercise_session",
+      "id": "planned_session_scheduled_at",
+      "kind": "object_property",
+      "label": "scheduled at",
+      "to": "timepoint"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/exercise",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "activity_execution_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "exercise_adherence_assessment",
+        "measurement_event",
+        "performed_exercise_session"
+      ],
+      "parent": "activity_execution"
+    },
+    {
+      "confidence": "high",
+      "id": "care_plan_activity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "intervention"
+      ],
+      "parent": "care_plan_activity"
+    },
+    {
+      "confidence": "high",
+      "id": "exercise_activity_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "cycling",
+        "press_up",
+        "resistance_band_row",
+        "running",
+        "squat",
+        "treadmill_walking",
+        "walking"
+      ],
+      "parent": "exercise_activity_type"
+    },
+    {
+      "confidence": "high",
+      "id": "exercise_intensity_level_instances",
+      "interpretation": "instance",
+      "members": [
+        "light_intensity",
+        "maximal_intensity",
+        "moderate_intensity",
+        "vigorous_intensity"
+      ],
+      "parent": "exercise_intensity_level"
+    },
+    {
+      "confidence": "high",
+      "id": "exercise_modality_instances",
+      "interpretation": "instance",
+      "members": [
+        "aerobic_exercise",
+        "balance_training",
+        "combined_training",
+        "flexibility_exercise",
+        "resistance_training"
+      ],
+      "parent": "exercise_modality"
+    },
+    {
+      "confidence": "high",
+      "id": "exercise_training_pattern_instances",
+      "interpretation": "instance",
+      "members": [
+        "circuit_training",
+        "continuous_training",
+        "high_intensity_interval_training",
+        "interval_training"
+      ],
+      "parent": "exercise_training_pattern"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "activity_status",
+        "exercise_activity_type",
+        "exercise_intensity_level",
+        "exercise_modality",
+        "exercise_training_pattern"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "aerobic_exercise",
+        "balance_training",
+        "circuit_training",
+        "combined_training",
+        "continuous_training",
+        "cycling",
+        "flexibility_exercise",
+        "high_intensity_interval_training",
+        "interval_training",
+        "light_intensity",
+        "maximal_intensity",
+        "moderate_intensity",
+        "press_up",
+        "resistance_band_row",
+        "resistance_training",
+        "running",
+        "squat",
+        "treadmill_walking",
+        "vigorous_intensity",
+        "walking"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "intervention_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "exercise_intervention"
+      ],
+      "parent": "intervention"
+    },
+    {
+      "confidence": "high",
+      "id": "observation_result_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "exercise_adherence_result"
+      ],
+      "parent": "observation_result"
+    },
+    {
+      "confidence": "high",
+      "id": "temporal_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "timepoint"
+      ],
+      "parent": "temporal_entity"
+    }
+  ],
+  "title": "Exercise & Physical Activity",
+  "version": "1.0.0"
+}

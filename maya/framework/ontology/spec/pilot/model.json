@@ -1,0 +1,459 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "pilot",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "An enrolment status indicating that the person's participation is currently active.",
+      "id": "active_enrolment_status",
+      "kind": "entity",
+      "label": "Active enrolment status"
+    },
+    {
+      "description": "An occurrence that realises or documents the execution of a planned activity, service interaction, assessment, session, or measurement.",
+      "id": "activity_execution",
+      "kind": "entity",
+      "label": "Activity Execution"
+    },
+    {
+      "description": "A study-timepoint type representing baseline.",
+      "id": "baseline_timepoint_type",
+      "kind": "entity",
+      "label": "Baseline timepoint"
+    },
+    {
+      "description": "An enrolment status indicating that the person completed the expected participation period or activities.",
+      "id": "completed_enrolment_status",
+      "kind": "entity",
+      "label": "Completed enrolment status"
+    },
+    {
+      "description": "A study-arm type identifying a participant group assigned to a comparator or control condition.",
+      "id": "control_arm_type",
+      "kind": "entity",
+      "label": "Control arm"
+    },
+    {
+      "description": "A study-timepoint type representing end of intervention.",
+      "id": "end_of_intervention_timepoint_type",
+      "kind": "entity",
+      "label": "End of intervention timepoint"
+    },
+    {
+      "description": "An enrolment status indicating that the person has been enrolled in the study or pilot.",
+      "id": "enrolled_status",
+      "kind": "entity",
+      "label": "Enrolled status"
+    },
+    {
+      "description": "A controlled concept representing the current participation status of a person’s enrolment in a pilot study, such as enrolled, active, completed or withdrawn.",
+      "id": "enrolment_status_value",
+      "kind": "entity",
+      "label": "Enrolment Status Value"
+    },
+    {
+      "description": "A pilot-phase type representing evaluation.",
+      "id": "evaluation_phase_type",
+      "kind": "entity",
+      "label": "Evaluation phase"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "A pilot-phase type representing feasibility.",
+      "id": "feasibility_phase_type",
+      "kind": "entity",
+      "label": "Feasibility phase"
+    },
+    {
+      "description": "A study-timepoint type representing follow up.",
+      "id": "follow_up_timepoint_type",
+      "kind": "entity",
+      "label": "Follow up timepoint"
+    },
+    {
+      "description": "A study-arm type identifying a participant group assigned to receive the intervention under evaluation.",
+      "id": "intervention_arm_type",
+      "kind": "entity",
+      "label": "Intervention arm"
+    },
+    {
+      "description": "A regional, linguistic and operational context used to localise services, dialogue and knowledge resources.",
+      "id": "locale",
+      "kind": "entity",
+      "label": "Locale"
+    },
+    {
+      "description": "A study-timepoint type representing mid intervention.",
+      "id": "mid_intervention_timepoint_type",
+      "kind": "entity",
+      "label": "Mid intervention timepoint"
+    },
+    {
+      "description": "A pilot-phase type representing needs assessment.",
+      "id": "needs_assessment_phase_type",
+      "kind": "entity",
+      "label": "Needs assessment phase"
+    },
+    {
+      "description": "The result produced by a measurement event, including numeric, categorical, score, textual, unit, threshold, and interpretation information.",
+      "id": "observation_result",
+      "kind": "entity",
+      "label": "Observation Result"
+    },
+    {
+      "description": "A contextual record connecting a person to a pilot study, site and phase and, where applicable, to a study arm, participation status and participation period.",
+      "id": "participant_enrolment",
+      "kind": "entity",
+      "label": "Participant Enrolment"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "A bounded stage of a pilot study, such as needs assessment, feasibility testing or evaluation.",
+      "id": "pilot_phase",
+      "kind": "entity",
+      "label": "Pilot Phase"
+    },
+    {
+      "description": "A controlled concept classifying the purpose or stage of a phase within a pilot study, such as needs assessment, feasibility or evaluation.",
+      "id": "pilot_phase_type",
+      "kind": "entity",
+      "label": "Pilot Phase Type"
+    },
+    {
+      "description": "A clinical, research or living-lab site responsible for recruitment, intervention delivery or study assessment.",
+      "id": "pilot_site",
+      "kind": "entity",
+      "label": "Pilot Site"
+    },
+    {
+      "description": "An operational representation of a pilot or evaluation, including its sites, phases, participant enrolments and study arms.",
+      "id": "pilot_study",
+      "kind": "entity",
+      "label": "Pilot Study"
+    },
+    {
+      "description": "An enrolment status indicating that the person is undergoing eligibility screening and is not yet enrolled.",
+      "id": "screening_enrolment_status",
+      "kind": "entity",
+      "label": "Screening enrolment status"
+    },
+    {
+      "description": "A study-specific participant group receiving a defined intervention or comparator condition.",
+      "id": "study_arm",
+      "kind": "entity",
+      "label": "Study Arm"
+    },
+    {
+      "description": "A controlled concept classifying the role of a participant group within a study design, such as intervention or control.",
+      "id": "study_arm_type",
+      "kind": "entity",
+      "label": "Study Arm Type"
+    },
+    {
+      "description": "A protocol-defined assessment point such as baseline, end of intervention or follow-up.",
+      "id": "study_timepoint",
+      "kind": "entity",
+      "label": "Study Timepoint"
+    },
+    {
+      "description": "A controlled concept classifying a protocol-defined point at which study activities or assessments are scheduled, such as baseline, end of intervention or follow-up.",
+      "id": "study_timepoint_type",
+      "kind": "entity",
+      "label": "Study Timepoint Type"
+    },
+    {
+      "description": "A planned or completed participant contact undertaken as part of a pilot study.",
+      "id": "study_visit",
+      "kind": "entity",
+      "label": "Study Visit"
+    },
+    {
+      "description": "A general temporal entity used to group instants and intervals.",
+      "id": "temporal_entity",
+      "kind": "entity",
+      "label": "Temporal Entity"
+    },
+    {
+      "description": "A temporal interval with duration or start and end bounds, used for treatment periods, schedule validity, and risk-profile validity.",
+      "id": "time_interval",
+      "kind": "entity",
+      "label": "Time Interval"
+    },
+    {
+      "description": "A temporal point or instant used to timestamp records, events, assessments, schedules, and model executions.",
+      "id": "timepoint",
+      "kind": "entity",
+      "label": "Timepoint"
+    },
+    {
+      "description": "An enrolment status indicating that the person withdrew or was withdrawn before completing participation.",
+      "id": "withdrawn_enrolment_status",
+      "kind": "entity",
+      "label": "Withdrawn enrolment status"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Identifies the study timepoint at which an observation was obtained.",
+      "from": "observation_result",
+      "id": "observation_associated_with_study_timepoint",
+      "kind": "object_property",
+      "label": "associated with study timepoint",
+      "to": "study_timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the participant's assigned study arm.",
+      "from": "participant_enrolment",
+      "id": "participant_enrolment_assigned_to_arm",
+      "kind": "object_property",
+      "label": "assigned to study arm",
+      "to": "study_arm"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the site responsible for the participant's enrolment.",
+      "from": "participant_enrolment",
+      "id": "participant_enrolment_at_site",
+      "kind": "object_property",
+      "label": "enrolment at site",
+      "to": "pilot_site"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the person represented by the enrolment.",
+      "from": "participant_enrolment",
+      "id": "participant_enrolment_for_person",
+      "kind": "object_property",
+      "label": "enrolment for",
+      "to": "person"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the current enrolment status.",
+      "from": "participant_enrolment",
+      "id": "participant_enrolment_has_status",
+      "kind": "object_property",
+      "label": "enrolment has status",
+      "to": "enrolment_status_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies a pilot phase in which the participant takes part.",
+      "from": "participant_enrolment",
+      "id": "participant_enrolment_in_phase",
+      "kind": "object_property",
+      "label": "enrolment has phase",
+      "to": "pilot_phase"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the study in which the person is enrolled.",
+      "from": "participant_enrolment",
+      "id": "participant_enrolment_in_study",
+      "kind": "object_property",
+      "label": "enrolment in study",
+      "to": "pilot_study"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the interval during which a person's enrolment in a pilot study is effective.",
+      "from": "participant_enrolment",
+      "id": "participant_enrolment_valid_during",
+      "kind": "object_property",
+      "label": "valid during",
+      "to": "time_interval"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies a study visit associated with a pilot phase.",
+      "from": "pilot_phase",
+      "id": "pilot_phase_has_visit",
+      "kind": "object_property",
+      "label": "has visit",
+      "to": "study_visit"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies a locale supported by the site.",
+      "from": "pilot_site",
+      "id": "pilot_site_has_locale",
+      "kind": "object_property",
+      "label": "has locale",
+      "to": "locale"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies an intervention or comparator arm.",
+      "from": "pilot_study",
+      "id": "pilot_study_has_arm",
+      "kind": "object_property",
+      "label": "has arm",
+      "to": "study_arm"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies an operational phase of the study.",
+      "from": "pilot_study",
+      "id": "pilot_study_has_phase",
+      "kind": "object_property",
+      "label": "has phase",
+      "to": "pilot_phase"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies a site participating in the pilot study.",
+      "from": "pilot_study",
+      "id": "pilot_study_has_pilot_site",
+      "kind": "object_property",
+      "label": "has pilot site",
+      "to": "pilot_site"
+    },
+    {
+      "confidence": "high",
+      "description": "Classifies a study timepoint as baseline, end of intervention, follow-up, or another controlled study-timepoint type.",
+      "from": "study_timepoint",
+      "id": "study_timepoint_has_type",
+      "kind": "object_property",
+      "label": "study timepoint has type",
+      "to": "study_timepoint_type"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/pilot",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "activity_execution_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "study_visit"
+      ],
+      "parent": "activity_execution"
+    },
+    {
+      "confidence": "high",
+      "id": "enrolment_status_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "active_enrolment_status",
+        "completed_enrolment_status",
+        "enrolled_status",
+        "screening_enrolment_status",
+        "withdrawn_enrolment_status"
+      ],
+      "parent": "enrolment_status_value"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "enrolment_status_value",
+        "pilot_phase_type",
+        "study_arm_type",
+        "study_timepoint_type"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "active_enrolment_status",
+        "baseline_timepoint_type",
+        "completed_enrolment_status",
+        "control_arm_type",
+        "end_of_intervention_timepoint_type",
+        "enrolled_status",
+        "evaluation_phase_type",
+        "feasibility_phase_type",
+        "follow_up_timepoint_type",
+        "intervention_arm_type",
+        "mid_intervention_timepoint_type",
+        "needs_assessment_phase_type",
+        "screening_enrolment_status",
+        "withdrawn_enrolment_status"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "pilot_phase_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "evaluation_phase_type",
+        "feasibility_phase_type",
+        "needs_assessment_phase_type"
+      ],
+      "parent": "pilot_phase_type"
+    },
+    {
+      "confidence": "high",
+      "id": "study_arm_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "control_arm_type",
+        "intervention_arm_type"
+      ],
+      "parent": "study_arm_type"
+    },
+    {
+      "confidence": "high",
+      "id": "study_timepoint_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "baseline_timepoint_type",
+        "end_of_intervention_timepoint_type",
+        "follow_up_timepoint_type",
+        "mid_intervention_timepoint_type"
+      ],
+      "parent": "study_timepoint_type"
+    },
+    {
+      "confidence": "high",
+      "id": "temporal_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "time_interval",
+        "timepoint"
+      ],
+      "parent": "temporal_entity"
+    },
+    {
+      "confidence": "high",
+      "id": "timepoint_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "study_timepoint"
+      ],
+      "parent": "timepoint"
+    }
+  ],
+  "title": "Pilot",
+  "version": "1.0.0"
+}
