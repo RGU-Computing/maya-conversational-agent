@@ -5,12 +5,13 @@ from __future__ import annotations
 import atexit
 import os
 import re
+import unicodedata
 from contextlib import ExitStack
 from typing import Dict, Tuple
 
 from langchain_core.embeddings import Embeddings
 from langgraph.checkpoint.base import BaseCheckpointSaver
-from langgraph.checkpoint.postgres import PostgresSaver
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.store.base import BaseStore
 from langgraph.store.postgres import PostgresStore
 
@@ -23,7 +24,6 @@ _STACK = ExitStack()
 atexit.register(_STACK.close)
 
 _STORE: BaseStore | None = None
-_CHECKPOINTER: BaseCheckpointSaver | None = None
 
 
 class DeterministicMemoryEmbeddings(Embeddings):
@@ -34,7 +34,7 @@ class DeterministicMemoryEmbeddings(Embeddings):
 
     def _embed(self, text: str) -> list[float]:
         values = [0.0] * self.size
-        for token in re.findall(r"[a-z0-9]+", text.lower()):
+        for token in re.findall(r"[^\W_]+", unicodedata.normalize("NFC", text).lower()):
             values[hash(token) % self.size] += 1.0
         norm = sum(value * value for value in values) ** 0.5 or 1.0
         return [value / norm for value in values]
@@ -51,20 +51,20 @@ def _connection_string() -> str:
     return conn or ""
 
 
-def _pool_config() -> Dict[str, int] | None:
+def _pool_config() -> Dict[str, int]:
     cfg: Dict[str, int] = {}
     if os.getenv(_ENV_POOL_MIN):
         cfg["min_size"] = int(os.getenv(_ENV_POOL_MIN))
     if os.getenv(_ENV_POOL_MAX):
         cfg["max_size"] = int(os.getenv(_ENV_POOL_MAX))
-    return cfg or None
+    return cfg
 
 
 def get_postgres_memory() -> Tuple[BaseStore, BaseCheckpointSaver]:
-    """Return the shared Postgres-backed store and checkpointer."""
-    global _STORE, _CHECKPOINTER
+    """Return the durable store and a fresh, session-only checkpointer."""
+    global _STORE
 
-    if _STORE is None or _CHECKPOINTER is None:
+    if _STORE is None:
         conn = _connection_string()
         embeddings = DeterministicMemoryEmbeddings(size=1536)
         if conn:
@@ -75,17 +75,15 @@ def get_postgres_memory() -> Tuple[BaseStore, BaseCheckpointSaver]:
                 "fields": ["question"],
             }
 
-            store_cm = (
-                PostgresStore.from_conn_string(conn, pool_config=pool, index=index_config)
-                if pool
-                else PostgresStore.from_conn_string(conn, index=index_config)
+            store_cm = PostgresStore.from_conn_string(
+                conn,
+                pool_config=pool,
+                index=index_config,
             )
 
             _STORE = _STACK.enter_context(store_cm)
-            _CHECKPOINTER = _STACK.enter_context(PostgresSaver.from_conn_string(conn))
             _STORE.setup()
-            _CHECKPOINTER.setup()
         else:
             raise RuntimeError("MAYA_DB_URI or DATABASE_URL must be set for memory persistence.")
 
-    return _STORE, _CHECKPOINTER
+    return _STORE, InMemorySaver()

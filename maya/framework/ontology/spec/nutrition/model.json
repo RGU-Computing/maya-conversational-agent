@@ -1,0 +1,251 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "nutrition",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "A dietary component representing added sugar as a target of nutrition guidance.",
+      "id": "added_sugar",
+      "kind": "entity",
+      "label": "Added sugar"
+    },
+    {
+      "description": "A nutrition action indicating that the targeted dietary component should be avoided.",
+      "id": "avoid",
+      "kind": "entity",
+      "label": "Avoid"
+    },
+    {
+      "description": "A planned activity within a care plan, including interventions, monitoring, assessment, follow-up, and surveillance.",
+      "id": "care_plan_activity",
+      "kind": "entity",
+      "label": "Care Plan Activity"
+    },
+    {
+      "description": "A controlled concept representing the food group, nutrient, beverage, or dietary feature addressed by a nutrition recommendation.",
+      "id": "dietary_component",
+      "kind": "entity",
+      "label": "Dietary Component"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "A dietary component representing fruit and vegetables as a target of nutrition guidance.",
+      "id": "fruit_and_vegetables",
+      "kind": "entity",
+      "label": "Fruit and vegetables"
+    },
+    {
+      "description": "A nutrition action indicating that the targeted dietary component should be increased.",
+      "id": "increase",
+      "kind": "entity",
+      "label": "Increase"
+    },
+    {
+      "description": "A planned care-plan activity intended to reduce risk, manage symptoms, improve health behaviour, support monitoring, or address survivorship needs.",
+      "id": "intervention",
+      "kind": "entity",
+      "label": "Intervention"
+    },
+    {
+      "description": "A nutrition action indicating that the current intake of the targeted dietary component should be maintained.",
+      "id": "maintain",
+      "kind": "entity",
+      "label": "Maintain"
+    },
+    {
+      "description": "A controlled concept representing the intended change to a dietary component, such as increase, reduce, maintain, avoid, or replace.",
+      "id": "nutrition_action_type",
+      "kind": "entity",
+      "label": "Nutrition Action Type"
+    },
+    {
+      "description": "A person-specific instruction or target forming part of a nutrition intervention, such as increasing vegetable intake or reducing salt consumption.",
+      "id": "nutrition_instruction",
+      "kind": "entity",
+      "label": "Nutrition Instruction"
+    },
+    {
+      "description": "An intervention involving dietary guidance, nutrition coaching, or behaviour change related to cardiometabolic risk.",
+      "id": "nutrition_intervention",
+      "kind": "entity",
+      "label": "Nutrition Intervention"
+    },
+    {
+      "description": "A nutrition action indicating that the targeted dietary component should be reduced.",
+      "id": "reduce",
+      "kind": "entity",
+      "label": "Reduce"
+    },
+    {
+      "description": "A nutrition action indicating that the targeted dietary component should be replaced with an identified alternative.",
+      "id": "replace",
+      "kind": "entity",
+      "label": "Replace"
+    },
+    {
+      "description": "A dietary component representing saturated fat as a target of nutrition guidance.",
+      "id": "saturated_fat",
+      "kind": "entity",
+      "label": "Saturated fat"
+    },
+    {
+      "description": "A structured plan for when an activity, protocol, visit, or reminder should occur.",
+      "id": "schedule",
+      "kind": "entity",
+      "label": "Schedule"
+    },
+    {
+      "description": "A dietary component representing sodium as a target of nutrition guidance.",
+      "id": "sodium",
+      "kind": "entity",
+      "label": "Sodium"
+    },
+    {
+      "description": "A dietary component representing water as a target of nutrition guidance.",
+      "id": "water",
+      "kind": "entity",
+      "label": "Water"
+    },
+    {
+      "description": "A dietary component representing whole grains as a target of nutrition guidance.",
+      "id": "whole_grains",
+      "kind": "entity",
+      "label": "Whole grains"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Identifies the intended change to the targeted dietary component.",
+      "from": "nutrition_instruction",
+      "id": "nutrition_instruction_has_action_type",
+      "kind": "object_property",
+      "label": "has action type",
+      "to": "nutrition_action_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Specifies when or how frequently the instruction should be followed.",
+      "from": "nutrition_instruction",
+      "id": "nutrition_instruction_has_schedule",
+      "kind": "object_property",
+      "label": "has schedule",
+      "to": "schedule"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the dietary component addressed by the instruction.",
+      "from": "nutrition_instruction",
+      "id": "nutrition_instruction_targets_component",
+      "kind": "object_property",
+      "label": "targets component",
+      "to": "dietary_component"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a nutrition intervention to a nutrition instruction included in it.",
+      "from": "nutrition_intervention",
+      "id": "nutrition_intervention_specifies_instruction",
+      "kind": "object_property",
+      "label": "specifies instruction",
+      "to": "nutrition_instruction"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/nutrition",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "care_plan_activity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "intervention"
+      ],
+      "parent": "care_plan_activity"
+    },
+    {
+      "confidence": "high",
+      "id": "dietary_component_instances",
+      "interpretation": "instance",
+      "members": [
+        "added_sugar",
+        "fruit_and_vegetables",
+        "saturated_fat",
+        "sodium",
+        "water",
+        "whole_grains"
+      ],
+      "parent": "dietary_component"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "dietary_component",
+        "nutrition_action_type"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "added_sugar",
+        "avoid",
+        "fruit_and_vegetables",
+        "increase",
+        "maintain",
+        "reduce",
+        "replace",
+        "saturated_fat",
+        "sodium",
+        "water",
+        "whole_grains"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "intervention_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "nutrition_intervention"
+      ],
+      "parent": "intervention"
+    },
+    {
+      "confidence": "high",
+      "id": "nutrition_action_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "avoid",
+        "increase",
+        "maintain",
+        "reduce",
+        "replace"
+      ],
+      "parent": "nutrition_action_type"
+    }
+  ],
+  "title": "Nutrition",
+  "version": "1.0.0"
+}

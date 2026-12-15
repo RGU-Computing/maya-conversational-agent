@@ -1,0 +1,863 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "knowledge_resource",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "Accessibility characteristics available in a resource.",
+      "id": "accessibility_feature",
+      "kind": "entity",
+      "label": "Accessibility Feature"
+    },
+    {
+      "description": "A content-complexity level indicating advanced complexity.",
+      "id": "advanced_complexity",
+      "kind": "entity",
+      "label": "Advanced complexity"
+    },
+    {
+      "description": "An entity capable of performing actions or generating outputs for which responsibility or provenance may be recorded.",
+      "id": "agent",
+      "kind": "entity",
+      "label": "Agent"
+    },
+    {
+      "description": "A textual or structured condition used to determine whether a knowledge resource or recommendation is relevant to a particular person, population, or context.",
+      "id": "applicability_criterion",
+      "kind": "entity",
+      "label": "Applicability Criterion"
+    },
+    {
+      "description": "A resource format that uses audio as its primary presentation format.",
+      "id": "audio",
+      "kind": "entity",
+      "label": "Audio"
+    },
+    {
+      "description": "An accessibility feature providing spoken narration of written or visual content.",
+      "id": "audio_narration",
+      "kind": "entity",
+      "label": "Audio narration"
+    },
+    {
+      "description": "A resource-audience type representing adolescent and young adult cancer survivors.",
+      "id": "aya_survivor_audience",
+      "kind": "entity",
+      "label": "AYA survivor audience"
+    },
+    {
+      "description": "An accessibility feature providing synchronized textual representation of spoken or relevant audio content.",
+      "id": "captions",
+      "kind": "entity",
+      "label": "Captions"
+    },
+    {
+      "description": "Effects of cancer and its treatment on the heart and blood vessels that persist or emerge after treatment, including associated risk factors, symptom awareness and long-term cardiovascular health.",
+      "id": "cardiovascular_late_effects",
+      "kind": "entity",
+      "label": "Cardiovascular late effects"
+    },
+    {
+      "description": "A planned activity within a care plan, including interventions, monitoring, assessment, follow-up, and surveillance.",
+      "id": "care_plan_activity",
+      "kind": "entity",
+      "label": "Care Plan Activity"
+    },
+    {
+      "description": "A resource-audience type representing people who provide practical, emotional or care-related support.",
+      "id": "caregiver_audience",
+      "kind": "entity",
+      "label": "Caregiver audience"
+    },
+    {
+      "description": "A structured resource specifying how a clinical, monitoring, assessment, or study procedure should be performed.",
+      "id": "clinical_protocol",
+      "kind": "entity",
+      "label": "Clinical Protocol"
+    },
+    {
+      "description": "A resource-audience type representing clinicians and other healthcare professionals.",
+      "id": "clinician_audience",
+      "kind": "entity",
+      "label": "Clinician audience"
+    },
+    {
+      "description": "A recommendation-strength value indicating that the appropriate action may depend on preferences, circumstances or additional judgement.",
+      "id": "conditional_recommendation",
+      "kind": "entity",
+      "label": "Conditional recommendation"
+    },
+    {
+      "description": "Describes the complexity of the content.",
+      "id": "content_complexity_level",
+      "kind": "entity",
+      "label": "Content Complexity Level"
+    },
+    {
+      "description": "A condition in which a recommended activity or intervention should not be used, or should be used only with additional assessment or supervision.",
+      "id": "contraindication",
+      "kind": "entity",
+      "label": "Contraindication"
+    },
+    {
+      "description": "A software-based agent that performs actions or generates outputs within a defined capability and safety scope.",
+      "id": "digital_agent",
+      "kind": "entity",
+      "label": "Digital Agent"
+    },
+    {
+      "description": "Use of digital health technologies, privacy and personal-data use, and the credibility, transparency and reliability of digital health information and services.",
+      "id": "digital_health_privacy_and_trust",
+      "kind": "entity",
+      "label": "Digital health, privacy and trust"
+    },
+    {
+      "description": "A resource designed to improve knowledge, understanding, skills, confidence, or self-management.",
+      "id": "educational_resource",
+      "kind": "entity",
+      "label": "Educational Resource"
+    },
+    {
+      "description": "A controlled assessment of the certainty or quality of evidence, interpreted according to a named grading scheme.",
+      "id": "evidence_grade",
+      "kind": "entity",
+      "label": "Evidence Grade"
+    },
+    {
+      "description": "A publication, study, review, dataset, or other knowledge resource that reports or synthesises supporting evidence.",
+      "id": "evidence_source",
+      "kind": "entity",
+      "label": "Evidence Source"
+    },
+    {
+      "description": "A resource purpose indicating that the resource is intended to explain a health topic.",
+      "id": "explain_health_topic",
+      "kind": "entity",
+      "label": "Explain health topic"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "",
+      "id": "external_d5405a29_agent",
+      "kind": "entity",
+      "label": "Agent"
+    },
+    {
+      "description": "A resource-audience type representing family members of the person receiving care or support.",
+      "id": "family_audience",
+      "kind": "entity",
+      "label": "Family audience"
+    },
+    {
+      "description": "Ongoing care and support after primary cancer treatment, including monitoring, health management, psychosocial wellbeing and adjustment to everyday life.",
+      "id": "follow_up_care",
+      "kind": "entity",
+      "label": "Follow-up care"
+    },
+    {
+      "description": "A content-complexity level indicating foundational complexity.",
+      "id": "foundational_complexity",
+      "kind": "entity",
+      "label": "Foundational complexity"
+    },
+    {
+      "description": "A systematically developed knowledge resource containing recommendations intended to support health, care, or policy decisions.",
+      "id": "guideline",
+      "kind": "entity",
+      "label": "Guideline"
+    },
+    {
+      "description": "An intervention intended to improve a person's understanding, confidence, or ability to act on health information.",
+      "id": "health_literacy_intervention",
+      "kind": "entity",
+      "label": "Health Literacy Intervention"
+    },
+    {
+      "description": "A controlled concept classifying an actionable health-literacy support need identified through assessment or dialogue.",
+      "id": "health_literacy_need_type",
+      "kind": "entity",
+      "label": "Health Literacy Need Type"
+    },
+    {
+      "description": "A resource specifically designed to address one or more health-literacy dimensions or needs.",
+      "id": "health_literacy_resource",
+      "kind": "entity",
+      "label": "Health Literacy Resource"
+    },
+    {
+      "description": "An evidence grade indicating high certainty in the relevant body of evidence under the stated grading approach.",
+      "id": "high_certainty_evidence",
+      "kind": "entity",
+      "label": "High certainty evidence"
+    },
+    {
+      "description": "A resource format that uses infographic as its primary presentation format.",
+      "id": "infographic",
+      "kind": "entity",
+      "label": "Infographic"
+    },
+    {
+      "description": "A resource format that uses interactive dialogue as its primary presentation format.",
+      "id": "interactive_dialogue",
+      "kind": "entity",
+      "label": "Interactive dialogue"
+    },
+    {
+      "description": "A planned care-plan activity intended to reduce risk, manage symptoms, improve health behaviour, support monitoring, or address survivorship needs.",
+      "id": "intervention",
+      "kind": "entity",
+      "label": "Intervention"
+    },
+    {
+      "description": "An identifiable information resource used to support education, evidence-grounded dialogue, recommendations, care activities, or clinical and study procedures.",
+      "id": "knowledge_resource",
+      "kind": "entity",
+      "label": "Knowledge Resource"
+    },
+    {
+      "description": "An evidence grade indicating low certainty in the relevant body of evidence under the stated grading approach.",
+      "id": "low_certainty_evidence",
+      "kind": "entity",
+      "label": "Low certainty evidence"
+    },
+    {
+      "description": "Emotional and psychological aspects of living with and after cancer, including worry, stress, mood, coping, adjustment and access to appropriate support.",
+      "id": "mental_health_and_emotional_wellbeing",
+      "kind": "entity",
+      "label": "Mental health and emotional wellbeing"
+    },
+    {
+      "description": "An evidence grade indicating moderate certainty in the relevant body of evidence under the stated grading approach.",
+      "id": "moderate_certainty_evidence",
+      "kind": "entity",
+      "label": "Moderate certainty evidence"
+    },
+    {
+      "description": "A resource format that uses multimodal resource as its primary presentation format.",
+      "id": "multimodal_resource",
+      "kind": "entity",
+      "label": "Multimodal resource"
+    },
+    {
+      "description": "Food, dietary patterns and nutritional needs relevant to cancer survivorship, including healthy eating, managing eating-related difficulties and understanding nutrition information.",
+      "id": "nutrition",
+      "kind": "entity",
+      "label": "Nutrition"
+    },
+    {
+      "description": "Physical activity, exercise and sedentary behaviour relevant to fitness, physical functioning, wellbeing and long-term health during cancer survivorship.",
+      "id": "physical_activity",
+      "kind": "entity",
+      "label": "Physical activity"
+    },
+    {
+      "description": "An accessibility feature presenting information using clear, direct and readily understandable language.",
+      "id": "plain_language",
+      "kind": "entity",
+      "label": "Plain language"
+    },
+    {
+      "description": "A recommendation directed towards policy, organisational, or health-system action.",
+      "id": "policy_recommendation",
+      "kind": "entity",
+      "label": "Policy Recommendation"
+    },
+    {
+      "description": "A computational, statistical, rule-based, or machine-learning model used to estimate cardiovascular risk or support monitoring decisions.",
+      "id": "prediction_model",
+      "kind": "entity",
+      "label": "Prediction Model"
+    },
+    {
+      "description": "A resource purpose indicating that the resource is intended to help a person prepare for a healthcare consultation.",
+      "id": "prepare_for_consultation",
+      "kind": "entity",
+      "label": "Prepare for consultation"
+    },
+    {
+      "description": "A resource format that uses quiz as its primary presentation format.",
+      "id": "quiz",
+      "kind": "entity",
+      "label": "Quiz"
+    },
+    {
+      "description": "A statement proposing an action, intervention, activity, or course of care for a specified population or context.",
+      "id": "recommendation",
+      "kind": "entity",
+      "label": "Recommendation"
+    },
+    {
+      "description": "A provenance record describing how an agent or process produced a recommendation from resources, observations, models, or profiles. Not needed if the agent only retrieves and presents approved content.",
+      "id": "recommendation_derivation",
+      "kind": "entity",
+      "label": "Recommendation Derivation"
+    },
+    {
+      "description": "Strength of a recommendation, kept separate from certainty of evidence.",
+      "id": "recommendation_strength",
+      "kind": "entity",
+      "label": "Recommendation Strength"
+    },
+    {
+      "description": "Intended audience of a knowledge resource.",
+      "id": "resource_audience_type",
+      "kind": "entity",
+      "label": "Resource Audience Type"
+    },
+    {
+      "description": "User-facing presentation format, distinct from technical file format.",
+      "id": "resource_format",
+      "kind": "entity",
+      "label": "Resource Format"
+    },
+    {
+      "description": "Intended educational or communication purpose.",
+      "id": "resource_purpose",
+      "kind": "entity",
+      "label": "Resource Purpose"
+    },
+    {
+      "description": "Subject focus used for identification or retrieval of a resource.",
+      "id": "resource_topic",
+      "kind": "entity",
+      "label": "Resource Topic"
+    },
+    {
+      "description": "A person-specific cardiovascular risk summary derived from cancer treatment exposures, clinical records, observations, lifestyle factors, and model outputs.",
+      "id": "risk_profile",
+      "kind": "entity",
+      "label": "Risk Profile"
+    },
+    {
+      "description": "An accessibility feature indicating that digital content is structured for use with screen-reading software.",
+      "id": "screen_reader_compatible",
+      "kind": "entity",
+      "label": "Screen-reader compatible"
+    },
+    {
+      "description": "Observing, measuring and recording symptoms, health indicators or health-related behaviours, including understanding measurements, tracking changes and communicating findings to the care team.",
+      "id": "self_monitoring",
+      "kind": "entity",
+      "label": "Self-monitoring"
+    },
+    {
+      "description": "Tobacco smoking, its health implications, smoking cessation and avoidance of tobacco-smoke exposure.",
+      "id": "smoking",
+      "kind": "entity",
+      "label": "Smoking"
+    },
+    {
+      "description": "A content-complexity level indicating standard complexity.",
+      "id": "standard_complexity",
+      "kind": "entity",
+      "label": "Standard complexity"
+    },
+    {
+      "description": "A recommendation-strength value indicating that the recommended action should generally be offered or followed when applicable.",
+      "id": "strong_recommendation",
+      "kind": "entity",
+      "label": "Strong recommendation"
+    },
+    {
+      "description": "A resource purpose indicating that the resource is intended to support a health-related behaviour change.",
+      "id": "support_behaviour_change",
+      "kind": "entity",
+      "label": "Support behaviour change"
+    },
+    {
+      "description": "A resource purpose indicating that the resource is intended to support navigation of healthcare or support services.",
+      "id": "support_care_navigation",
+      "kind": "entity",
+      "label": "Support care navigation"
+    },
+    {
+      "description": "A resource purpose indicating that the resource is intended to support appropriate disclosure or communication of health information.",
+      "id": "support_disclosure",
+      "kind": "entity",
+      "label": "Support disclosure"
+    },
+    {
+      "description": "A resource purpose indicating that the resource is intended to support health-related self-management.",
+      "id": "support_self_management",
+      "kind": "entity",
+      "label": "Support self management"
+    },
+    {
+      "description": "A subjective or observed health complaint relevant to monitoring, triage, assessment, or late-effect management.",
+      "id": "symptom",
+      "kind": "entity",
+      "label": "Symptom"
+    },
+    {
+      "description": "An accessibility feature providing a textual record of spoken or audiovisual content.",
+      "id": "transcript",
+      "kind": "entity",
+      "label": "Transcript"
+    },
+    {
+      "description": "An evidence grade indicating very low certainty in the relevant body of evidence under the stated grading approach.",
+      "id": "very_low_certainty_evidence",
+      "kind": "entity",
+      "label": "Very low certainty evidence"
+    },
+    {
+      "description": "A resource format that uses video as its primary presentation format.",
+      "id": "video",
+      "kind": "entity",
+      "label": "Video"
+    },
+    {
+      "description": "An accessibility feature providing a concise visual representation of the main information.",
+      "id": "visual_summary",
+      "kind": "entity",
+      "label": "Visual summary"
+    },
+    {
+      "description": "A resource format that uses written text as its primary presentation format.",
+      "id": "written_text",
+      "kind": "entity",
+      "label": "Written text"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Identifies an approved health-literacy resource delivered or used as part of the intervention.",
+      "from": "health_literacy_intervention",
+      "id": "health_literacy_intervention_uses_resource",
+      "kind": "object_property",
+      "label": "uses resource",
+      "to": "health_literacy_resource"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a health-literacy resource to the health-literacy support need it is designed to address.",
+      "from": "health_literacy_resource",
+      "id": "health_literacy_resource_addresses_need",
+      "kind": "object_property",
+      "label": "addresses need",
+      "to": "health_literacy_need_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Indicates that a recommendation appears within the knowledge resource.",
+      "from": "knowledge_resource",
+      "id": "knowledge_resource_contains_recommendation",
+      "kind": "object_property",
+      "label": "contains recommendation",
+      "to": "recommendation"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies accessibility support provided by the resource.",
+      "from": "knowledge_resource",
+      "id": "knowledge_resource_has_accessibility_feature",
+      "kind": "object_property",
+      "label": "has accessibility feature",
+      "to": "accessibility_feature"
+    },
+    {
+      "confidence": "high",
+      "description": "Describes conditions under which the resource is suitable.",
+      "from": "knowledge_resource",
+      "id": "knowledge_resource_has_applicability_criterion",
+      "kind": "object_property",
+      "label": "has applicability criterion",
+      "to": "applicability_criterion"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the intended audience.",
+      "from": "knowledge_resource",
+      "id": "knowledge_resource_has_audience",
+      "kind": "object_property",
+      "label": "has audience",
+      "to": "resource_audience_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the intended content-complexity level.",
+      "from": "knowledge_resource",
+      "id": "knowledge_resource_has_complexity_level",
+      "kind": "object_property",
+      "label": "has complexity level",
+      "to": "content_complexity_level"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the user-facing presentation format.",
+      "from": "knowledge_resource",
+      "id": "knowledge_resource_has_format",
+      "kind": "object_property",
+      "label": "has format",
+      "to": "resource_format"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the educational or communication purpose.",
+      "from": "knowledge_resource",
+      "id": "knowledge_resource_has_purpose",
+      "kind": "object_property",
+      "label": "has purpose",
+      "to": "resource_purpose"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies a health or care topic addressed by a knowledge resource.",
+      "from": "knowledge_resource",
+      "id": "knowledge_resource_has_topic",
+      "kind": "object_property",
+      "label": "has topic",
+      "to": "resource_topic"
+    },
+    {
+      "confidence": "high",
+      "description": "Indicates that a knowledge resource supplies evidence or justification for the recommendation.",
+      "from": "knowledge_resource",
+      "id": "knowledge_resource_supports_recommendation",
+      "kind": "object_property",
+      "label": "supports recommendation",
+      "to": "recommendation"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a recommendation to a symptom for which the recommendation is considered applicable, enabling retrieval of symptom-specific guidance. This relation expresses applicability, not diagnosis or causation.",
+      "from": "recommendation",
+      "id": "recommendation_applies_to_symptom",
+      "kind": "object_property",
+      "label": "applies to symptom",
+      "to": "symptom"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Recommendation Derivation to Digital Agent.",
+      "from": "recommendation_derivation",
+      "id": "recommendation_derivation_performed_by_agent",
+      "kind": "object_property",
+      "label": "performed by agent",
+      "to": "digital_agent"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Recommendation Derivation to Recommendation.",
+      "from": "recommendation_derivation",
+      "id": "recommendation_derivation_produces",
+      "kind": "object_property",
+      "label": "produces",
+      "to": "recommendation"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Recommendation Derivation to Knowledge Resource.",
+      "from": "recommendation_derivation",
+      "id": "recommendation_derivation_uses_knowledge_resource",
+      "kind": "object_property",
+      "label": "uses knowledge resource",
+      "to": "knowledge_resource"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Recommendation Derivation to Prediction Model.",
+      "from": "recommendation_derivation",
+      "id": "recommendation_derivation_uses_model",
+      "kind": "object_property",
+      "label": "uses model",
+      "to": "prediction_model"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Recommendation Derivation to Risk Profile.",
+      "from": "recommendation_derivation",
+      "id": "recommendation_derivation_uses_risk_profile",
+      "kind": "object_property",
+      "label": "uses risk profile",
+      "to": "risk_profile"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Recommendation to Applicability Criterion.",
+      "from": "recommendation",
+      "id": "recommendation_has_applicability_criterion",
+      "kind": "object_property",
+      "label": "has applicability criterion",
+      "to": "applicability_criterion"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Recommendation to Contraindication.",
+      "from": "recommendation",
+      "id": "recommendation_has_contraindication",
+      "kind": "object_property",
+      "label": "has contraindication",
+      "to": "contraindication"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Recommendation to Evidence Grade.",
+      "from": "recommendation",
+      "id": "recommendation_has_evidence_grade",
+      "kind": "object_property",
+      "label": "has evidence grade",
+      "to": "evidence_grade"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Recommendation to Care Plan Activity.",
+      "from": "recommendation",
+      "id": "recommendation_recommends_activity",
+      "kind": "object_property",
+      "label": "recommends activity",
+      "to": "care_plan_activity"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/knowledge-resource",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "accessibility_feature_instances",
+      "interpretation": "instance",
+      "members": [
+        "audio_narration",
+        "captions",
+        "plain_language",
+        "screen_reader_compatible",
+        "transcript",
+        "visual_summary"
+      ],
+      "parent": "accessibility_feature"
+    },
+    {
+      "confidence": "high",
+      "id": "agent_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "digital_agent"
+      ],
+      "parent": "agent"
+    },
+    {
+      "confidence": "high",
+      "id": "care_plan_activity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "intervention"
+      ],
+      "parent": "care_plan_activity"
+    },
+    {
+      "confidence": "high",
+      "id": "content_complexity_level_instances",
+      "interpretation": "instance",
+      "members": [
+        "advanced_complexity",
+        "foundational_complexity",
+        "standard_complexity"
+      ],
+      "parent": "content_complexity_level"
+    },
+    {
+      "confidence": "high",
+      "id": "evidence_grade_instances",
+      "interpretation": "instance",
+      "members": [
+        "high_certainty_evidence",
+        "low_certainty_evidence",
+        "moderate_certainty_evidence",
+        "very_low_certainty_evidence"
+      ],
+      "parent": "evidence_grade"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "accessibility_feature",
+        "content_complexity_level",
+        "evidence_grade",
+        "health_literacy_need_type",
+        "recommendation_strength",
+        "resource_audience_type",
+        "resource_format",
+        "resource_purpose",
+        "resource_topic"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "advanced_complexity",
+        "audio",
+        "audio_narration",
+        "aya_survivor_audience",
+        "captions",
+        "cardiovascular_late_effects",
+        "caregiver_audience",
+        "clinician_audience",
+        "conditional_recommendation",
+        "digital_health_privacy_and_trust",
+        "explain_health_topic",
+        "family_audience",
+        "follow_up_care",
+        "foundational_complexity",
+        "high_certainty_evidence",
+        "infographic",
+        "interactive_dialogue",
+        "low_certainty_evidence",
+        "mental_health_and_emotional_wellbeing",
+        "moderate_certainty_evidence",
+        "multimodal_resource",
+        "nutrition",
+        "physical_activity",
+        "plain_language",
+        "prepare_for_consultation",
+        "quiz",
+        "screen_reader_compatible",
+        "self_monitoring",
+        "smoking",
+        "standard_complexity",
+        "strong_recommendation",
+        "support_behaviour_change",
+        "support_care_navigation",
+        "support_disclosure",
+        "support_self_management",
+        "transcript",
+        "very_low_certainty_evidence",
+        "video",
+        "visual_summary",
+        "written_text"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_d5405a29_agent_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "agent"
+      ],
+      "parent": "external_d5405a29_agent"
+    },
+    {
+      "confidence": "high",
+      "id": "intervention_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "health_literacy_intervention"
+      ],
+      "parent": "intervention"
+    },
+    {
+      "confidence": "high",
+      "id": "knowledge_resource_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "clinical_protocol",
+        "educational_resource",
+        "evidence_source",
+        "guideline",
+        "health_literacy_resource"
+      ],
+      "parent": "knowledge_resource"
+    },
+    {
+      "confidence": "high",
+      "id": "recommendation_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "policy_recommendation"
+      ],
+      "parent": "recommendation"
+    },
+    {
+      "confidence": "high",
+      "id": "recommendation_strength_instances",
+      "interpretation": "instance",
+      "members": [
+        "conditional_recommendation",
+        "strong_recommendation"
+      ],
+      "parent": "recommendation_strength"
+    },
+    {
+      "confidence": "high",
+      "id": "resource_audience_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "aya_survivor_audience",
+        "caregiver_audience",
+        "clinician_audience",
+        "family_audience"
+      ],
+      "parent": "resource_audience_type"
+    },
+    {
+      "confidence": "high",
+      "id": "resource_format_instances",
+      "interpretation": "instance",
+      "members": [
+        "audio",
+        "infographic",
+        "interactive_dialogue",
+        "multimodal_resource",
+        "quiz",
+        "video",
+        "written_text"
+      ],
+      "parent": "resource_format"
+    },
+    {
+      "confidence": "high",
+      "id": "resource_purpose_instances",
+      "interpretation": "instance",
+      "members": [
+        "explain_health_topic",
+        "prepare_for_consultation",
+        "support_behaviour_change",
+        "support_care_navigation",
+        "support_disclosure",
+        "support_self_management"
+      ],
+      "parent": "resource_purpose"
+    },
+    {
+      "confidence": "high",
+      "id": "resource_topic_instances",
+      "interpretation": "instance",
+      "members": [
+        "cardiovascular_late_effects",
+        "digital_health_privacy_and_trust",
+        "follow_up_care",
+        "mental_health_and_emotional_wellbeing",
+        "nutrition",
+        "physical_activity",
+        "self_monitoring",
+        "smoking"
+      ],
+      "parent": "resource_topic"
+    }
+  ],
+  "title": "Guideline & Knowledge Resource",
+  "version": "1.0.0"
+}
