@@ -75,11 +75,11 @@ def load_split_models(root):
     entries = manifest["models"]
     ids = _ids([e["model_id"] for e in entries], "spec manifest")
     require(not (set(enabled) - set(ids)), f"Missing enabled spec models: {sorted(set(enabled) - set(ids))}")
-    files = {p.relative_to(folder).as_posix() for p in folder.rglob("*.json")}
+    files = {p.relative_to(folder).as_posix() for p in folder.rglob("*" if exported else "*.json") if p.is_file()}
     expected = {"manifest.json", *(f"{mid}/model.json" for mid in ids)}
     if exported:
         expected.add("ontology-index.json")
-    require(files == expected, f"Unexpected or missing spec JSON: {sorted(files ^ expected)}")
+    require(files == expected, f"Unexpected or missing spec files: {sorted(files ^ expected)}")
     mappings = root / "mappings"
     expected_mappings = {"manifest.json", *(f"{mid}.json" for mid in enabled)}
     actual_mappings = {p.relative_to(mappings).as_posix() for p in mappings.rglob("*.json")}
@@ -102,7 +102,11 @@ def load_split_models(root):
         for group in model["taxonomy_groups"]:
             require(isinstance(group.get("members"), list) and isinstance(group.get("interpretation"), str),
                     f"{mid}: invalid taxonomy {group['id']}")
-        for key in model.keys() - STRUCTURE:
+        descriptions = [model, *model["nodes"], *model["relations"]]
+        for item in descriptions:
+            if "description" in item:
+                require(isinstance(item["description"], str), f"{mid}: invalid description on {item.get('id', mid)}")
+        for key in model.keys() - STRUCTURE - {"description"}:
             require(exported and key in EXPORT_DEFAULTS and model[key] == EXPORT_DEFAULTS[key],
                     f"{mid}: unexpected spec field or agent setting {key}")
         models[mid] = model
@@ -121,7 +125,8 @@ def load_split_models(root):
             if edge["id"] in targets:
                 require(edge["to"] == targets[edge["id"]], f"{mid}: {edge['id']} target {edge['to']!r} differs from mapping expectation {targets[edge['id']]!r}")
         require(set(mapping) == {"model_id", *EXPORT_DEFAULTS}, f"{mid}: invalid or missing mapping fields")
-        combined[mid] = {**{key: models[mid][key] for key in STRUCTURE}, **mapping}
+        combined[mid] = {**{key: value for key, value in models[mid].items()
+                            if key in STRUCTURE or key == "description"}, **mapping}
     effective = {key: value for key, value in manifest.items() if key != "kind"}
     effective.update(models=[by_id[mid] for mid in enabled], runtime=policy["runtime"])
     return effective, combined, models, index

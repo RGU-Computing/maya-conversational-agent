@@ -1,0 +1,259 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "healthhub_service",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "An occurrence that realises or documents the execution of a planned activity, service interaction, assessment, session, or measurement.",
+      "id": "activity_execution",
+      "kind": "entity",
+      "label": "Activity Execution"
+    },
+    {
+      "description": "A planned activity within a care plan, including interventions, monitoring, assessment, follow-up, and surveillance.",
+      "id": "care_plan_activity",
+      "kind": "entity",
+      "label": "Care Plan Activity"
+    },
+    {
+      "description": "A physical device used to support interaction, collect data or provide access to a digital service.",
+      "id": "device",
+      "kind": "entity",
+      "label": "Device"
+    },
+    {
+      "description": "A digital-service type providing dialogue.",
+      "id": "dialogue_service_type",
+      "kind": "entity",
+      "label": "Dialogue service"
+    },
+    {
+      "description": "A digitally delivered function that supports monitoring, communication, education, coaching or care-plan activities.",
+      "id": "digital_service",
+      "kind": "entity",
+      "label": "Digital Service"
+    },
+    {
+      "description": "A controlled concept classifying the principal function of a digital service.",
+      "id": "digital_service_type",
+      "kind": "entity",
+      "label": "Digital Service Type"
+    },
+    {
+      "description": "A digital-service type providing exercise guidance.",
+      "id": "exercise_guidance_service_type",
+      "kind": "entity",
+      "label": "Exercise guidance service"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "An integrated digital-health platform through which MAYA provides participant-facing services and connects supported devices.",
+      "id": "health_hub",
+      "kind": "entity",
+      "label": "Health Hub"
+    },
+    {
+      "description": "A digital-service type providing health literacy.",
+      "id": "health_literacy_service_type",
+      "kind": "entity",
+      "label": "Health literacy service"
+    },
+    {
+      "description": "A digital-service type providing nutrition coaching.",
+      "id": "nutrition_coaching_service_type",
+      "kind": "entity",
+      "label": "Nutrition coaching service"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "A digital-service type providing remote monitoring.",
+      "id": "remote_monitoring_service_type",
+      "kind": "entity",
+      "label": "Remote monitoring service"
+    },
+    {
+      "description": "An occurrence in which a person accesses or uses a digital service, retained when service engagement needs to be recorded.",
+      "id": "service_use_event",
+      "kind": "entity",
+      "label": "Service Use Event"
+    },
+    {
+      "description": "A participant-facing device providing access to MAYA services and its conversational agent through a mirror-based interface.",
+      "id": "smart_mirror",
+      "kind": "entity",
+      "label": "Smart Mirror"
+    },
+    {
+      "description": "A digital-service type providing video consultation.",
+      "id": "video_consultation_service_type",
+      "kind": "entity",
+      "label": "Video consultation service"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Identifies the digital service intended to deliver or support a care-plan activity.",
+      "from": "care_plan_activity",
+      "id": "activity_delivered_through_service",
+      "kind": "object_property",
+      "label": "delivered through",
+      "to": "digital_service"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates an activity execution to the digital service through which it was performed or supported.",
+      "from": "activity_execution",
+      "id": "activity_execution_uses_service",
+      "kind": "object_property",
+      "label": "uses service",
+      "to": "digital_service"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a device to a digital service that users can access through it.",
+      "from": "device",
+      "id": "device_provides_access_to",
+      "kind": "object_property",
+      "label": "provides access to",
+      "to": "digital_service"
+    },
+    {
+      "confidence": "high",
+      "description": "Classifies the principal function of a digital service.",
+      "from": "digital_service",
+      "id": "digital_service_has_type",
+      "kind": "object_property",
+      "label": "has type",
+      "to": "digital_service_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a HealthHub deployment to a device that forms part of that deployment.",
+      "from": "health_hub",
+      "id": "health_hub_includes_device",
+      "kind": "object_property",
+      "label": "includes device",
+      "to": "device"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies a digital service made available through the health hub.",
+      "from": "health_hub",
+      "id": "health_hub_provides_service",
+      "kind": "object_property",
+      "label": "provides service",
+      "to": "digital_service"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the person who used the service.",
+      "from": "service_use_event",
+      "id": "service_use_event_has_user",
+      "kind": "object_property",
+      "label": "has user",
+      "to": "person"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies a care-plan activity supported during the service-use event.",
+      "from": "service_use_event",
+      "id": "service_use_event_supports_activity",
+      "kind": "object_property",
+      "label": "supports activity",
+      "to": "care_plan_activity"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the service accessed during the event.",
+      "from": "service_use_event",
+      "id": "service_use_event_uses_service",
+      "kind": "object_property",
+      "label": "uses service",
+      "to": "digital_service"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/healthhub-service",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "activity_execution_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "service_use_event"
+      ],
+      "parent": "activity_execution"
+    },
+    {
+      "confidence": "high",
+      "id": "device_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "smart_mirror"
+      ],
+      "parent": "device"
+    },
+    {
+      "confidence": "high",
+      "id": "digital_service_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "dialogue_service_type",
+        "exercise_guidance_service_type",
+        "health_literacy_service_type",
+        "nutrition_coaching_service_type",
+        "remote_monitoring_service_type",
+        "video_consultation_service_type"
+      ],
+      "parent": "digital_service_type"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "digital_service_type"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "dialogue_service_type",
+        "exercise_guidance_service_type",
+        "health_literacy_service_type",
+        "nutrition_coaching_service_type",
+        "remote_monitoring_service_type",
+        "video_consultation_service_type"
+      ],
+      "parent": "external_a6043d2b_concept"
+    }
+  ],
+  "title": "Health Hub Service",
+  "version": "1.0.0"
+}

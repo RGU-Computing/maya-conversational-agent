@@ -23,15 +23,23 @@ jobs:
         run: python -m maya.framework.ontology.check
       - name: Run registry, mapping and spec-only update tests
         run: python -m unittest -v maya.tests.test_ontology_runtime maya.tests.test_ontology_split
-      - name: Compare ontology terms, datatypes, prompts and writable bindings
+      - name: Review memory mappings and compare ontology changes
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          mkdir "$RUNNER_TEMP/ontology-base"
-          git archive "$BASE_SHA" maya/framework/ontology | tar -x -C "$RUNNER_TEMP/ontology-base"
-          python -m maya.framework.ontology.check --base "$RUNNER_TEMP/ontology-base/maya/framework/ontology" > "$RUNNER_TEMP/ontology-review.diff"
-          head -n 2 "$RUNNER_TEMP/ontology-review.diff" >> "$GITHUB_STEP_SUMMARY"
+          set -o pipefail
+          if git cat-file -e "$BASE_SHA:maya/framework/ontology" 2>/dev/null; then
+            mkdir "$RUNNER_TEMP/ontology-base"
+            git archive "$BASE_SHA" maya/framework/ontology | tar -x -C "$RUNNER_TEMP/ontology-base"
+            comparison=(--base "$RUNNER_TEMP/ontology-base/maya/framework/ontology")
+          else
+            # The legacy RDF layout has no comparable model registry.
+            git cat-file -e "$BASE_SHA:maya/framework/ontologies"
+            comparison=(--initial)
+          fi
+          python -m maya.framework.ontology.check "${comparison[@]}" > "$RUNNER_TEMP/ontology-review.diff"
+          sed '/^--- /,$d' "$RUNNER_TEMP/ontology-review.diff" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request'
         with:

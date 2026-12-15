@@ -1,48 +1,499 @@
 {
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
   "model_id": "cv_risk",
-  "title": "Cardiovascular Risk & Prediction",
-  "version": "0.1.0-draft",
-  "status": "draft_screenshot_translation",
-  "source": {
-    "type": "screenshot",
-    "path": "maya/models_screenshots/cv_risk.png",
-    "extracted_at": "2026-07-08"
-  },
+  "model_kinds": [
+    "data_schema"
+  ],
   "nodes": [
-    {"id": "person", "label": "Person", "kind": "entity"},
-    {"id": "cancer_survivor_role", "label": "CancerSurvivorRole", "kind": "entity"},
-    {"id": "model_execution", "label": "ModelExecution", "kind": "entity"},
-    {"id": "prediction_model", "label": "PredictionModel", "kind": "entity"},
-    {"id": "model_input", "label": "ModelInput", "kind": "entity"},
-    {"id": "person_attribute", "label": "PersonAttribute", "kind": "entity"},
-    {"id": "clinical_condition_record", "label": "ClinicalConditionRecord", "kind": "entity"},
-    {"id": "observation_result", "label": "ObservationResult", "kind": "entity"},
-    {"id": "treatment_exposure", "label": "TreatmentExposure", "kind": "entity"},
-    {"id": "timepoint", "label": "Timepoint", "kind": "entity"},
-    {"id": "risk_profile", "label": "RiskProfile", "kind": "entity"},
-    {"id": "care_plan", "label": "CarePlan", "kind": "entity"},
-    {"id": "time_interval", "label": "TimeInterval", "kind": "entity"},
-    {"id": "risk_estimate", "label": "RiskEstimate", "kind": "entity"},
-    {"id": "clinical_condition", "label": "ClinicalCondition", "kind": "entity"},
-    {"id": "adverse_cardiac_event", "label": "AdverseCardiacEvent", "kind": "entity"}
+    {
+      "description": "A cardiovascular event of concern for monitoring or prediction, such as heart failure, cardiomyopathy, arrhythmia, myocardial infarction, or hypertension-related complication.",
+      "id": "adverse_cardiac_event",
+      "kind": "entity",
+      "label": "Adverse Cardiac Event"
+    },
+    {
+      "description": "A clinical, psychosocial, metabolic, cardiovascular, or late-effect condition.",
+      "id": "clinical_condition",
+      "kind": "entity",
+      "label": "Clinical Condition"
+    },
+    {
+      "description": "A clinical record documenting the presence, absence, history, severity, status, or monitoring state of a clinical condition.",
+      "id": "clinical_condition_record",
+      "kind": "entity",
+      "label": "Clinical Condition Record"
+    },
+    {
+      "description": "A dated clinical statement or record about a person's health status, medication, condition, symptom, assessment, or care-relevant finding.",
+      "id": "clinical_record",
+      "kind": "entity",
+      "label": "Clinical Record"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "A risk-category value indicating high risk.",
+      "id": "high_risk",
+      "kind": "entity",
+      "label": "High risk"
+    },
+    {
+      "description": "A risk-category value indicating low risk.",
+      "id": "low_risk",
+      "kind": "entity",
+      "label": "Low risk"
+    },
+    {
+      "description": "A specific run of a prediction model using defined inputs at a given time to generate a risk profile or risk estimate.",
+      "id": "model_execution",
+      "kind": "entity",
+      "label": "Model Execution"
+    },
+    {
+      "description": "A structured input used by a prediction model execution, derived from person attributes, clinical records, treatment exposures, or observations.",
+      "id": "model_input",
+      "kind": "entity",
+      "label": "Model Input"
+    },
+    {
+      "description": "The direct output of a model execution, before or alongside conversion into a risk profile or risk estimate.",
+      "id": "model_output",
+      "kind": "entity",
+      "label": "Model Output"
+    },
+    {
+      "description": "A metric describing model performance, validation, calibration, discrimination, or reliability.",
+      "id": "model_performance_metric",
+      "kind": "entity",
+      "label": "Model Performance Metric"
+    },
+    {
+      "description": "A risk-category value indicating moderate risk.",
+      "id": "moderate_risk",
+      "kind": "entity",
+      "label": "Moderate risk"
+    },
+    {
+      "description": "A risk factor that may be changed or managed through lifestyle, clinical intervention, monitoring, education, medication, or care planning.",
+      "id": "modifiable_risk_factor",
+      "kind": "entity",
+      "label": "Modifiable Risk Factor"
+    },
+    {
+      "description": "A risk factor that cannot usually be changed through behaviour or intervention, such as age, prior treatment exposure, diagnosis history, or inherited predisposition.",
+      "id": "non_modifiable_risk_factor",
+      "kind": "entity",
+      "label": "Non Modifiable Risk Factor"
+    },
+    {
+      "description": "The result produced by a measurement event, including numeric, categorical, score, textual, unit, threshold, and interpretation information.",
+      "id": "observation_result",
+      "kind": "entity",
+      "label": "Observation Result"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "A recorded characteristic of a person that may be used for personalisation, risk assessment, eligibility, care planning, or study analysis.",
+      "id": "person_attribute",
+      "kind": "entity",
+      "label": "Person Attribute"
+    },
+    {
+      "description": "A computational, statistical, rule-based, or machine-learning model used to estimate cardiovascular risk or support monitoring decisions.",
+      "id": "prediction_model",
+      "kind": "entity",
+      "label": "Prediction Model"
+    },
+    {
+      "description": "The method used to assess risk, such as prediction model, rule-based stratification, clinician assessment, or guideline-based classification.",
+      "id": "risk_assessment_method",
+      "kind": "entity",
+      "label": "Risk Assessment Method"
+    },
+    {
+      "description": "A controlled concept representing a qualitative category assigned to a risk estimate, such as low, moderate, high or very high risk.",
+      "id": "risk_category_value",
+      "kind": "entity",
+      "label": "Risk Category Value"
+    },
+    {
+      "description": "A quantitative or categorical estimate of the likelihood, severity, or level of cardiovascular risk for a condition or adverse event.",
+      "id": "risk_estimate",
+      "kind": "entity",
+      "label": "Risk Estimate"
+    },
+    {
+      "description": "A factor that may increase, reduce, or modify a person's cardiovascular or late-effect risk.",
+      "id": "risk_factor",
+      "kind": "entity",
+      "label": "Risk Factor"
+    },
+    {
+      "description": "A representation of how much a specific factor contributes to a risk estimate or risk profile.",
+      "id": "risk_factor_contribution",
+      "kind": "entity",
+      "label": "Risk Factor Contribution"
+    },
+    {
+      "description": "A clinical or operational interpretation of a risk estimate, such as low concern, monitor routinely, review soon, or escalate.",
+      "id": "risk_interpretation",
+      "kind": "entity",
+      "label": "Risk Interpretation"
+    },
+    {
+      "description": "A person-specific cardiovascular risk summary derived from cancer treatment exposures, clinical records, observations, lifestyle factors, and model outputs.",
+      "id": "risk_profile",
+      "kind": "entity",
+      "label": "Risk Profile"
+    },
+    {
+      "description": "The future period over which a risk estimate applies, such as 1-year, 5-year, 10-year, or lifetime risk.",
+      "id": "risk_time_horizon",
+      "kind": "entity",
+      "label": "Risk Time Horizon"
+    },
+    {
+      "description": "A general temporal entity used to group instants and intervals.",
+      "id": "temporal_entity",
+      "kind": "entity",
+      "label": "Temporal Entity"
+    },
+    {
+      "description": "A temporal interval with duration or start and end bounds, used for treatment periods, schedule validity, and risk-profile validity.",
+      "id": "time_interval",
+      "kind": "entity",
+      "label": "Time Interval"
+    },
+    {
+      "description": "A temporal point or instant used to timestamp records, events, assessments, schedules, and model executions.",
+      "id": "timepoint",
+      "kind": "entity",
+      "label": "Timepoint"
+    },
+    {
+      "description": "A representation of a person’s exposure to a cancer treatment or treatment-related factor, modelled separately so it can be reused in risk prediction and survivorship assessment.",
+      "id": "treatment_exposure",
+      "kind": "entity",
+      "label": "Treatment Exposure"
+    },
+    {
+      "description": "A risk-category value indicating unknown risk.",
+      "id": "unknown_risk",
+      "kind": "entity",
+      "label": "Unknown risk"
+    },
+    {
+      "description": "A risk-category value indicating very high risk.",
+      "id": "very_high_risk",
+      "kind": "entity",
+      "label": "Very high risk"
+    }
   ],
+  "procedure_contracts": [],
   "relations": [
-    {"id": "person_has_role", "label": "hasRole", "from": "person", "to": "cancer_survivor_role", "kind": "object_property", "confidence": "high"},
-    {"id": "person_has_risk_profile", "label": "hasRiskProfile", "from": "person", "to": "risk_profile", "kind": "object_property", "confidence": "high"},
-    {"id": "risk_profile_assessed_at", "label": "assessedAt", "from": "risk_profile", "to": "timepoint", "kind": "object_property", "confidence": "high"},
-    {"id": "risk_profile_valid_during", "label": "validDuring", "from": "risk_profile", "to": "time_interval", "kind": "object_property", "confidence": "high"},
-    {"id": "risk_profile_includes_risk_estimate", "label": "includesRiskEstimate", "from": "risk_profile", "to": "risk_estimate", "kind": "object_property", "confidence": "high"},
-    {"id": "risk_profile_informs_care_plan", "label": "informs", "from": "risk_profile", "to": "care_plan", "kind": "object_property", "confidence": "high"},
-    {"id": "risk_estimate_estimates_condition_risk", "label": "estimatesRiskOf", "from": "risk_estimate", "to": "clinical_condition", "kind": "object_property", "confidence": "high"},
-    {"id": "risk_estimate_estimates_adverse_event_risk", "label": "estimatesRiskOf", "from": "risk_estimate", "to": "adverse_cardiac_event", "kind": "object_property", "confidence": "high"},
-    {"id": "model_execution_executes_model", "label": "executes", "from": "model_execution", "to": "prediction_model", "kind": "object_property", "confidence": "high"},
-    {"id": "model_execution_uses_input", "label": "usesInput", "from": "model_execution", "to": "model_input", "kind": "object_property", "confidence": "high"},
-    {"id": "model_execution_executed_at", "label": "executedAt", "from": "model_execution", "to": "timepoint", "kind": "object_property", "confidence": "high"},
-    {"id": "model_execution_generates_risk_profile", "label": "generates", "from": "model_execution", "to": "risk_profile", "kind": "object_property", "confidence": "high"},
-    {"id": "model_input_includes_person_attribute", "label": "includesPersonAttribute", "from": "model_input", "to": "person_attribute", "kind": "object_property", "confidence": "high"},
-    {"id": "model_input_includes_clinical_record", "label": "includesClinicalRecord", "from": "model_input", "to": "clinical_condition_record", "kind": "object_property", "confidence": "high"},
-    {"id": "model_input_derived_from_observation_result", "label": "derivedFrom", "from": "model_input", "to": "observation_result", "kind": "object_property", "confidence": "high"},
-    {"id": "model_input_includes_exposure", "label": "includesExposure", "from": "model_input", "to": "treatment_exposure", "kind": "object_property", "confidence": "high"}
+    {
+      "confidence": "high",
+      "description": "Relates Model Execution to Timepoint.",
+      "from": "model_execution",
+      "id": "model_execution_executed_at",
+      "kind": "object_property",
+      "label": "executed at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Model Execution to Prediction Model.",
+      "from": "model_execution",
+      "id": "model_execution_executes",
+      "kind": "object_property",
+      "label": "executes",
+      "to": "prediction_model"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Model Execution to Risk Profile.",
+      "from": "model_execution",
+      "id": "model_execution_generates_risk_profile",
+      "kind": "object_property",
+      "label": "generates",
+      "to": "risk_profile"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a model execution to its direct output.",
+      "from": "model_execution",
+      "id": "model_execution_has_output",
+      "kind": "object_property",
+      "label": "has output",
+      "to": "model_output"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Model Execution to Model Input.",
+      "from": "model_execution",
+      "id": "model_execution_uses_input",
+      "kind": "object_property",
+      "label": "uses input",
+      "to": "model_input"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Model Input to Observation Result.",
+      "from": "model_input",
+      "id": "model_input_derived_from_observation",
+      "kind": "object_property",
+      "label": "derived from",
+      "to": "observation_result"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Model Input to Clinical Condition Record.",
+      "from": "model_input",
+      "id": "model_input_includes_clinical_record",
+      "kind": "object_property",
+      "label": "includes clinical record",
+      "to": "clinical_condition_record"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Model Input to Treatment Exposure.",
+      "from": "model_input",
+      "id": "model_input_includes_exposure",
+      "kind": "object_property",
+      "label": "includes exposure",
+      "to": "treatment_exposure"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Model Input to Person Attribute.",
+      "from": "model_input",
+      "id": "model_input_includes_person_attribute",
+      "kind": "object_property",
+      "label": "includes person attribute",
+      "to": "person_attribute"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a model output to one or more risk estimates.",
+      "from": "model_output",
+      "id": "model_output_includes_risk_estimate",
+      "kind": "object_property",
+      "label": "includes risk estimate",
+      "to": "risk_estimate"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Person to Risk Profile.",
+      "from": "person",
+      "id": "person_has_risk_profile",
+      "kind": "object_property",
+      "label": "has risk profile",
+      "to": "risk_profile"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a prediction model to a validation or performance metric.",
+      "from": "prediction_model",
+      "id": "prediction_model_has_performance_metric",
+      "kind": "object_property",
+      "label": "has performance metric",
+      "to": "model_performance_metric"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Risk Estimate to Clinical Condition.",
+      "from": "risk_estimate",
+      "id": "risk_estimate_estimates_condition_risk",
+      "kind": "object_property",
+      "label": "estimates condition risk",
+      "to": "clinical_condition"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Risk Estimate to Adverse Cardiac Event.",
+      "from": "risk_estimate",
+      "id": "risk_estimate_estimates_event_risk",
+      "kind": "object_property",
+      "label": "estimates event risk",
+      "to": "adverse_cardiac_event"
+    },
+    {
+      "confidence": "high",
+      "description": "A controlled concept representing a qualitative category assigned to a risk estimate, such as low, moderate, high or very high risk.",
+      "from": "risk_estimate",
+      "id": "risk_estimate_has_category",
+      "kind": "object_property",
+      "label": "has category",
+      "to": "risk_category_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a risk estimate to a contribution made by a risk factor or model input.",
+      "from": "risk_estimate",
+      "id": "risk_estimate_has_contribution",
+      "kind": "object_property",
+      "label": "has contribution",
+      "to": "risk_factor_contribution"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a risk estimate to its interpretation for monitoring or management.",
+      "from": "risk_estimate",
+      "id": "risk_estimate_has_interpretation",
+      "kind": "object_property",
+      "label": "has interpretation",
+      "to": "risk_interpretation"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a risk estimate to the time horizon over which the estimate applies.",
+      "from": "risk_estimate",
+      "id": "risk_estimate_has_time_horizon",
+      "kind": "object_property",
+      "label": "has time horizon",
+      "to": "risk_time_horizon"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a contribution to the model input or factor it describes.",
+      "from": "risk_factor_contribution",
+      "id": "risk_factor_contribution_for_input",
+      "kind": "object_property",
+      "label": "contribution for input",
+      "to": "model_input"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a risk-factor contribution to the risk factor it represents.",
+      "from": "risk_factor_contribution",
+      "id": "risk_factor_contribution_for_risk_factor",
+      "kind": "object_property",
+      "label": "contribution for risk factor",
+      "to": "risk_factor"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Risk Profile to Timepoint.",
+      "from": "risk_profile",
+      "id": "risk_profile_assessed_at",
+      "kind": "object_property",
+      "label": "assessed at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a risk profile to the method used to assess or derive it.",
+      "from": "risk_profile",
+      "id": "risk_profile_has_assessment_method",
+      "kind": "object_property",
+      "label": "has assessment method",
+      "to": "risk_assessment_method"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Risk Profile to Risk Estimate.",
+      "from": "risk_profile",
+      "id": "risk_profile_includes_risk_estimate",
+      "kind": "object_property",
+      "label": "includes risk estimate",
+      "to": "risk_estimate"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates Risk Profile to Time Interval.",
+      "from": "risk_profile",
+      "id": "risk_profile_valid_during",
+      "kind": "object_property",
+      "label": "valid during",
+      "to": "time_interval"
+    }
   ],
-  "taxonomy_groups": []
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/cv-risk",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "clinical_record_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "clinical_condition_record"
+      ],
+      "parent": "clinical_record"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "risk_category_value"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "high_risk",
+        "low_risk",
+        "moderate_risk",
+        "unknown_risk",
+        "very_high_risk"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "risk_category_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "high_risk",
+        "low_risk",
+        "moderate_risk",
+        "unknown_risk",
+        "very_high_risk"
+      ],
+      "parent": "risk_category_value"
+    },
+    {
+      "confidence": "high",
+      "id": "risk_factor_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "modifiable_risk_factor",
+        "non_modifiable_risk_factor"
+      ],
+      "parent": "risk_factor"
+    },
+    {
+      "confidence": "high",
+      "id": "temporal_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "time_interval",
+        "timepoint"
+      ],
+      "parent": "temporal_entity"
+    }
+  ],
+  "title": "Cardiovascular Risk & Prediction",
+  "version": "1.0.0"
 }

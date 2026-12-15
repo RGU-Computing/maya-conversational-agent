@@ -1,47 +1,930 @@
 {
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
   "model_id": "social_context",
-  "title": "Social Context",
-  "version": "0.1.0-draft",
-  "status": "draft_screenshot_translation",
-  "source": {
-    "type": "screenshot",
-    "path": "maya/models_screenshots/social_context.png",
-    "extracted_at": "2026-07-08"
-  },
+  "model_kinds": [
+    "data_schema"
+  ],
   "nodes": [
-    {"id": "person", "label": "Person", "kind": "entity"},
-    {"id": "social_context_profile", "label": "SocialContextProfile", "kind": "entity"},
-    {"id": "social_context_record", "label": "SocialContextRecord", "kind": "entity"},
-    {"id": "care_plan_activity", "label": "CarePlanActivity", "kind": "entity"},
-    {"id": "dialogue_strategy", "label": "DialogueStrategy", "kind": "entity"},
-    {"id": "behaviour_record", "label": "BehaviourRecord", "kind": "entity"},
-    {"id": "timepoint", "label": "Timepoint", "kind": "entity"},
-    {"id": "data_source", "label": "DataSource", "kind": "entity"},
-    {"id": "social_context_factor", "label": "SocialContextFactor", "kind": "entity"},
-    {"id": "digital_literacy", "label": "DigitalLiteracy", "kind": "entity"},
-    {"id": "health_literacy", "label": "HealthLiteracy", "kind": "entity"},
-    {"id": "support_network", "label": "SupportNetwork", "kind": "entity"},
-    {"id": "socio_economic_factor", "label": "SocioEconomicFactor", "kind": "entity"},
-    {"id": "education_level", "label": "EducationLevel", "kind": "entity"},
-    {"id": "employment_status", "label": "EmploymentStatus", "kind": "entity"},
-    {"id": "cultural_factor", "label": "CulturalFactor", "kind": "entity"},
-    {"id": "barrier_to_care", "label": "BarrierToCare", "kind": "entity"},
-    {"id": "trust_concern", "label": "TrustConcern", "kind": "entity"},
-    {"id": "privacy_concern", "label": "PrivacyConcern", "kind": "entity"}
+    {
+      "description": "A circumstance reported or assessed as impeding access to care, participation, engagement, or sustained use of an intervention.",
+      "id": "access_or_engagement_barrier",
+      "kind": "entity",
+      "label": "Access or Engagement Barrier"
+    },
+    {
+      "description": "A summary literacy level indicating sufficient capability to access, understand, appraise and use relevant information in common situations.",
+      "id": "adequate_literacy",
+      "kind": "entity",
+      "label": "Adequate literacy"
+    },
+    {
+      "description": "A context-influence value indicating that the factor impedes access, engagement or participation.",
+      "id": "barrier",
+      "kind": "entity",
+      "label": "Barrier"
+    },
+    {
+      "description": "An identified need for support communicating questions, concerns or information with healthcare professionals.",
+      "id": "care_team_communication_support_need",
+      "kind": "entity",
+      "label": "Care team communication support need"
+    },
+    {
+      "description": "A support-availability value indicating that dependable support is regularly available.",
+      "id": "consistent_support",
+      "kind": "entity",
+      "label": "Consistent support"
+    },
+    {
+      "description": "Whether a factor is a barrier, facilitator, or mixed",
+      "id": "context_influence_value",
+      "kind": "entity",
+      "label": "Context Influence Value"
+    },
+    {
+      "description": "A person-stated cultural belief, practice, norm, or context relevant to communication, care, or intervention use.",
+      "id": "cultural_factor",
+      "kind": "entity",
+      "label": "Cultural Factor"
+    },
+    {
+      "description": "A source from which a record, measurement, or contextual statement is obtained, such as a device, clinical record, questionnaire, self-report, or service.",
+      "id": "data_source",
+      "kind": "entity",
+      "label": "Data Source"
+    },
+    {
+      "description": "A response status indicating that the person chose not to provide the requested information.",
+      "id": "declined_to_answer",
+      "kind": "entity",
+      "label": "Declined to answer"
+    },
+    {
+      "description": "An identified need for support using digital health interfaces, information or services.",
+      "id": "digital_interaction_support_need",
+      "kind": "entity",
+      "label": "Digital interaction support need"
+    },
+    {
+      "description": "A person's ability and confidence to access, understand, evaluate, and use digital technologies and digital information.",
+      "id": "digital_literacy",
+      "kind": "entity",
+      "label": "Digital Literacy"
+    },
+    {
+      "description": "The highest level of formal education completed or currently attained by a person.",
+      "id": "educational_attainment",
+      "kind": "entity",
+      "label": "Educational Attainment"
+    },
+    {
+      "description": "Permitted educational attainment values",
+      "id": "educational_attainment_value",
+      "kind": "entity",
+      "label": "Educational Attainment Value"
+    },
+    {
+      "description": "An employment-status value indicating that the person is employed.",
+      "id": "employed",
+      "kind": "entity",
+      "label": "Employed"
+    },
+    {
+      "description": "A person's current employment situation, such as employed, unemployed, self-employed, studying, on leave, retired, or unable to work.",
+      "id": "employment_status",
+      "kind": "entity",
+      "label": "Employment Status"
+    },
+    {
+      "description": "Permitted employment-status values",
+      "id": "employment_status_value",
+      "kind": "entity",
+      "label": "Employment Status Value"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "A context-influence value indicating that the factor helps access, engagement or participation.",
+      "id": "facilitator",
+      "kind": "entity",
+      "label": "Facilitator"
+    },
+    {
+      "description": "Financial difficulty that limits access to care, transport, connectivity, suitable equipment, healthy living resources, or intervention participation.",
+      "id": "financial_constraint",
+      "kind": "entity",
+      "label": "Financial Constraint"
+    },
+    {
+      "description": "Permitted financial-constraint states",
+      "id": "financial_constraint_status_value",
+      "kind": "entity",
+      "label": "Financial Constraint Status Value"
+    },
+    {
+      "description": "A language-proficiency level indicating fluent comprehension and communication in the relevant language.",
+      "id": "fluent",
+      "kind": "entity",
+      "label": "Fluent"
+    },
+    {
+      "description": "A language-proficiency level indicating sufficient ability to manage common communication in the relevant language.",
+      "id": "functional",
+      "kind": "entity",
+      "label": "Functional"
+    },
+    {
+      "description": "A person's knowledge and capabilities for accessing, understanding, appraising, and using health information and services.",
+      "id": "health_literacy",
+      "kind": "entity",
+      "label": "Health Literacy"
+    },
+    {
+      "description": "A controlled concept classifying an actionable health-literacy support need identified through assessment or dialogue.",
+      "id": "health_literacy_need_type",
+      "kind": "entity",
+      "label": "Health Literacy Need Type"
+    },
+    {
+      "description": "An identified need for support finding, accessing or navigating appropriate healthcare services.",
+      "id": "healthcare_navigation_support_need",
+      "kind": "entity",
+      "label": "Healthcare navigation support need"
+    },
+    {
+      "description": "A controlled severity level indicating a high degree of impact or concern.",
+      "id": "high",
+      "kind": "entity",
+      "label": "High"
+    },
+    {
+      "description": "A summary literacy level indicating strong capability and confidence in accessing, understanding, appraising and using relevant information.",
+      "id": "high_literacy",
+      "kind": "entity",
+      "label": "High literacy"
+    },
+    {
+      "description": "An identified need for support finding or obtaining relevant and trustworthy health information.",
+      "id": "information_access_support_need",
+      "kind": "entity",
+      "label": "Information access support need"
+    },
+    {
+      "description": "An identified need for support applying health information to decisions, actions or self-management.",
+      "id": "information_application_support_need",
+      "kind": "entity",
+      "label": "Information application support need"
+    },
+    {
+      "description": "An identified need for support evaluating the reliability, relevance or quality of health information.",
+      "id": "information_appraisal_support_need",
+      "kind": "entity",
+      "label": "Information appraisal support need"
+    },
+    {
+      "description": "An identified need for support understanding health information, instructions or explanations.",
+      "id": "information_comprehension_support_need",
+      "kind": "entity",
+      "label": "Information comprehension support need"
+    },
+    {
+      "description": "Difficulty accessing or using care or digital services because an appropriate spoken or written language is unavailable or insufficiently understood.",
+      "id": "language_barrier",
+      "kind": "entity",
+      "label": "Language Barrier"
+    },
+    {
+      "description": "Permitted language-proficiency levels",
+      "id": "language_proficiency_level_value",
+      "kind": "entity",
+      "label": "Language Proficiency Level Value"
+    },
+    {
+      "description": "A summary literacy level indicating substantial difficulty accessing, understanding, appraising or using relevant information.",
+      "id": "limited_literacy",
+      "kind": "entity",
+      "label": "Limited literacy"
+    },
+    {
+      "description": "A language-proficiency level indicating difficulty understanding or communicating in the relevant language.",
+      "id": "limited_proficiency",
+      "kind": "entity",
+      "label": "Limited proficiency"
+    },
+    {
+      "description": "Permitted summary levels for digital or health literacy",
+      "id": "literacy_level_value",
+      "kind": "entity",
+      "label": "Literacy Level Value"
+    },
+    {
+      "description": "A living-situation type indicating that the person lives alone.",
+      "id": "lives_alone",
+      "kind": "entity",
+      "label": "Lives alone"
+    },
+    {
+      "description": "A living-situation type indicating that the person lives with one or more family members.",
+      "id": "lives_with_family",
+      "kind": "entity",
+      "label": "Lives with family"
+    },
+    {
+      "description": "A living-situation type indicating that the person lives with a partner.",
+      "id": "lives_with_partner",
+      "kind": "entity",
+      "label": "Lives with partner"
+    },
+    {
+      "description": "Household and housing circumstances relevant to support availability, privacy, digital-service use, or access to care.",
+      "id": "living_situation",
+      "kind": "entity",
+      "label": "Living Situation"
+    },
+    {
+      "description": "Permitted living-arrangement values",
+      "id": "living_situation_type",
+      "kind": "entity",
+      "label": "Living Situation Type"
+    },
+    {
+      "description": "A controlled severity level indicating a low degree of impact or concern.",
+      "id": "low",
+      "kind": "entity",
+      "label": "Low"
+    },
+    {
+      "description": "A context-influence value indicating that the factor has both facilitating and impeding effects.",
+      "id": "mixed_influence",
+      "kind": "entity",
+      "label": "Mixed influence"
+    },
+    {
+      "description": "A controlled severity level indicating a moderate degree of impact or concern.",
+      "id": "moderate",
+      "kind": "entity",
+      "label": "Moderate"
+    },
+    {
+      "description": "A support-availability value indicating that no suitable support is currently available.",
+      "id": "no_available_support",
+      "kind": "entity",
+      "label": "No available support"
+    },
+    {
+      "description": "A financial-constraint status indicating that no material financial barrier has been identified.",
+      "id": "no_financial_constraint",
+      "kind": "entity",
+      "label": "No financial constraint"
+    },
+    {
+      "description": "A language-proficiency level indicating no usable ability in the relevant language.",
+      "id": "no_proficiency",
+      "kind": "entity",
+      "label": "No proficiency"
+    },
+    {
+      "description": "A response status indicating that the requested information does not apply in the current context.",
+      "id": "not_applicable",
+      "kind": "entity",
+      "label": "Not applicable"
+    },
+    {
+      "description": "The result produced by a measurement event, including numeric, categorical, score, textual, unit, threshold, and interpretation information.",
+      "id": "observation_result",
+      "kind": "entity",
+      "label": "Observation Result"
+    },
+    {
+      "description": "A support-availability value indicating that support is available intermittently or only in some situations.",
+      "id": "occasional_support",
+      "kind": "entity",
+      "label": "Occasional support"
+    },
+    {
+      "description": "An employment-status value indicating that the person is on leave.",
+      "id": "on_leave",
+      "kind": "entity",
+      "label": "On leave"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "An educational-attainment value representing education at primary-school level.",
+      "id": "primary_education",
+      "kind": "entity",
+      "label": "Primary education"
+    },
+    {
+      "description": "A concern about observation, recording, sharing, or unintended disclosure of personal or health information, including use of technology in shared spaces.",
+      "id": "privacy_concern",
+      "kind": "entity",
+      "label": "Privacy Concern"
+    },
+    {
+      "description": "A response status indicating that the requested information was supplied.",
+      "id": "provided",
+      "kind": "entity",
+      "label": "Provided"
+    },
+    {
+      "description": "Whether information was provided, unknown, inapplicable, or declined",
+      "id": "response_status",
+      "kind": "entity",
+      "label": "Response Status"
+    },
+    {
+      "description": "An employment-status value indicating that the person is retired.",
+      "id": "retired",
+      "kind": "entity",
+      "label": "Retired"
+    },
+    {
+      "description": "An educational-attainment value representing education at secondary-school level.",
+      "id": "secondary_education",
+      "kind": "entity",
+      "label": "Secondary education"
+    },
+    {
+      "description": "An employment-status value indicating that the person is self-employed.",
+      "id": "self_employed",
+      "kind": "entity",
+      "label": "Self-employed"
+    },
+    {
+      "description": "An identified need for support planning or carrying out activities required to manage health.",
+      "id": "self_management_support_need",
+      "kind": "entity",
+      "label": "Self management support need"
+    },
+    {
+      "description": "A financial-constraint status indicating that financial limitations substantially restrict access, participation or health-related choices.",
+      "id": "severe_financial_constraint",
+      "kind": "entity",
+      "label": "Severe financial constraint"
+    },
+    {
+      "description": "Permitted barrier-severity levels",
+      "id": "severity_level",
+      "kind": "entity",
+      "label": "Severity Level"
+    },
+    {
+      "description": "A living-situation type indicating that the person lives in accommodation shared with other people.",
+      "id": "shared_accommodation",
+      "kind": "entity",
+      "label": "Shared accommodation"
+    },
+    {
+      "description": "A social, economic, cultural, interpersonal, or access-related circumstance that may affect care access, engagement, intervention adoption, support needs, or care-plan delivery.",
+      "id": "social_context_factor",
+      "kind": "entity",
+      "label": "Social Context Factor"
+    },
+    {
+      "description": "A person-specific collection of social context records used to support context-aware dialogue and adaptation of care activities.",
+      "id": "social_context_profile",
+      "kind": "entity",
+      "label": "Social Context Profile"
+    },
+    {
+      "description": "A time- and source-qualified statement or observation about a social context factor affecting a person.",
+      "id": "social_context_record",
+      "kind": "entity",
+      "label": "Social Context Record"
+    },
+    {
+      "description": "An identified need for practical, informational or emotional support from other people.",
+      "id": "social_support_need",
+      "kind": "entity",
+      "label": "Social support need"
+    },
+    {
+      "description": "A social or economic circumstance, such as education, employment, or financial resources, that may affect health-related opportunities or participation.",
+      "id": "socio_economic_factor",
+      "kind": "entity",
+      "label": "Socio Economic Factor"
+    },
+    {
+      "description": "A financial-constraint status indicating that financial limitations affect some health-related choices or participation.",
+      "id": "some_financial_constraint",
+      "kind": "entity",
+      "label": "Some financial constraint"
+    },
+    {
+      "description": "An employment-status value indicating that the person is a student.",
+      "id": "student",
+      "kind": "entity",
+      "label": "Student"
+    },
+    {
+      "description": "Permitted levels of available support",
+      "id": "support_availability_value",
+      "kind": "entity",
+      "label": "Support Availability Value"
+    },
+    {
+      "description": "The people or groups available to provide emotional, informational, practical, or care-related support to a person.",
+      "id": "support_network",
+      "kind": "entity",
+      "label": "Support Network"
+    },
+    {
+      "description": "A general temporal entity used to group instants and intervals.",
+      "id": "temporal_entity",
+      "kind": "entity",
+      "label": "Temporal Entity"
+    },
+    {
+      "description": "An educational-attainment value representing education provided by a university, college or comparable post-secondary institution.",
+      "id": "tertiary_education",
+      "kind": "entity",
+      "label": "Tertiary education"
+    },
+    {
+      "description": "A temporal interval with duration or start and end bounds, used for treatment periods, schedule validity, and risk-profile validity.",
+      "id": "time_interval",
+      "kind": "entity",
+      "label": "Time Interval"
+    },
+    {
+      "description": "A temporal point or instant used to timestamp records, events, assessments, schedules, and model executions.",
+      "id": "timepoint",
+      "kind": "entity",
+      "label": "Timepoint"
+    },
+    {
+      "description": "Difficulty reaching healthcare or study activities because suitable, affordable, or accessible transport is unavailable.",
+      "id": "transportation_barrier",
+      "kind": "entity",
+      "label": "Transportation Barrier"
+    },
+    {
+      "description": "A concern about the credibility, reliability, fairness, or appropriate operation of a healthcare provider or digital health system that may reduce engagement.",
+      "id": "trust_concern",
+      "kind": "entity",
+      "label": "Trust Concern"
+    },
+    {
+      "description": "An employment-status value indicating that the person is unable to work.",
+      "id": "unable_to_work",
+      "kind": "entity",
+      "label": "Unable to work"
+    },
+    {
+      "description": "An employment-status value indicating that the person is unemployed.",
+      "id": "unemployed",
+      "kind": "entity",
+      "label": "Unemployed"
+    },
+    {
+      "description": "A response status indicating that the requested information is not known by the person.",
+      "id": "unknown_to_person",
+      "kind": "entity",
+      "label": "Unknown to person"
+    }
   ],
+  "procedure_contracts": [],
   "relations": [
-    {"id": "person_has_social_context_profile", "label": "hasSocialContextProfile", "from": "person", "to": "social_context_profile", "kind": "object_property", "confidence": "high"},
-    {"id": "social_context_profile_includes_record", "label": "includesRecord", "from": "social_context_profile", "to": "social_context_record", "kind": "object_property", "confidence": "high"},
-    {"id": "care_plan_activity_adapted_to_social_context", "label": "adaptedTo", "from": "care_plan_activity", "to": "social_context_record", "kind": "object_property", "confidence": "high"},
-    {"id": "dialogue_strategy_adapted_to_context", "label": "adaptedToContext", "from": "dialogue_strategy", "to": "social_context_record", "kind": "object_property", "confidence": "high"},
-    {"id": "social_context_record_influenced_by_behaviour_record", "label": "influencedBy", "from": "social_context_record", "to": "behaviour_record", "kind": "object_property", "confidence": "high"},
-    {"id": "social_context_record_recorded_at", "label": "recordedAt", "from": "social_context_record", "to": "timepoint", "kind": "object_property", "confidence": "high"},
-    {"id": "social_context_record_has_source", "label": "hasSource", "from": "social_context_record", "to": "data_source", "kind": "object_property", "confidence": "high"},
-    {"id": "social_context_record_records_factor", "label": "recordsFactor", "from": "social_context_record", "to": "social_context_factor", "kind": "object_property", "confidence": "high"}
+    {
+      "confidence": "high",
+      "description": "Summary digital level, such as limited, adequate, high, or unknown.",
+      "from": "digital_literacy",
+      "id": "digital_literacy_has_level",
+      "kind": "object_property",
+      "label": "has level",
+      "to": "literacy_level_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Reported effect of a barrier, such as low, moderate, high, or unknown.",
+      "from": "access_or_engagement_barrier",
+      "id": "has_barrier_severity",
+      "kind": "object_property",
+      "label": "has barrier severity",
+      "to": "severity_level"
+    },
+    {
+      "confidence": "high",
+      "description": "Whether the factor currently acts as a barrier, facilitator, mixed influence, or has unknown influence.",
+      "from": "social_context_factor",
+      "id": "has_context_influence",
+      "kind": "object_property",
+      "label": "has context influence",
+      "to": "context_influence_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Highest attained or current education level, preferably from a controlled vocabulary.",
+      "from": "educational_attainment",
+      "id": "has_educational_attainment",
+      "kind": "object_property",
+      "label": "has educational attainment",
+      "to": "educational_attainment_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Current employment situation, preferably from a controlled vocabulary.",
+      "from": "employment_status",
+      "id": "has_employment_status",
+      "kind": "object_property",
+      "label": "has employment status",
+      "to": "employment_status_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Whether financial constraints are absent, present, severe, or unknown.",
+      "from": "financial_constraint",
+      "id": "has_financial_constraint_status",
+      "kind": "object_property",
+      "label": "has financial constraint status",
+      "to": "financial_constraint_status_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Ability to understand or communicate in the supported language, such as fluent, conversational, limited, or none.",
+      "from": "language_barrier",
+      "id": "has_language_proficiency_level",
+      "kind": "object_property",
+      "label": "has language proficiency level",
+      "to": "language_proficiency_level_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Summary such as lives alone, with family, shared accommodation, or temporary housing.",
+      "from": "living_situation",
+      "id": "has_living_situation_type",
+      "kind": "object_property",
+      "label": "has living situation type",
+      "to": "living_situation_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Summary literacy level, such as limited, adequate, high, or unknown.",
+      "from": "health_literacy",
+      "id": "health_literacy_has_level",
+      "kind": "object_property",
+      "label": "has level",
+      "to": "literacy_level_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies an actionable support need indicated by the result.",
+      "from": "observation_result",
+      "id": "health_literacy_result_identifies_need",
+      "kind": "object_property",
+      "label": "result identifies need",
+      "to": "health_literacy_need_type"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a person to the profile containing their social-context records.",
+      "from": "person",
+      "id": "person_has_social_context_profile",
+      "kind": "object_property",
+      "label": "has social context profile",
+      "to": "social_context_profile"
+    },
+    {
+      "confidence": "high",
+      "description": "Relates a social context record to the status indicating whether the requested contextual information was provided, unknown, not applicable, or declined.",
+      "from": "social_context_record",
+      "id": "social_context_record_has_response_status",
+      "kind": "object_property",
+      "label": "has response status",
+      "to": "response_status"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the source, such as self-report, questionnaire, clinician, caregiver, or clinical record.",
+      "from": "social_context_record",
+      "id": "social_context_record_has_source",
+      "kind": "object_property",
+      "label": "has source",
+      "to": "data_source"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies when the contextual information was recorded or reported.",
+      "from": "social_context_record",
+      "id": "social_context_record_recorded_at",
+      "kind": "object_property",
+      "label": "recorded at",
+      "to": "timepoint"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the contextual factor described by the record. Prefer one factor per record.",
+      "from": "social_context_record",
+      "id": "social_context_record_records_factor",
+      "kind": "object_property",
+      "label": "records factor",
+      "to": "social_context_factor"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the period during which the recorded circumstance is considered applicable.",
+      "from": "social_context_record",
+      "id": "social_context_record_valid_during",
+      "kind": "object_property",
+      "label": "valid during",
+      "to": "time_interval"
+    },
+    {
+      "confidence": "high",
+      "description": "Includes a time- and source-specific social-context record in a profile.",
+      "from": "social_context_profile",
+      "id": "social_profile_includes_record",
+      "kind": "object_property",
+      "label": "includes record",
+      "to": "social_context_record"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies a person who belongs to the support network.",
+      "from": "support_network",
+      "id": "support_network_includes_person",
+      "kind": "object_property",
+      "label": "includes person",
+      "to": "person"
+    }
   ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/social-context",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
   "taxonomy_groups": [
-    {"id": "social_context_factor_subclasses", "parent": "social_context_factor", "members": ["digital_literacy", "health_literacy", "support_network", "socio_economic_factor", "cultural_factor", "barrier_to_care"], "interpretation": "subclass", "confidence": "high"},
-    {"id": "socio_economic_factor_subclasses", "parent": "socio_economic_factor", "members": ["education_level", "employment_status"], "interpretation": "subclass", "confidence": "high"},
-    {"id": "barrier_to_care_subclasses", "parent": "barrier_to_care", "members": ["trust_concern", "privacy_concern"], "interpretation": "subclass", "confidence": "high"}
-  ]
+    {
+      "confidence": "high",
+      "id": "access_or_engagement_barrier_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "language_barrier",
+        "privacy_concern",
+        "transportation_barrier",
+        "trust_concern"
+      ],
+      "parent": "access_or_engagement_barrier"
+    },
+    {
+      "confidence": "high",
+      "id": "context_influence_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "barrier",
+        "facilitator",
+        "mixed_influence"
+      ],
+      "parent": "context_influence_value"
+    },
+    {
+      "confidence": "high",
+      "id": "educational_attainment_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "primary_education",
+        "secondary_education",
+        "tertiary_education"
+      ],
+      "parent": "educational_attainment_value"
+    },
+    {
+      "confidence": "high",
+      "id": "employment_status_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "employed",
+        "on_leave",
+        "retired",
+        "self_employed",
+        "student",
+        "unable_to_work",
+        "unemployed"
+      ],
+      "parent": "employment_status_value"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "context_influence_value",
+        "educational_attainment_value",
+        "employment_status_value",
+        "financial_constraint_status_value",
+        "health_literacy_need_type",
+        "language_proficiency_level_value",
+        "literacy_level_value",
+        "living_situation_type",
+        "response_status",
+        "severity_level",
+        "support_availability_value"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "adequate_literacy",
+        "barrier",
+        "care_team_communication_support_need",
+        "consistent_support",
+        "declined_to_answer",
+        "digital_interaction_support_need",
+        "employed",
+        "facilitator",
+        "fluent",
+        "functional",
+        "healthcare_navigation_support_need",
+        "high",
+        "high_literacy",
+        "information_access_support_need",
+        "information_application_support_need",
+        "information_appraisal_support_need",
+        "information_comprehension_support_need",
+        "limited_literacy",
+        "limited_proficiency",
+        "lives_alone",
+        "lives_with_family",
+        "lives_with_partner",
+        "low",
+        "mixed_influence",
+        "moderate",
+        "no_available_support",
+        "no_financial_constraint",
+        "no_proficiency",
+        "not_applicable",
+        "occasional_support",
+        "on_leave",
+        "primary_education",
+        "provided",
+        "retired",
+        "secondary_education",
+        "self_employed",
+        "self_management_support_need",
+        "severe_financial_constraint",
+        "shared_accommodation",
+        "social_support_need",
+        "some_financial_constraint",
+        "student",
+        "tertiary_education",
+        "unable_to_work",
+        "unemployed",
+        "unknown_to_person"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "financial_constraint_status_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "no_financial_constraint",
+        "severe_financial_constraint",
+        "some_financial_constraint"
+      ],
+      "parent": "financial_constraint_status_value"
+    },
+    {
+      "confidence": "high",
+      "id": "health_literacy_need_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "care_team_communication_support_need",
+        "digital_interaction_support_need",
+        "healthcare_navigation_support_need",
+        "information_access_support_need",
+        "information_application_support_need",
+        "information_appraisal_support_need",
+        "information_comprehension_support_need",
+        "self_management_support_need",
+        "social_support_need"
+      ],
+      "parent": "health_literacy_need_type"
+    },
+    {
+      "confidence": "high",
+      "id": "language_proficiency_level_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "fluent",
+        "functional",
+        "limited_proficiency",
+        "no_proficiency"
+      ],
+      "parent": "language_proficiency_level_value"
+    },
+    {
+      "confidence": "high",
+      "id": "literacy_level_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "adequate_literacy",
+        "high_literacy",
+        "limited_literacy"
+      ],
+      "parent": "literacy_level_value"
+    },
+    {
+      "confidence": "high",
+      "id": "living_situation_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "lives_alone",
+        "lives_with_family",
+        "lives_with_partner",
+        "shared_accommodation"
+      ],
+      "parent": "living_situation_type"
+    },
+    {
+      "confidence": "high",
+      "id": "response_status_instances",
+      "interpretation": "instance",
+      "members": [
+        "declined_to_answer",
+        "not_applicable",
+        "provided",
+        "unknown_to_person"
+      ],
+      "parent": "response_status"
+    },
+    {
+      "confidence": "high",
+      "id": "severity_level_instances",
+      "interpretation": "instance",
+      "members": [
+        "high",
+        "low",
+        "moderate"
+      ],
+      "parent": "severity_level"
+    },
+    {
+      "confidence": "high",
+      "id": "social_context_factor_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "access_or_engagement_barrier",
+        "cultural_factor",
+        "digital_literacy",
+        "health_literacy",
+        "living_situation",
+        "socio_economic_factor",
+        "support_network"
+      ],
+      "parent": "social_context_factor"
+    },
+    {
+      "confidence": "high",
+      "id": "socio_economic_factor_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "educational_attainment",
+        "employment_status",
+        "financial_constraint"
+      ],
+      "parent": "socio_economic_factor"
+    },
+    {
+      "confidence": "high",
+      "id": "support_availability_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "consistent_support",
+        "no_available_support",
+        "occasional_support"
+      ],
+      "parent": "support_availability_value"
+    },
+    {
+      "confidence": "high",
+      "id": "temporal_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "time_interval",
+        "timepoint"
+      ],
+      "parent": "temporal_entity"
+    }
+  ],
+  "title": "Social Context",
+  "version": "1.0.0"
 }

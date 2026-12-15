@@ -205,7 +205,9 @@ class OntologyRegistry:
             if not contract:
                 continue
             usage = str(contract.get("usage") or "").replace("_", " ")
-            lines.append(f'- "{model_id}": {model.get("title", model_id)}; {usage}')
+            summary = model.get("description")
+            title = model.get("title", model_id)
+            lines.append(f'- "{model_id}": ' + "; ".join(filter(None, (title, summary, usage))))
             for _, binding in self.active_bindings([model_id]):
                 properties = ((binding.get("capture") or {}).get("properties_schema") or {}).get("properties") or {}
                 lines.append(
@@ -215,7 +217,7 @@ class OntologyRegistry:
         return "\n".join(lines)
 
     def active_bindings(self, model_ids: Iterable[str] | None = None) -> list[tuple[str, dict[str, Any]]]:
-        selected = set(model_ids or self.models)
+        selected = set(self.models if model_ids is None else model_ids)
         return [
             (model_id, binding)
             for model_id, model in self.models.items()
@@ -226,6 +228,16 @@ class OntologyRegistry:
 
     def has_active_bindings(self, model_ids: Iterable[str] | None) -> bool:
         return bool(self.active_bindings(model_ids))
+
+    def binding_catalog(self, bindings: Iterable[tuple[str, dict]]) -> dict[str, list[str]]:
+        """Describe eligible record types for selection without exposing any participant records."""
+        catalog = {}
+        for model_id, binding in bindings:
+            node = next(node for node in self.models[model_id]["nodes"] if node["id"] == binding["node"])
+            schema = binding["capture"]["properties_schema"]
+            fields = [schema["properties"][key].get("description") or key for key in schema.get("required", [])]
+            catalog[binding["path"]] = [text for text in (node.get("description"), *fields) if text] or [node["id"]]
+        return catalog
 
     def binding(self, path: str) -> tuple[str, dict[str, Any]]:
         try:
@@ -316,6 +328,30 @@ class OntologyRegistry:
         instructions.append(json.dumps(contracts, ensure_ascii=False, separators=(",", ":")))
         return "\n".join(instructions)
 
+    @staticmethod
+    def _model_guidance(model, agent_id):
+        lines = []
+        contract = (model.get("agent_contracts") or {}).get(agent_id) or {}
+        if contract.get("inject"):
+            lines.append(f"Guidance: {contract['inject']}")
+        for procedure in model.get("procedure_contracts") or []:
+            applies_when = "; ".join(str(item) for item in procedure.get("applies_when") or [])
+            lines.append(
+                f"Procedure {procedure.get('id')} ({procedure.get('strictness', 'unspecified')})"
+                f"; applies when: {applies_when or 'unspecified'}:"
+            )
+            for step in procedure.get("required_steps") or []:
+                lines.append(f"- {step}")
+        return lines
+
+    def assessment_context(self, agent_id, model_ids, memory_context):
+        """Procedures and verified records used to decide which facts are missing."""
+        lines = []
+        for mid in self.resolve_model_ids(model_ids, agent_id=agent_id):
+            lines.extend(self._model_guidance(self.models[mid], agent_id))
+        lines.append(memory_context or "Relevant user ontology records: none found.")
+        return "\n".join(lines)
+
     def render_context(
         self,
         agent_id: str,
@@ -331,17 +367,24 @@ class OntologyRegistry:
         if not selected:
             return ""
         lines = ["Applicable ontology context:"]
+        rendered_definitions = set()
         for model_id in selected:
             model = self.models[model_id]
             lines.append(f"\n[{model_id}] {model.get('title', model_id)} (version {model.get('version', 'unknown')})")
-            contract = (model.get("agent_contracts") or {}).get(agent_id) or {}
-            if contract.get("inject"):
-                lines.append(f"Guidance: {contract['inject']}")
+            if model.get("description"):
+                lines.append(model["description"])
+            lines.extend(self._model_guidance(model, agent_id))
 
             node_labels = {
                 str(node.get("id")): str(node.get("label") or node.get("id"))
                 for node in model.get("nodes") or []
             }
+            for node in model.get("nodes") or []:
+                definition = node.get("description")
+                key = (node["id"], definition)
+                if definition and key not in rendered_definitions:
+                    lines.append(f"- {node_labels[node['id']]}: {definition}")
+                    rendered_definitions.add(key)
             relations = model.get("relations") or []
             if relations:
                 lines.append("Structure:")
@@ -351,7 +394,9 @@ class OntologyRegistry:
                     label = str(relation.get("label") or relation.get("id"))
                     confidence = str(relation.get("confidence") or "")
                     confidence_note = f" [confidence={confidence}]" if confidence != "high" else ""
-                    lines.append(f"- {source} --{label}--> {target}{confidence_note}")
+                    description = relation.get("description")
+                    line = f"- {source} --{label}--> {target}{confidence_note}"
+                    lines.append(f"{line}. {description}" if description else line)
 
             for taxonomy in model.get("taxonomy_groups") or []:
                 parent = node_labels.get(str(taxonomy.get("parent")), str(taxonomy.get("parent")))
@@ -362,14 +407,6 @@ class OntologyRegistry:
                 interpretation = str(taxonomy.get("interpretation") or "group")
                 lines.append(f"- {interpretation} of {parent}: {', '.join(members)}")
 
-            for procedure in model.get("procedure_contracts") or []:
-                applies_when = "; ".join(str(item) for item in procedure.get("applies_when") or [])
-                lines.append(
-                    f"Procedure {procedure.get('id')} ({procedure.get('strictness', 'unspecified')})"
-                    f"; applies when: {applies_when or 'unspecified'}:"
-                )
-                for step in procedure.get("required_steps") or []:
-                    lines.append(f"- {step}")
 
         memory_context = self.render_memory_context(
             selected if memory_model_ids is None else memory_model_ids, memories, max_memories=max_memories)

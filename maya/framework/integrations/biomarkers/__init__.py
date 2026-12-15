@@ -112,7 +112,9 @@ class BiomarkerService:
         catalog = {key: label for key, label in self.config.catalog.items() if key not in attempted}
         if self.provider is None:
             catalog = {}
-        return self.config.request_instruction + "\nAvailable observation catalog:\n" + json.dumps(catalog)
+        return (self.config.request_instruction
+                + "\nAvailable observation catalog for additional lookups (previously requested IDs are excluded):\n"
+                + json.dumps(catalog))
 
     def fetch(self, user_id: str, request: BiomarkerRequest | None, previous: list[dict]) -> list[dict]:
         if request is None or request.subject != "current_user":

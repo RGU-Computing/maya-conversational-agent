@@ -217,7 +217,7 @@ class RetrieveLocalLiterature(AgentMiddleware[HealthRagState, Any]):
             rewritten = chain.invoke(
                 {
                     "instructions": self.settings.prompts.query_rewrite,
-                    "ontology": str(state.get("ontology_context") or "").strip(),
+                    "ontology": memory_context,
                     "conversation_context": conversation_context,
                     "biomarker_context": biomarker_context,
                     "question": question,
@@ -340,12 +340,13 @@ class HealthRagHandle:
                 (
                     "human",
                     "Recent health conversation context:\n{conversation_context}\n\n"
+                    "Observation results available for this question:\n{biomarker_context}\n\n"
                     "Current user question:\n{question}",
                 ),
             ]
         )
         combined_ontology = "\n\n".join(
-            part for part in [self.ontology_block, ontology_context.strip(), biomarker_catalog, biomarker_context] if part
+            part for part in [self.ontology_block, ontology_context.strip(), biomarker_catalog] if part
         )
         try:
             chain = prompt | model_call(model, DisambiguationDecision, strict=True)
@@ -356,6 +357,7 @@ class HealthRagHandle:
                                  + json.dumps(sorted(self.ontology_entity_ids)))
             inputs = {"instructions": instructions, "question": question,
                       "conversation_context": conversation_context, "ontology": combined_ontology,
+                      "biomarker_context": biomarker_context,
                       "allow_biomarker_lookup": allow_biomarker_lookup}
             # One structural repair is allowed; a failed repair never authorizes an answer.
             for repair in (False, True):

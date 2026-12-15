@@ -1,0 +1,330 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "agent",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "An entity capable of performing actions or generating outputs for which responsibility or provenance may be recorded.",
+      "id": "agent",
+      "kind": "entity",
+      "label": "Agent"
+    },
+    {
+      "description": "A controlled concept representing a function an agent is designed and authorised to perform.",
+      "id": "agent_capability",
+      "kind": "entity",
+      "label": "Agent Capability"
+    },
+    {
+      "description": "An agent capability to provide care plan support.",
+      "id": "care_plan_support_capability",
+      "kind": "entity",
+      "label": "Care plan support capability"
+    },
+    {
+      "description": "An agent capability to provide clarification.",
+      "id": "clarification_capability",
+      "kind": "entity",
+      "label": "Clarification capability"
+    },
+    {
+      "description": "A safety-rule type requiring clarification when information is missing, ambiguous or insufficient for the intended action.",
+      "id": "clarification_rule",
+      "kind": "entity",
+      "label": "Clarification rule"
+    },
+    {
+      "description": "A digital agent that provides non-diagnostic education, coaching, self-monitoring support, resource navigation and appropriate escalation under defined safety policies and human oversight.",
+      "id": "conversation_agent",
+      "kind": "entity",
+      "label": "Conversation Agent"
+    },
+    {
+      "description": "An agent capability to provide conversational interaction.",
+      "id": "conversational_interaction_capability",
+      "kind": "entity",
+      "label": "Conversational interaction capability"
+    },
+    {
+      "description": "A safety-rule type that prevents the agent from presenting an unsupported diagnosis or acting outside its diagnostic authority.",
+      "id": "diagnostic_boundary_rule",
+      "kind": "entity",
+      "label": "Diagnostic boundary rule"
+    },
+    {
+      "description": "A software-based agent that performs actions or generates outputs within a defined capability and safety scope.",
+      "id": "digital_agent",
+      "kind": "entity",
+      "label": "Digital Agent"
+    },
+    {
+      "description": "A safety-rule type requiring escalation when information indicates a possible emergency or urgent safety concern.",
+      "id": "emergency_escalation_rule",
+      "kind": "entity",
+      "label": "Emergency escalation rule"
+    },
+    {
+      "description": "A safety-rule type requiring health information or recommendations to be grounded in approved evidence or resources.",
+      "id": "evidence_grounding_rule",
+      "kind": "entity",
+      "label": "Evidence grounding rule"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "",
+      "id": "external_d5405a29_agent",
+      "kind": "entity",
+      "label": "Agent"
+    },
+    {
+      "description": "An agent capability to provide health education.",
+      "id": "health_education_capability",
+      "kind": "entity",
+      "label": "Health education capability"
+    },
+    {
+      "description": "An agent capability to provide health literacy support.",
+      "id": "health_literacy_support_capability",
+      "kind": "entity",
+      "label": "Health literacy support capability"
+    },
+    {
+      "description": "A safety-rule type requiring specified decisions or outputs to be reviewed or handled by an authorised person.",
+      "id": "human_oversight_rule",
+      "kind": "entity",
+      "label": "Human oversight rule"
+    },
+    {
+      "description": "An agent capability to provide lifestyle coaching.",
+      "id": "lifestyle_coaching_capability",
+      "kind": "entity",
+      "label": "Lifestyle coaching capability"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "A safety-rule type requiring protection of personal information and observance of applicable privacy constraints.",
+      "id": "privacy_protection_rule",
+      "kind": "entity",
+      "label": "Privacy protection rule"
+    },
+    {
+      "description": "An agent capability to provide resource recommendation.",
+      "id": "resource_recommendation_capability",
+      "kind": "entity",
+      "label": "Resource recommendation capability"
+    },
+    {
+      "description": "An agent capability to provide safety escalation.",
+      "id": "safety_escalation_capability",
+      "kind": "entity",
+      "label": "Safety escalation capability"
+    },
+    {
+      "description": "A versioned set of rules and constraints governing the safe behaviour of an agent.",
+      "id": "safety_policy",
+      "kind": "entity",
+      "label": "Safety Policy"
+    },
+    {
+      "description": "An actionable constraint or instruction contained in a safety policy, such as requiring clarification or escalation.",
+      "id": "safety_rule",
+      "kind": "entity",
+      "label": "Safety Rule"
+    },
+    {
+      "description": "A controlled concept categorising the purpose of a safety rule.",
+      "id": "safety_rule_type",
+      "kind": "entity",
+      "label": "Safety Rule Type"
+    },
+    {
+      "description": "An agent capability to provide self monitoring support.",
+      "id": "self_monitoring_support_capability",
+      "kind": "entity",
+      "label": "Self monitoring support capability"
+    },
+    {
+      "description": "A safety-rule type that prevents the agent from initiating or changing treatment outside its authorised role.",
+      "id": "treatment_boundary_rule",
+      "kind": "entity",
+      "label": "Treatment boundary rule"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Identifies a safety policy governing the agent’s behaviour.",
+      "from": "agent",
+      "id": "agent_governed_by_safety_policy",
+      "kind": "object_property",
+      "label": "governed by",
+      "to": "safety_policy"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies a function the agent is designed and authorised to perform.",
+      "from": "agent",
+      "id": "agent_has_capability",
+      "kind": "object_property",
+      "label": "has capability",
+      "to": "agent_capability"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies a person to whom relevant cases or concerns may be escalated.",
+      "from": "digital_agent",
+      "id": "conversation_agent_escalates_to",
+      "kind": "object_property",
+      "label": "escalates to",
+      "to": "person"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies a person responsible for oversight of the digital agent.",
+      "from": "digital_agent",
+      "id": "conversation_agent_overseen_by",
+      "kind": "object_property",
+      "label": "overseen by",
+      "to": "person"
+    },
+    {
+      "confidence": "high",
+      "description": "Associates a safety policy with one of its operational rules.",
+      "from": "safety_policy",
+      "id": "safety_policy_has_rule",
+      "kind": "object_property",
+      "label": "has rule",
+      "to": "safety_rule"
+    },
+    {
+      "confidence": "high",
+      "description": "Classifies the purpose of a safety rule.",
+      "from": "safety_rule",
+      "id": "safety_rule_has_type",
+      "kind": "object_property",
+      "label": "has type",
+      "to": "safety_rule_type"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/agent",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "agent_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "digital_agent"
+      ],
+      "parent": "agent"
+    },
+    {
+      "confidence": "high",
+      "id": "agent_capability_instances",
+      "interpretation": "instance",
+      "members": [
+        "care_plan_support_capability",
+        "clarification_capability",
+        "conversational_interaction_capability",
+        "health_education_capability",
+        "health_literacy_support_capability",
+        "lifestyle_coaching_capability",
+        "resource_recommendation_capability",
+        "safety_escalation_capability",
+        "self_monitoring_support_capability"
+      ],
+      "parent": "agent_capability"
+    },
+    {
+      "confidence": "high",
+      "id": "digital_agent_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "conversation_agent"
+      ],
+      "parent": "digital_agent"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "agent_capability",
+        "safety_rule_type"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "care_plan_support_capability",
+        "clarification_capability",
+        "clarification_rule",
+        "conversational_interaction_capability",
+        "diagnostic_boundary_rule",
+        "emergency_escalation_rule",
+        "evidence_grounding_rule",
+        "health_education_capability",
+        "health_literacy_support_capability",
+        "human_oversight_rule",
+        "lifestyle_coaching_capability",
+        "privacy_protection_rule",
+        "resource_recommendation_capability",
+        "safety_escalation_capability",
+        "self_monitoring_support_capability",
+        "treatment_boundary_rule"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_d5405a29_agent_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "agent"
+      ],
+      "parent": "external_d5405a29_agent"
+    },
+    {
+      "confidence": "high",
+      "id": "safety_rule_type_instances",
+      "interpretation": "instance",
+      "members": [
+        "clarification_rule",
+        "diagnostic_boundary_rule",
+        "emergency_escalation_rule",
+        "evidence_grounding_rule",
+        "human_oversight_rule",
+        "privacy_protection_rule",
+        "treatment_boundary_rule"
+      ],
+      "parent": "safety_rule_type"
+    }
+  ],
+  "title": "Agent",
+  "version": "1.0.0"
+}

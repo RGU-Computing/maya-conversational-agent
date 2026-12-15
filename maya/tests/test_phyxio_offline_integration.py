@@ -237,7 +237,7 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         self.node, self.decision_model, _ = make_node(decision())
         self.router = Mock()
         self.router.invoke.return_value = self.factory.SupervisorRouteDecision(question_subject="current_user",
-            route_type="phyxio_exercise_agent", selected_ontology_models=["exercise"]
+            route_type="phyxio_exercise_agent", selected_ontology_models=["exercise"], exercise_reference="exercise"
         )
         self.factory.model.with_structured_output.return_value = self.router
         memory = Mock()
@@ -282,6 +282,7 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         sessions = sample_service()
         # Preserve a single participant throughout the actual exercise interaction.
         self.config = SessionConfig(user_id="participant-001").graph_config()
+        self.router.invoke.return_value.exercise_reference = "routine"
         self.decision_model.invoke.return_value = decision("start_exercises")
         self.run_turn("Start my routine.")
         self.decision_model.invoke.return_value = selected
@@ -302,7 +303,7 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         self.decision_model.invoke.return_value = decision("get_latest_exercise_session").model_copy(
             update={"session_subject": "other"})
         with patch.object(exercise, "_invoke_registered_tool") as fetch:
-            self.run_turn("How did my friend perform?")
+            self.run_turn("How did my friend perform in her exercise session?")
         fetch.assert_not_called()
 
     def test_session_lookup_for_different_participant_has_no_fallback_records(self):
@@ -333,6 +334,7 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         self.assertEqual(result["messages"][-1].additional_kwargs["exercise_session"]["status"], "ok")
 
     def test_guard_and_direct_answer_receive_dialogue_without_replaying_actions(self):
+        self.router.invoke.return_value.exercise_reference = "routine"
         self.run_turn("Show my routine.")
         self.router.invoke.side_effect = [
             self.factory.SupervisorRouteDecision(question_subject="current_user", route_type="direct_answer", selected_ontology_models=[]),
@@ -355,6 +357,7 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         self.assertIn("Recorded clinical context.", self.decision_model.invoke.call_args.args[0][0].content)
 
     def test_safety_hold_returns_through_graph_without_mirror_action(self):
+        self.router.invoke.return_value.exercise_reference = "workout"
         self.decision_model.invoke.return_value = decision("start_exercises", safety_hold=True, user_response="Please do not start.")
         result = self.run_turn("Start my workout; I feel unwell.")
         self.assertEqual(result["messages"][-1].content, "Please do not start.")
@@ -369,7 +372,11 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         self.assertIn("[exercise]", context)
         self.assertIn("[clinical_profile]", context)
         self.assertIn("[cancer_history]", context)
-        self.assertIn(context, self.decision_model.invoke.call_args.args[0][0].content)
+        prompt = self.decision_model.invoke.call_args.args[0][0].content
+        edge = next(r for r in registry.models["exercise"]["relations"] if r.get("description"))
+        self.assertIn(edge["description"], prompt)
+        self.assertNotIn("[social_context]", prompt)
+        self.assertIn(context, prompt)
 
     def test_partner_ontology_reaches_health_assessment_and_answer_through_supervisor(self):
         registry = self.factory.get_ontology_registry()
@@ -381,7 +388,15 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         context = registry.render_context("health_rag", result["selected_ontology_models"])
         self.assertIn("[knowledge_resource]", context)
         self.assertIn("[cancer_history]", context)
-        self.assertEqual(context, self.health.assess_clarification.call_args.kwargs["ontology_context"])
+        model = registry.models["cancer_history"]
+        node = next(n for n in model["nodes"] if n.get("description"))
+        edge = next(r for r in model["relations"] if r.get("description"))
+        self.assertIn(node["description"], context)
+        self.assertIn(edge["description"], context)
+        self.assertNotIn("[exercise]", context)
+        assessment = self.health.assess_clarification.call_args.kwargs["ontology_context"]
+        self.assertIn(model["procedure_contracts"][0]["id"], assessment)
+        self.assertNotIn(edge["description"], assessment)
         self.assertEqual(context, self.health.agent.invoke.call_args.args[0]["ontology_context"])
 
     def test_repeated_turns_execute_once_each_and_keep_conversation(self):
@@ -399,6 +414,14 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         result = self.run_turn()
         self.assertEqual(result["route_type"], "phyxio_exercise_agent")
         self.service.show_routine.assert_called_once_with("42")
+
+    def test_primary_exercise_route_requires_a_dialogue_reference(self):
+        self.router.invoke.return_value.exercise_reference = "an activity from the ontology"
+        self.factory.model.invoke.return_value = AIMessage(content="Which activity do you mean?")
+        result = self.run_turn("How did I perform?")
+        self.assertEqual(result["route_type"], "direct_answer")
+        self.assertEqual(result["selected_ontology_models"], [])
+        self.assertEqual(self.service.mock_calls, [])
 
     def test_guard_cannot_invent_an_exercise_reference(self):
         for reference in ("", "Start my workout"):

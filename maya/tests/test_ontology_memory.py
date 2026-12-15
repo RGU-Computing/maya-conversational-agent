@@ -195,10 +195,13 @@ class OntologyMemoryServiceTests(unittest.TestCase):
                                   source_text=reply, model_ids=["clinical_profile"], clarification_question=question)
         catalog = selector.call_args.args[0][0].content
         self.assertIn(record.binding_path, catalog)
+        node = next(n for n in self.registry.models[record.model_id]["nodes"] if n["id"] == record.node_id)
+        self.assertIn(node["description"], catalog)
         self.assertNotIn("properties_schema", catalog)
         self.assertNotIn("relations", catalog)
         for messages, config in (self.extractor.calls[0], self.verifier.calls[0]):
             self.assertIn(record.binding_path, messages[0].content)
+            self.assertNotIn(node["description"], messages[0].content)
             self.assertNotIn("clinical_profile.medication_records", messages[0].content)
             request = json.loads(messages[1].content)
             self.assertEqual(request["clarification_question"], question)

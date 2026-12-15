@@ -1,0 +1,283 @@
+{
+  "agent_contracts": {},
+  "aliases": [],
+  "memory_bindings": [],
+  "model_id": "provenance_governance",
+  "model_kinds": [
+    "data_schema"
+  ],
+  "nodes": [
+    {
+      "description": "A verification status indicating that a clinician has reviewed and confirmed the information.",
+      "id": "clinician_verified",
+      "kind": "entity",
+      "label": "Clinician verified"
+    },
+    {
+      "description": "A consent status indicating that previously granted consent is no longer valid because its validity period ended.",
+      "id": "consent_expired",
+      "kind": "entity",
+      "label": "Consent expired"
+    },
+    {
+      "description": "A consent status indicating that valid consent has been granted for the specified purpose and scope.",
+      "id": "consent_granted",
+      "kind": "entity",
+      "label": "Consent granted"
+    },
+    {
+      "description": "A consent status indicating that a consent decision has not yet been completed.",
+      "id": "consent_pending",
+      "kind": "entity",
+      "label": "Consent pending"
+    },
+    {
+      "description": "A record of a person's consent decision, its status, validity period and applicable access policy.",
+      "id": "consent_record",
+      "kind": "entity",
+      "label": "Consent Record"
+    },
+    {
+      "description": "A consent status indicating that consent was requested and refused.",
+      "id": "consent_refused",
+      "kind": "entity",
+      "label": "Consent refused"
+    },
+    {
+      "description": "A controlled value representing the current state of a consent record.",
+      "id": "consent_status_value",
+      "kind": "entity",
+      "label": "Consent Status Value"
+    },
+    {
+      "description": "A consent status indicating that previously granted consent has been withdrawn.",
+      "id": "consent_withdrawn",
+      "kind": "entity",
+      "label": "Consent withdrawn"
+    },
+    {
+      "description": "A verification status indicating that the information has been challenged or is subject to unresolved disagreement.",
+      "id": "disputed",
+      "kind": "entity",
+      "label": "Disputed"
+    },
+    {
+      "description": "An idea or notion; a unit of thought.",
+      "id": "external_a6043d2b_concept",
+      "kind": "entity",
+      "label": "Concept"
+    },
+    {
+      "description": "",
+      "id": "external_d5405a29_collection",
+      "kind": "entity",
+      "label": "Collection"
+    },
+    {
+      "description": "",
+      "id": "external_d5405a29_entity",
+      "kind": "entity",
+      "label": "Entity"
+    },
+    {
+      "description": "A private logical collection of information associated with a particular participant.",
+      "id": "participant_knowledge_graph",
+      "kind": "entity",
+      "label": "Participant Knowledge Graph"
+    },
+    {
+      "description": "A human actor represented in the ontology, such as an AYA cancer survivor, clinician, caregiver, family member, researcher, or study participant.",
+      "id": "person",
+      "kind": "entity",
+      "label": "Person"
+    },
+    {
+      "description": "A general temporal entity used to group instants and intervals.",
+      "id": "temporal_entity",
+      "kind": "entity",
+      "label": "Temporal Entity"
+    },
+    {
+      "description": "A temporal interval with duration or start and end bounds, used for treatment periods, schedule validity, and risk-profile validity.",
+      "id": "time_interval",
+      "kind": "entity",
+      "label": "Time Interval"
+    },
+    {
+      "description": "A verification status indicating that the information has not been independently confirmed.",
+      "id": "unverified",
+      "kind": "entity",
+      "label": "Unverified"
+    },
+    {
+      "description": "A verification status indicating that the person to whom the information relates has confirmed it.",
+      "id": "user_confirmed",
+      "kind": "entity",
+      "label": "User confirmed"
+    },
+    {
+      "description": "A controlled value indicating the verification state of information.",
+      "id": "verification_status_value",
+      "kind": "entity",
+      "label": "Verification Status Value"
+    },
+    {
+      "description": "A verification status indicating that the information has been confirmed against a clinical record.",
+      "id": "verified_against_clinical_record",
+      "kind": "entity",
+      "label": "Verified against clinical record"
+    }
+  ],
+  "procedure_contracts": [],
+  "relations": [
+    {
+      "confidence": "high",
+      "description": "Identifies the graph to which the consent applies.",
+      "from": "consent_record",
+      "id": "consent_record_applies_to_knowledge_graph",
+      "kind": "object_property",
+      "label": "applies to knowledge graph",
+      "to": "participant_knowledge_graph"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the person who made the consent decision.",
+      "from": "consent_record",
+      "id": "consent_record_granted_by",
+      "kind": "object_property",
+      "label": "granted by",
+      "to": "person"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the current consent status.",
+      "from": "consent_record",
+      "id": "consent_record_has_status",
+      "kind": "object_property",
+      "label": "has status",
+      "to": "consent_status_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the period during which the consent is valid.",
+      "from": "consent_record",
+      "id": "consent_record_valid_during",
+      "kind": "object_property",
+      "label": "valid during",
+      "to": "time_interval"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the verification status of an information entity.",
+      "from": "external_d5405a29_entity",
+      "id": "has_verification_status",
+      "kind": "object_property",
+      "label": "has verification status",
+      "to": "verification_status_value"
+    },
+    {
+      "confidence": "high",
+      "description": "Identifies the person whose information is represented in the graph.",
+      "from": "participant_knowledge_graph",
+      "id": "participant_knowledge_graph_about_person",
+      "kind": "object_property",
+      "label": "about",
+      "to": "person"
+    }
+  ],
+  "review_notes": [],
+  "source": {
+    "module_iri": "https://w3id.org/icareonto/provenance-governance",
+    "ontology_iri": "https://w3id.org/icareonto/",
+    "ontology_sha256": "7c23ec4d7ed448004aaf43a35d88d2f972d2db5cb4bf602a5daec5940666aed8",
+    "ontology_version": "1.0.0",
+    "type": "owl_ontology"
+  },
+  "status": "ontology_export",
+  "taxonomy_groups": [
+    {
+      "confidence": "high",
+      "id": "consent_status_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "consent_expired",
+        "consent_granted",
+        "consent_pending",
+        "consent_refused",
+        "consent_withdrawn"
+      ],
+      "parent": "consent_status_value"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "consent_status_value",
+        "verification_status_value"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_a6043d2b_concept_instances",
+      "interpretation": "instance",
+      "members": [
+        "clinician_verified",
+        "consent_expired",
+        "consent_granted",
+        "consent_pending",
+        "consent_refused",
+        "consent_withdrawn",
+        "disputed",
+        "unverified",
+        "user_confirmed",
+        "verified_against_clinical_record"
+      ],
+      "parent": "external_a6043d2b_concept"
+    },
+    {
+      "confidence": "high",
+      "id": "external_d5405a29_collection_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "participant_knowledge_graph"
+      ],
+      "parent": "external_d5405a29_collection"
+    },
+    {
+      "confidence": "high",
+      "id": "external_d5405a29_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "consent_record",
+        "external_d5405a29_collection"
+      ],
+      "parent": "external_d5405a29_entity"
+    },
+    {
+      "confidence": "high",
+      "id": "temporal_entity_subclasses",
+      "interpretation": "subclass",
+      "members": [
+        "time_interval"
+      ],
+      "parent": "temporal_entity"
+    },
+    {
+      "confidence": "high",
+      "id": "verification_status_value_instances",
+      "interpretation": "instance",
+      "members": [
+        "clinician_verified",
+        "disputed",
+        "unverified",
+        "user_confirmed",
+        "verified_against_clinical_record"
+      ],
+      "parent": "verification_status_value"
+    }
+  ],
+  "title": "Provenance and Governance",
+  "version": "1.0.0"
+}

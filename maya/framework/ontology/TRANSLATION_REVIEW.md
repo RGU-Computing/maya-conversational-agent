@@ -1,7 +1,7 @@
 # OntoModel Translation Review
 
-These models are draft translations from screenshots in `maya/models_screenshots`.
-They should be reviewed by the ontology owner before runtime use.
+Historical review of the screenshot translation that preceded the formal export.
+For the current runtime and update procedure see [the ontology guide](../../../docs/ONTOLOGY.md).
 
 ## Runtime Status
 
