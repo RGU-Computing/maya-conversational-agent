@@ -51,8 +51,19 @@ class ExerciseSessionTests(unittest.TestCase):
         self.service.provider.sessions = [self.service.provider.sessions[-1]]
         self.assertEqual(self.latest()["comparison"], {})
         self.assertEqual(self.latest()["previous"], [])
+        self.assertEqual(self.latest()["available_earlier_sessions"], 0)
         self.service.provider.sessions[0].metrics = {}
         self.assertEqual(self.latest()["latest"]["metrics"], {})
+
+    def test_incompatible_history_is_distinguished_from_missing_history(self):
+        records = self.service.provider.sessions
+        for record in records[:-1]:
+            record.comparison_key = "different-recorded-targets"
+        result = self.latest()
+        self.assertEqual(result["previous"], [])
+        self.assertEqual(result["comparison"], {})
+        self.assertEqual(result["available_earlier_sessions"], len(records) - 1)
+        self.assertEqual(result["comparable_earlier_sessions"], 0)
 
     def test_other_routine_prescription_target_and_units_are_not_compared(self):
         records = self.service.provider.sessions

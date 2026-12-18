@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
+from threading import Lock
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, call, patch
@@ -67,6 +68,9 @@ def history_connection(session, reader):
         spec.loader.exec_module(module)
     service = object.__new__(module.PhyxioService)
     service.session = session
+    service._identity_lock = Lock()
+    service._fhir_patient_id = None
+    service._fhir_identity_changed = False
     proxy = Mock()
     proxy.ice_invocationTimeout.return_value = reader
     service._phyxio = SimpleNamespace(_admin_servant=SimpleNamespace(

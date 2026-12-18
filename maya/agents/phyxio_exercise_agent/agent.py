@@ -137,10 +137,16 @@ def _call_service(action: str, routine_id: str | None = None) -> str:
         return f"Phyxio service unavailable: {exc}"
 
     try:
-        resolved_routine_id = _resolve_routine_id(routine_id)
+        data = _get_routine_list()
+        resolved_routine_id, routine = _get_routine(data, routine_id)
         if action == "show":
             return _to_text(service.show_routine(resolved_routine_id))
         if action == "calibrate":
+            exercises = data.get("exercises") or {}
+            flags = [(exercises.get(str(item.get("id"))) or exercises.get(item.get("id")) or {}).get("needs_calibration")
+                     for item in routine.get("exercises", [])]
+            if flags and all(flag is False for flag in flags):
+                return "The assigned routine has no exercises that require calibration. No calibration was started."
             return _to_text(service.calibrate_routine(resolved_routine_id))
         if action == "start":
             return _to_text(service.run_routine(resolved_routine_id))

@@ -1,4 +1,4 @@
 --find-links /usr/share/libphyxio-connect/dist/
-# UCLM 26.5.29 uses the Ice 3.7 API; 3.8 is not source compatible.
+# UCLM 26.10.26 supplies get_user_info() and uses the Ice 3.7 API.
 zeroc-ice>=3.7.11,<3.8
-libphyxio_connect==26.5.29
+libphyxio_connect==26.10.26

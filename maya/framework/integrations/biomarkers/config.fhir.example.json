@@ -7,6 +7,7 @@
   },
   "patient_map": {},
   "fhir": {
+    "patient_id_source": "phyxio",
     "client_config_path": "/absolute/path/to/client-rgu.json",
     "resource_types": {
       "blood_pressure": "blood-pressure",

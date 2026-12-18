@@ -90,8 +90,8 @@ CORE_CASES = {
 OFFLINE_AREAS = {
     "Routing and tools": ["test_phyxio_offline_integration", "test_phyxio_structured_decision", "test_check_tools"],
     "Health and retrieval": ["test_health_rag_config", "test_health_rag_clarification", "test_health_rag_retrieval", "test_retrieval_progress"],
-    "Memory and ontology": ["test_supervisor_memory", "test_ontology_memory", "test_ontology_runtime", "test_memory_inspector"],
-    "Measurements and identity": ["test_biomarkers", "test_fhir_biomarkers", "test_privacy"],
+    "Memory and ontology": ["test_supervisor_memory", "test_ontology_memory", "test_ontology_runtime", "test_ontology_split", "test_memory_inspector"],
+    "Measurements and identity": ["test_biomarkers", "test_fhir_biomarkers", "test_phyxio_fhir_identity", "test_privacy"],
     "Exercise sessions": ["test_exercise_sessions", "test_phyxio_sessions"],
     "Language, presentation and voice": ["test_personalization", "test_response_presentation", "test_conversation_text", "test_runner_voice", "test_phyxio_voice", "test_models"],
 }

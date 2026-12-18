@@ -123,6 +123,17 @@ class ExerciseServiceContractTests(unittest.TestCase):
                 self.assertEqual(message.content, "Please wait.")
                 self.assertEqual(self.service.mock_calls, [])
 
+    def test_calibration_does_not_open_an_empty_screen_for_unneeded_calibration(self):
+        self.service.get_routine_list.return_value['exercises']['7']['needs_calibration'] = False
+        reply = self.run_node(decision('calibrate_exercises'))
+        self.assertIn('No calibration was started', reply.content)
+        self.service.calibrate_routine.assert_not_called()
+
+    def test_required_calibration_is_dispatched_once(self):
+        self.service.get_routine_list.return_value['exercises']['7']['needs_calibration'] = True
+        self.run_node(decision('calibrate_exercises'))
+        self.service.calibrate_routine.assert_called_once_with('42')
+
     def test_missing_ice_is_reported_for_every_tool(self):
         with patch.object(exercise, "get_phyxio_service", side_effect=ModuleNotFoundError("No module named 'Ice'")):
             for action in exercise.DEFAULT_TOOLS:
@@ -422,6 +433,20 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         self.assertEqual(result["route_type"], "direct_answer")
         self.assertEqual(result["selected_ontology_models"], [])
         self.assertEqual(self.service.mock_calls, [])
+
+    def test_routine_question_survives_omitted_word_in_routing_reference(self):
+        self.router.invoke.return_value.exercise_reference = "exercises in my routine"
+        self.decision_model.invoke.return_value = decision(action="list_exercises")
+        result = self.run_turn("What exercises are in my routine?")
+        self.assertEqual(result["route_type"], "phyxio_exercise_agent")
+        self.service.get_routine_list.assert_called_once()
+        self.service.show_routine.assert_not_called()
+        self.service.calibrate_routine.assert_not_called()
+        self.service.run_routine.assert_not_called()
+
+    def test_routing_reference_cannot_join_words_across_turns(self):
+        self.assertFalse(self.factory._grounded_exercise_reference(
+            "exercise routine", [HumanMessage(content="What is exercise?"), HumanMessage(content="What is a routine?")]))
 
     def test_guard_cannot_invent_an_exercise_reference(self):
         for reference in ("", "Start my workout"):
@@ -945,6 +970,17 @@ class SupervisorExerciseIntegrationTests(unittest.TestCase):
         self.assertEqual(reading["result"]["components"][0]["value"], 134)
         self.assertNotIn("id", reading)
         self.assertEqual(result["messages"][-1].additional_kwargs["source"], "biomarkers")
+
+    def test_failed_readout_uses_status_notice_instead_of_a_generated_absence_claim(self):
+        self.setup_biomarkers(route="biomarkers", supervisor_fetch=True)
+        self.biomarkers.provider.fetch_latest = Mock(side_effect=TimeoutError)
+        self.factory.model.invoke.return_value = AIMessage(content="There are no records.")
+        result = self.run_turn("Show my latest blood pressure.")
+        answer = result["messages"][-1].content
+        self.assertIn("could not access or verify", answer)
+        self.assertNotIn("There are no records", answer)
+        self.factory.model.invoke.assert_not_called()
+        self.health.agent.invoke.assert_not_called()
 
     def test_new_turn_clears_observations_and_urgent_assessment_does_not_fetch(self):
         self.setup_biomarkers(supervisor_fetch=True)

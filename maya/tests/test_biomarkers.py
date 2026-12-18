@@ -61,6 +61,26 @@ class BiomarkerTests(unittest.TestCase):
         with patch.object(self.service.provider, "fetch_latest", side_effect=TimeoutError):
             self.assertEqual(self.fetch("blood_pressure")[0]["status"], "unavailable")
 
+    def test_readout_statuses_do_not_turn_unverified_readings_into_absent_records(self):
+        for status, phrase in [('no_data', 'No eligible readings were returned'),
+                               ('unavailable', 'cannot provide a reading or determine whether records exist'),
+                               ('invalid_response', 'cannot provide a reading or determine whether records exist'),
+                               ('unmapped_patient', 'No records were searched')]:
+            with self.subTest(status=status):
+                notice, = self.service.readout_notices([{'status': status, 'requested': ['blood_pressure']}], 'en')
+                self.assertIn(phrase, notice)
+                self.assertIn('blood pressure', notice)
+
+    def test_readout_notices_leave_verified_values_to_the_readout_and_localize_failures(self):
+        outcomes = [{'status': 'ok', 'requested': ['blood_pressure']},
+                    {'status': 'unavailable', 'requested': ['blood_glucose']}]
+        with patch('maya.framework.integrations.biomarkers.localize_text', return_value='Translated notice') as translate:
+            self.assertEqual(self.service.readout_notices(outcomes, 'es'), ['Translated notice'])
+        translate.assert_called_once()
+        self.assertEqual(translate.call_args.args[1], 'es')
+        self.assertIn('blood glucose', translate.call_args.args[0])
+        self.assertNotIn('blood pressure', translate.call_args.args[0])
+
     def test_unresolved_requests_never_fetch_even_with_a_valid_catalog_id(self):
         with patch.object(self.service.provider, "fetch_latest") as fetch:
             for resolution in ("ambiguous", "unsupported"):

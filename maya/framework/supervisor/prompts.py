@@ -19,6 +19,8 @@ def system(agent_descriptions: Mapping[str, str]) -> str:
         "For each requested fact present in either block, state that fact directly. Say you don't know "
         "only when it is absent from both blocks. Do not ask the user to supply facts already stored.\n"
         "• This direct-answer path does not save general memories or profile changes. Do not claim that it has saved them.\n"
+        "• Assigned routines are held by Phyxio, separately from conversation memory. Missing memory is not evidence "
+        "of an absent routine. Never claim that you can create or assign an exercise plan.\n"
         "When a message IS domain-specific and a specialist exists, you must NOT answer yourself "
         "(routing is handled separately by the router).\n\n"
         "When the user only states a personal fact supported by the selected ontology context and asks for nothing else, "
@@ -80,7 +82,12 @@ Apply these rules to the meaning of the message, in every language:
   them; interpretation and advice use health_rag.
 - Requests to show, list, calibrate, start, or review assigned exercises, routines,
   session history or performance use phyxio_exercise_agent. Resolve the activity from
-  the actual request or recent dialogue. An ambiguous performance question with no
+  the actual request or recent dialogue. Questions about which exercises are in
+  the user's routine or what exercises they have request a live routine read, even
+  without an imperative such as "list". They are not personal-memory recall or a
+  new assertion. Only explicit questions about what the user previously told MAYA
+  use memory recall. Missing conversation memory cannot establish that no routine
+  is assigned. An ambiguous performance question with no
   identifiable exercise or health referent uses direct_answer to ask which activity
   the user means. Available tools or sessions do not establish that referent.
 - A request to recall stored personal information, with no new assertion, uses
@@ -136,6 +143,7 @@ def build_health_route_guard_prompt(ontology_catalog: str) -> str:
             "A performance question with no identifiable activity in the latest request or recent dialogue must remain direct_answer for clarification. Your role, available tools and stored sessions do not establish an exercise referent.",
             "Interpret the latest request in the recent dialogue. Exercise-session performance follow-ups belong to phyxio_exercise_agent; do not reuse a stale exercise topic when the user changed subjects. An ambiguous performance question without an exercise or health referent may remain direct_answer for clarification. Current symptoms and medical-safety questions take priority and belong to health_rag.",
             "If the user asks to show, open, view, list, calibrate, start, begin, run, set up, or review history/progress for exercises on the mirror, choose route_type=\"phyxio_exercise_agent\".",
+            "Questions asking which exercises are in the user's routine or what exercises they have also require phyxio_exercise_agent: they request the live assigned routine without needing an imperative verb. They are not memory recall unless explicitly asking what the user previously told MAYA. Empty conversation memory is not evidence of an absent assigned routine.",
             "Requests for health explanation, interpretation, medical advice or safety assessment require route_type=\"health_rag\". Current symptoms and urgent concerns also require health_rag. Merely naming a medical topic does not establish a request for a health answer; apply the recall and fact-only exceptions below.",
             "Exception: asking what the user previously told MAYA, including a past experience in a medical setting, remains direct_answer. It is personal-memory recall even when no memory exists. Do not infer current symptoms or a request for advice from this question. Actual current symptoms or requests for medical interpretation/advice still require health_rag.",
             "Exception: a message that only asserts personal facts represented by writable bindings in the provided ontology catalog, with no question, symptom, urgent concern, or request for interpretation, must remain direct_answer so MAYA can acknowledge it and the memory finalizer can store it.",

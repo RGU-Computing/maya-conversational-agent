@@ -61,6 +61,7 @@ def configured_service(folder):
     credentials.write_text(json.dumps({"url": "https://fhir.invalid/proxy/", "token": "synthetic-secret", "is_secure": True}))
     settings = json.loads(EXAMPLE.read_text())
     settings["fhir"]["client_config_path"] = credentials.name
+    settings["fhir"]["patient_id_source"] = "patient_map"
     settings["patient_map"] = {"participant-001": "synthetic-patient"}
     config = folder / "biomarkers.json"
     config.write_text(json.dumps(settings))

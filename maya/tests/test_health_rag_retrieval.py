@@ -55,6 +55,14 @@ class RetrievalQueryTests(unittest.TestCase):
     def setUp(self):
         self.enterContext(patch("maya.agents.health_rag.agent.model_call", side_effect=model_call_stub))
 
+    def test_configured_language_is_explicit_before_health_context(self):
+        for code, language in [('en', 'English'), ('es', 'Spanish')]:
+            prompt = health_rag_prompt(ModelRequest(model=Mock(), messages=[], state={
+                'response_language': code, 'conversation_context': 'Previous answer in another language.',
+            }))
+            self.assertTrue(prompt.startswith(f'OUTPUT LANGUAGE: {language}.'))
+            self.assertIn(f'Write the answer in {language}', prompt)
+
     def test_response_language_does_not_translate_machine_only_rewrite(self):
         model, retriever = StubRewriteModel('Clinical literature query'), StubRetriever()
         preferences = Preferences(response_language='ro')
@@ -301,7 +309,7 @@ class RetrievalQueryTests(unittest.TestCase):
 
     def test_long_excerpt_is_truncated_on_a_word_boundary(self):
         retriever = StubRetriever(
-            [Document(page_content="word " * 200, metadata={"title": "T"})]
+            [Document(page_content="word " * 400, metadata={"title": "T"})]
         )
         middleware = RetrieveLocalLiterature(retriever, StubRewriteModel())
 
@@ -310,7 +318,7 @@ class RetrievalQueryTests(unittest.TestCase):
         ]
 
         self.assertTrue(excerpt.endswith("..."))
-        self.assertLessEqual(len(excerpt), 500)
+        self.assertLessEqual(len(excerpt), 1000)
 
     def test_at_most_three_citations_are_kept(self):
         retriever = StubRetriever(
@@ -321,6 +329,126 @@ class RetrievalQueryTests(unittest.TestCase):
         update = middleware.before_model({"standalone_question": "q"}, None)
 
         self.assertEqual(len(update["citations"]), 3)
+
+    def test_evidence_selection_can_reach_a_relevant_lower_ranked_passage(self):
+        from maya.agents.health_rag.state import RelevantPassages
+        docs = [Document(page_content=f'Passage {i}') for i in range(6)]
+        selector = Mock()
+        selector.invoke.return_value = RelevantPassages(indices=[5, 3, 5])
+        with patch('maya.agents.health_rag.agent.model_call', return_value=selector):
+            result = RetrieveLocalLiterature(StubRetriever(docs), Mock()).before_model(
+                {'standalone_question': 'Monitoring after treatment?'}, None)
+        self.assertEqual([c['excerpt'] for c in result['citations']], ['Passage 5', 'Passage 3'])
+
+    def test_no_relevant_passage_stops_answer_generation(self):
+        from maya.agents.health_rag.state import RelevantPassages
+        selector = Mock()
+        selector.invoke.return_value = RelevantPassages(indices=[])
+        with patch('maya.agents.health_rag.agent.model_call', return_value=selector):
+            result = RetrieveLocalLiterature(StubRetriever([Document(page_content='Bibliography')] * 4), Mock()).before_model(
+                {'standalone_question': 'Monitoring after treatment?', 'response_language': 'en'}, None)
+        self.assertEqual(result['citations'], [])
+        self.assertEqual(result['jump_to'], 'end')
+
+    def test_invalid_evidence_index_keeps_only_the_bounded_original_candidates(self):
+        from maya.agents.health_rag.state import RelevantPassages
+        selector = Mock()
+        selector.invoke.return_value = RelevantPassages(indices=[99])
+        with patch('maya.agents.health_rag.agent.model_call', return_value=selector):
+            result = RetrieveLocalLiterature(StubRetriever([Document(page_content=str(i)) for i in range(4)]), Mock()).before_model(
+                {'standalone_question': 'Monitoring after treatment?'}, None)
+        self.assertEqual([c['excerpt'] for c in result['citations']], ['0', '1', '2'])
+
+
+class HealthGroundingTests(unittest.TestCase):
+    def setUp(self):
+        from langchain_core.messages import AIMessage
+        from maya.agents.health_rag.agent import VerifyHealthGrounding
+        from maya.agents.health_rag.config import load_health_rag_config
+        self.settings = load_health_rag_config()
+        self.reviewer = Mock()
+        self.repair = Mock()
+        self.repair.invoke.return_value = AIMessage(content='Unsupported timetable.')
+        self.enterContext(patch('maya.agents.health_rag.agent.model_call',
+                               side_effect=lambda model, schema=None, **kwargs: self.reviewer if schema else self.repair))
+        self.middleware = VerifyHealthGrounding(Mock(), self.settings)
+        self.state = {'messages': [AIMessage(content='Unsupported timetable.', id='draft')],
+                      'standalone_question': 'How long after that treatment?',
+                      'conversation_context': 'Question about doxorubicin.',
+                      'citations': [{'excerpt': 'A different treatment population.'}],
+                      'response_language': 'en'}
+
+    def test_unsupported_draft_is_replaced_before_delivery(self):
+        from maya.agents.health_rag.state import HealthGroundingReview
+        from langgraph.graph.message import add_messages
+        self.reviewer.invoke.return_value = HealthGroundingReview(
+            supported=False, unsupported_claims=['Unsupported timetable.'])
+        update = self.middleware.after_model(self.state, None)
+        delivered = add_messages(self.state['messages'], update['messages'])
+        self.assertEqual(len(delivered), 1)
+        self.assertEqual(delivered[0].content, self.settings.messages.unverified_answer)
+        self.assertEqual(update['grounding_review']['status'], 'withheld')
+        self.assertIn('doxorubicin', self.reviewer.invoke.call_args.args[0][-2].content)
+        self.assertNotIn('A different treatment population.', self.reviewer.invoke.call_args.args[0][-1].content)
+
+    def test_supported_draft_is_preserved(self):
+        from maya.agents.health_rag.state import HealthGroundingReview
+        self.reviewer.invoke.return_value = HealthGroundingReview(supported=True, unsupported_claims=[])
+        update = self.middleware.after_model(self.state, None)
+        self.assertNotIn('messages', update)
+        self.assertEqual(update['grounding_review']['status'], 'supported')
+
+    def test_unknown_recommendation_applicability_overrides_supported_flag(self):
+        from maya.agents.health_rag.state import HealthGroundingReview
+        self.reviewer.invoke.return_value = HealthGroundingReview(
+            supported=True, unsupported_claims=[], unresolved_recommendations=['Unsupported timetable.'])
+        update = self.middleware.after_model(self.state, None)
+        self.assertEqual(update['grounding_review']['status'], 'withheld')
+        self.assertEqual(update['messages'][0].content, self.settings.messages.unverified_answer)
+
+    def test_repaired_answer_requires_its_own_successful_review(self):
+        from maya.agents.health_rag.state import HealthGroundingReview
+        from langchain_core.messages import AIMessage
+        self.reviewer.invoke.side_effect = [
+            HealthGroundingReview(supported=False, unsupported_claims=['Unsupported timetable.']),
+            HealthGroundingReview(supported=True, unsupported_claims=[]),
+        ]
+        self.repair.invoke.return_value = AIMessage(content='The passages do not establish a follow-up schedule.')
+        update = self.middleware.after_model(self.state, None)
+        self.assertEqual(update['messages'][0].id, 'draft')
+        self.assertEqual(update['messages'][0].content, self.repair.invoke.return_value.content)
+        self.assertTrue(update['grounding_review']['revised'])
+        self.assertEqual(self.reviewer.invoke.call_count, 2)
+        correction_input = '\n'.join(message.content for message in self.repair.invoke.call_args.args[0])
+        self.assertIn('doxorubicin', correction_input)
+        self.assertNotIn('Unsupported timetable.', correction_input)
+        self.assertNotIn('A different treatment population.', correction_input)
+
+    def test_out_of_scope_schedule_is_not_released(self):
+        from maya.agents.health_rag.state import HealthGroundingReview
+        self.reviewer.invoke.return_value = HealthGroundingReview(
+            supported=True, unsupported_claims=[], unrequested_schedules=['Unsupported timetable.'])
+        update = self.middleware.after_model(self.state, None)
+        self.assertEqual(update['messages'][0].content, self.settings.messages.unverified_answer)
+        self.assertEqual(self.repair.invoke.call_count, 1)
+
+    def test_repair_review_timeout_withholds_both_drafts(self):
+        from maya.agents.health_rag.state import HealthGroundingReview
+        self.reviewer.invoke.side_effect = [
+            HealthGroundingReview(supported=False, unsupported_claims=['Unsupported timetable.']), TimeoutError()]
+        update = self.middleware.after_model(self.state, None)
+        self.assertEqual(update['messages'][0].content, self.settings.messages.unverified_answer)
+
+    def test_review_failure_does_not_release_unchecked_claims(self):
+        self.reviewer.invoke.side_effect = TimeoutError('unavailable')
+        update = self.middleware.after_model(self.state, None)
+        self.assertEqual(update['grounding_review']['status'], 'unavailable')
+        self.assertEqual(update['messages'][0].content, self.settings.messages.unverified_answer)
+
+    def test_urgent_guidance_does_not_wait_for_literature_review(self):
+        self.state['urgent_safety_bypass'] = True
+        self.assertIsNone(self.middleware.after_model(self.state, None))
+        self.reviewer.invoke.assert_not_called()
 
 
 if __name__ == "__main__":

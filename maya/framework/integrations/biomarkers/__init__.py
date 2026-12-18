@@ -55,6 +55,7 @@ class FHIRCode(BaseModel):
 class FHIRConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
     client_config_path: str
+    patient_id_source: Literal["patient_map", "phyxio"] = "phyxio"
     resource_types: dict[str, str]
     observation_codes: dict[str, list[FHIRCode]]
 
@@ -78,6 +79,8 @@ class BiomarkerConfig(BaseModel):
     request_instruction: str
     context_instruction: str
     readout_instruction: str
+    readout_messages: dict[str, str] = Field(default_factory=lambda: json.loads(
+        Path(__file__).with_name('config.json').read_text())['readout_messages'])
     synthetic_notice: str
 
 
@@ -106,6 +109,30 @@ class DummyObservationProvider:
 class BiomarkerService:
     def __init__(self, config: BiomarkerConfig, provider: ObservationProvider | None):
         self.config, self.provider = config, provider
+        # Only for local model redaction; never used to authorize a lookup.
+        self._known_patient_ids: dict[str, str] = {}
+
+    @property
+    def uses_phyxio_identity(self) -> bool:
+        return (self.config.provider == "fhir" and self.config.fhir is not None
+                and self.config.fhir.patient_id_source == "phyxio")
+
+    def known_patient_id(self, user_id: str) -> str | None:
+        """Known identity for redaction, without making a connection or read."""
+        return (self._known_patient_ids.get(user_id) if self.uses_phyxio_identity
+                else self.config.patient_map.get(user_id))
+
+    def resolve_patient_id(self, user_id: str) -> str | None:
+        if not self.uses_phyxio_identity:
+            return self.config.patient_map.get(user_id)
+        from maya.framework.integrations.phyxio.bridge import get_phyxio_service
+
+        try:
+            patient_id = get_phyxio_service().fhir_patient_id(user_id)
+        except Exception:
+            raise OSError("FHIR identity requires the active participant's Phyxio connection.") from None
+        self._known_patient_ids[user_id] = patient_id
+        return patient_id
 
     def catalog_context(self, previous: list[dict] = ()) -> str:
         attempted = {key for result in previous for key in result["requested"]}
@@ -115,6 +142,20 @@ class BiomarkerService:
         return (self.config.request_instruction
                 + "\nAvailable observation catalog for additional lookups (previously requested IDs are excluded):\n"
                 + json.dumps(catalog))
+
+    def readout_notices(self, results: list[dict], language: str) -> list[str]:
+        """Render lookup limitations from status, without asking an LLM to infer absence."""
+        notices = []
+        for result in results:
+            status = result.get('status')
+            if status == 'ok':
+                continue
+            names = [key.replace('_', ' ') for key in result.get('requested', [])
+                     if key in self.config.catalog]
+            template = self.config.readout_messages.get(status, self.config.readout_messages['unavailable'])
+            text = template.format(measurements=', '.join(names) or 'the requested measurement')
+            notices.append(localize_text(text, language))
+        return notices
 
     def fetch(self, user_id: str, request: BiomarkerRequest | None, previous: list[dict]) -> list[dict]:
         if request is None or request.subject != "current_user":
@@ -137,11 +178,15 @@ class BiomarkerService:
                 return {**result, "status": "unsupported_measurement"}
             if self.provider is None:
                 return {**result, "status": "unavailable"}
-            patient_id = self.config.patient_map.get(user_id)
-            if not patient_id:
-                return {**result, "status": "unmapped_patient"}
             try:
+                patient_id = self.resolve_patient_id(user_id)
+                if not patient_id:
+                    return {**result, "status": "unmapped_patient"}
                 records = self.provider.fetch_latest(patient_id, measurement_ids)
+                # Do not deliver a response if the browser account changed while
+                # the FHIR request was in flight.
+                if self.uses_phyxio_identity and self.resolve_patient_id(user_id) != patient_id:
+                    return {**result, "status": "unavailable"}
                 if any(r.patient_id != patient_id or r.measurement_id not in measurement_ids for r in records):
                     return {**result, "status": "invalid_response"}
                 records = [r for r in records if r.status in self.config.accepted_statuses]

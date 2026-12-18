@@ -1,11 +1,10 @@
 # Shared response language
 
 MAYA resolves `preferences.response_language` from the same startup `SessionConfig`
-as personality, ASR language and speech voice. The authoritative mirror checkout
-is `/home/USER/Documents/MAYA`; its tested interpreter is
-`~/.local/share/maya-validation/mirror-20261019T184537Z/venv/bin/python`.
-The active service selects its private `session.json` in that directory. Keep its
-existing `user_id`, FHIR mapping and remaining preferences when choosing a language.
+as personality, ASR language and speech voice. Use the checkout and Python
+environment selected by the deployed service, along with its private `session.json`.
+Keep the existing participant identity and remaining preferences when choosing a
+language; keep the active session configuration outside Git.
 
 ## Configuration and onboarding
 

@@ -141,7 +141,7 @@ class ResponsePresentationTests(unittest.TestCase):
                 patch.object(runner, "stream_updates", return_value=(reply, [])), patch("builtins.print") as output:
             runner.main(runner.SessionConfig(user_id="offline-presentation"))
         self.assertEqual(events, ["input", (reply.display_text, reply.speech_text), "input"])
-        self.assertFalse(any(self.policy.ai_disclosure in call.args[0] for call in output.call_args_list))
+        self.assertTrue(any(self.policy.ai_disclosure in call.args[0] for call in output.call_args_list))
         self.assertTrue(any(reply.display_text in call.args[0] for call in output.call_args_list))
 
     def test_startup_and_exit_without_input_never_speaks_locally_or_on_mirror(self):

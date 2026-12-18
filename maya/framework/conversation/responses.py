@@ -122,8 +122,8 @@ def response_text(content: str, extra: dict[str, Any]) -> ResponseText:
     return ResponseText(content, strip_citations_and_references(strip_markdown(content)))
 
 
-def opening_response(response_language: str | None = None) -> ResponseText:
-    policy = response_policy(response_language)
+def opening_response(response_language: str | None = None, *, policy: ResponsePolicy | None = None) -> ResponseText:
+    policy = policy or response_policy(response_language)
     display = policy.ai_disclosure
     if policy.privacy_notice_url:
         display += f"\n\n{policy.privacy_notice_label}: {policy.privacy_notice_url}"

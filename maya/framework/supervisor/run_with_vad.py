@@ -32,7 +32,7 @@ if __package__ in {None, ""}:
 
 from maya.framework.conversation.personalization import Preferences, SessionConfig, load_session
 from maya.framework.integrations.speech import init_asr, init_tts, transcribe
-from maya.framework.conversation.responses import ResponseText, response_policy, response_text
+from maya.framework.conversation.responses import ResponseText, opening_response, response_policy, response_text
 
 load_dotenv()
 
@@ -483,6 +483,8 @@ def main(session: SessionConfig | None = None) -> None:
         poll_seconds=float(os.getenv("MAYA_VOICE_POLL_SECONDS", "0.1")),
     )
     tts = None if phyxio_io is not None else init_tts(session.preferences)
+
+    print(opening_response(policy=policy).display_text)
 
     if phyxio_io is not None:
         print("Type a message or speak from the Phyxio mirror. (Ctrl+C to exit.)")

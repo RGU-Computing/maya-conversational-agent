@@ -141,6 +141,50 @@ class ToolCheckTests(unittest.TestCase):
             self.assertIn("patient_map", report["checks"]["biomarkers"]["detail"])
             get.assert_not_called()
 
+    @unittest.skipUnless(importlib.util.find_spec("libfhir"), "Requires UCLM libfhir.")
+    def test_phyxio_fhir_config_does_not_connect_and_live_checks_share_one_connection(self):
+        from maya.tests.test_fhir_biomarkers import configured_service as fhir_service, observation, records
+
+        service = fhir_service(self.folder)
+        service.config.fhir.patient_id_source = "phyxio"
+        service.config.patient_map.clear()
+        self.enterContext(patch("maya.framework.integrations.biomarkers.load_biomarker_service", return_value=service))
+        connection, reader = self.native()
+        connection._phyxio.get_user_info = Mock(return_value='{"fhirId":"synthetic-patient"}')
+        code, report = self.run_check("--only", "biomarkers")
+        self.assertEqual(code, 0)
+        self.assertEqual(report["checks"]["biomarkers"]["patient_id_source"], "phyxio")
+        connection._phyxio.get_user_info.assert_not_called()
+        connection.stop.assert_not_called()
+        service.provider.client.get.side_effect = lambda kind, **kwargs: records(observation(kind))
+        code, report = self.run_check("--fetch")
+        self.assertEqual(code, 0)
+        self.assertEqual(report["checks"]["biomarkers"]["observation_count"], 3)
+        self.assertEqual(report["checks"]["exercises"]["status"], "ok")
+        connection.stop.assert_called_once()
+        self.assertNotIn("synthetic-patient", json.dumps(report))
+        self.assertNotIn("134", json.dumps(report))
+        for call in service.provider.client.get.call_args_list:
+            self.assertEqual(call.kwargs, {"subject": "synthetic-patient"})
+
+    @unittest.skipUnless(importlib.util.find_spec("libfhir"), "Requires UCLM libfhir.")
+    def test_phyxio_fhir_live_connection_failure_never_reads_records(self):
+        from maya.tests.test_fhir_biomarkers import configured_service as fhir_service
+
+        service = fhir_service(self.folder)
+        service.config.fhir.patient_id_source = "phyxio"
+        self.enterContext(patch("maya.framework.integrations.biomarkers.load_biomarker_service", return_value=service))
+        connection, reader = self.native(connected=False)
+        code, report = self.run_check("--only", "biomarkers", "--fetch", "--wait-seconds", "1")
+        self.assertEqual(code, 1)
+        self.assertEqual(report["checks"]["biomarkers"]["error_type"], "TimeoutError")
+        service.provider.client.get.assert_not_called()
+        connection.stop.assert_called_once()
+        with patch.dict(os.environ, {"MAYA_ENABLE_PHYXIO_IO": "0"}):
+            code, report = self.run_check("--only", "biomarkers")
+        self.assertEqual(code, 1)
+        self.assertIn("MAYA_ENABLE_PHYXIO_IO", report["checks"]["biomarkers"]["detail"])
+
 
 if __name__ == "__main__":
     unittest.main()

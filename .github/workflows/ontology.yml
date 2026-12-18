@@ -73,6 +73,7 @@ jobs:
           allowed_skips = {
               "maya.tests.test_fhir_biomarkers": "Requires the UCLM libfhir wheel.",
               "maya.tests.test_check_tools": "Requires UCLM libfhir.",
+              "maya.tests.test_phyxio_fhir_identity": "Requires UCLM libfhir.",
           }
           skipped = [c for c in cases if c["status"] == "SKIP"]
           unexpected = [c["id"] for c in skipped

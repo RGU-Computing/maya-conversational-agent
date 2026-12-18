@@ -67,14 +67,32 @@ def _load_agents() -> Tuple[List[Any], Dict[str, str]]:
     return agents, descriptions
 
 
-_EXERCISE_REFERENCE = ("For an exercise route quote the exact phrase naming the activity in the request. "
-                       "For a follow-up, copy that phrase from the relevant earlier turn, even when the current "
-                       "turn omits it. Performance alone does not identify an activity. Otherwise return empty.")
+_EXERCISE_REFERENCE = ("For an exercise route copy a contiguous substring verbatim from the request that "
+                       "identifies exercises or a routine. A generic word such as 'exercises' or 'routine' "
+                       "is sufficient; a specific exercise name is not required. Do not paraphrase or omit "
+                       "words inside the copied substring. For a follow-up, copy the substring from the "
+                       "relevant earlier turn. Performance alone does not identify an activity. "
+                       "Return empty only when no exercise or routine referent exists.")
 
 
 def _grounded_exercise_reference(reference, dialogue):
     quote = " ".join(reference.casefold().split())
-    return bool(quote and any(quote in " ".join(str(message.content).casefold().split()) for message in dialogue))
+    words = re.findall(r"\w+", quote)
+    if not words:
+        return False
+    for message in dialogue:
+        content = " ".join(str(message.content).casefold().split())
+        if quote in content:
+            return True
+        # A model may omit an intervening word: "exercises in my routine"
+        # still refers to "What exercises are in my routine?". Require every
+        # reference word, in order, within one turn; never invent an activity
+        # from another turn. The exercise decision separately checks intent,
+        # negation and safety before authorising any tool.
+        tokens = iter(re.findall(r"\w+", content))
+        if all(any(token == word for token in tokens) for word in words):
+            return True
+    return False
 
 
 class SupervisorRouteDecision(BaseModel):
@@ -257,7 +275,7 @@ def build_supervisor(*, biomarker_service=None):
         else:
             user_profile = None
         identity = {key: (user_profile or {}).get(key) for key in ("name", "location")}
-        identity["patient_id"] = biomarkers.config.patient_map.get(user_id)
+        identity["patient_id"] = biomarkers.known_patient_id(user_id)
         config = privacy_config(config, identity)
         
         # Retrieve general memory from the store
@@ -336,6 +354,7 @@ def build_supervisor(*, biomarker_service=None):
             "biomarker_results": biomarkers.fetch(user_id, decision.biomarker_request, [])
             if route_type in {"health_rag", "biomarkers"} and decision.question_subject == "current_user" else [],
         }
+        identity["patient_id"] = biomarkers.known_patient_id(user_id)
 
         if route_type != "direct_answer":
             return turn_update
@@ -446,15 +465,26 @@ def build_supervisor(*, biomarker_service=None):
     def biomarker_readout(state: SupervisorState, config: RunnableConfig):
         config = privacy_config(config, state.get("privacy_context"))
         results = state.get("biomarker_results") or []
-        response = model_call(model).invoke([
-            SystemMessage(content=biomarkers.config.readout_instruction
-                          + "\n\n" + biomarkers.config.context_instruction
-                          + preferences_from_config(config).response_style()),
-            HumanMessage(content=json.dumps({"question": state.get("resolved_user_input"),
-                                            "lookup_results": biomarkers.model_results(results)})),
-        ], config=config)
+        preferences = preferences_from_config(config)
+        verified = [result for result in results if result.get("status") == "ok"]
+        parts = []
+        if not results:
+            status = "other_person" if state.get("question_subject") == "other" else "ambiguous_measurement"
+            parts.extend(biomarkers.readout_notices([{"status": status}], preferences.response_language))
+        if verified:
+            response = model_call(model).invoke([
+                SystemMessage(content=biomarkers.config.readout_instruction
+                              + "\n\n" + biomarkers.config.context_instruction
+                              + "\nDescribe only the verified readings supplied below. The application "
+                                "reports all other lookup outcomes separately. Do not describe an "
+                                "unsupplied measurement as absent or unavailable, or offer follow-up actions."
+                              + preferences.response_style()),
+                HumanMessage(content=json.dumps({"lookup_results": biomarkers.model_results(verified)})),
+            ], config=config)
+            parts.append(response.content)
+        parts.extend(biomarkers.readout_notices(results, preferences.response_language))
         return {"messages": [AIMessage(
-            content=biomarkers.label_answer(response.content, results, preferences_from_config(config).response_language),
+            content=biomarkers.label_answer("\n\n".join(parts), results, preferences.response_language),
             additional_kwargs={"source": "biomarkers", "biomarker_results": results},
         )]}
 
@@ -471,7 +501,8 @@ def build_supervisor(*, biomarker_service=None):
                 biomarker_catalog=biomarkers.catalog_context(results) if subject == "current_user" else "",
                 biomarker_context=biomarkers.render_context(results),
                 allow_biomarker_lookup=allow_lookup and subject == "current_user",
-                config=privacy_config({"configurable": {"user_id": user_id}}, identity),
+                config=privacy_config({"configurable": {"user_id": user_id}},
+                                      {**identity, "patient_id": biomarkers.known_patient_id(user_id)}),
             )
         decision = assess()
         if (subject == "current_user" and decision.biomarker_request and decision.biomarker_request.subject == "current_user"
@@ -516,6 +547,8 @@ def build_supervisor(*, biomarker_service=None):
                 "messages": [AIMessage(content=text, additional_kwargs=extra)],
                 "selected_ontology_models": selected_models,
                 "biomarker_results": biomarker_results,
+                "privacy_context": {**(state.get("privacy_context") or {}),
+                                    "patient_id": biomarkers.known_patient_id(user_id)},
             }
             if resolved_input:
                 update["resolved_user_input"] = resolved_input
@@ -551,6 +584,8 @@ def build_supervisor(*, biomarker_service=None):
                 user_id, biomarker_results, subject, state.get("privacy_context") or {},
             ).result()
             biomarker_results = assessed["biomarkers"]
+            config = privacy_config(config, {**(state.get("privacy_context") or {}),
+                                             "patient_id": biomarkers.known_patient_id(user_id)})
             clarification_decision = DisambiguationDecision.model_validate(assessed["decision"])
         except ClarificationAssessmentError as error:
             clarification_trace.update(status="error", selected_ontology_models=selected_models,
@@ -683,7 +718,8 @@ def build_supervisor(*, biomarker_service=None):
             else:
                 summary_text = f"{summary_text}\n\n{contact}"
         summary_stored = False
-        if citations and answer_text and allow_cache:
+        grounding_review = result.get("grounding_review", {}) if isinstance(result, dict) else {}
+        if citations and answer_text and allow_cache and grounding_review.get("status") not in {"withheld", "unavailable"}:
             saved_answer = {"summary": summary_text, "citations": citations}
             try:
                 store.put(namespace, summary_key, saved_answer, index=False)
@@ -714,6 +750,7 @@ def build_supervisor(*, biomarker_service=None):
                 "summary_stored": summary_stored,
                 "query": standalone_question,
                 "retrieval_query": result.get("retrieval_query", "") if isinstance(result, dict) else "",
+                "grounding_review": grounding_review,
                 "citations": citations,
             },
             resolved_input=question,

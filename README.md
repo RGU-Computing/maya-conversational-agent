@@ -49,10 +49,10 @@ Keep the deployment's existing `.env`; for a new installation, use `.env.example
 as the template and supply the actual service credentials. Supply a participant
 configuration following `maya/session.example.json`, with the real participant ID.
 Local `.env` and `maya/session.json` files are excluded from Git by default.
-The reviewed [mirror profile](deployment/mirror/README.md) includes the explicitly
-authorized session identity, confirmed FHIR mapping and non-secret settings used
-on this mirror. Credentials are supplied separately; active private files remain
-unchanged when this profile is committed.
+The [mirror profile](deployment/mirror/README.md) provides non-secret configuration
+examples and Phyxio FHIR identity lookup. Copy it to a private deployment directory
+and replace the placeholder session identity before use. Supply credentials
+separately; keep real participant identities and records outside Git.
 
 ```bash
 .venv/bin/python -m unittest discover -s maya/tests -p 'test_*.py' -q
@@ -75,9 +75,9 @@ was removed; PostgreSQL still requires the pgvector extension installed on its s
 The biomarker and exercise-feedback providers remain disabled by default. Their
 dummy examples explicitly enable synthetic fixtures; separate `fhir` and `phyxio`
 examples select the implemented real adapters. Live deployment still requires
-the confirmed FHIR patient mapping, Phyxio connection and UCLM login/logout handoff.
+the Phyxio connection, anonymous FHIR ID lookup and UCLM login/logout handoff.
 The Phyxio session-history wrapper uses the positional page argument required by
-`libphyxio-connect` 26.5.29. Actual ICE, microphone and speaker checks must run on
+`libphyxio-connect` 26.10.26. Actual ICE, microphone and speaker checks must run on
 the mirror. Partner ontology files are retained unchanged.
 
 Model requests share the LangChain privacy middleware in
@@ -219,12 +219,15 @@ The exercise-provider configuration contains no participant ID. The connection
 receives the same session object as the runner, and rejects history requests for
 a different participant before calling Phyxio. The model cannot supply an ID.
 
-**Deployment boundary:** libphyxio-connect 26.5.29 supplies no participant identity
-in its history response or login/logout event in the supplied ICE interface.
+**Deployment boundary:** libphyxio-connect 26.10.26 provides a separate anonymous
+FHIR ID through `get_user_info()`. This does not establish the relationship between
+the MAYA startup identity and the browser account for exercise-history reads.
 UCLM must supply the authenticated participant's startup payload and keep the
 connected Phyxio UI logged into that participant. Stop MAYA on logout and launch
 it with the next participant's payload on login. MAYA validates its internal
-session identity; it cannot independently verify the browser's login from this API.
+session identity; it cannot independently establish that relationship from this API.
+The adapter also relies on private connector client fields; see the
+[SDK support limitation](docs/MIRROR_HANDOVER.md#python-and-partner-dependencies).
 
 `python -m maya.tests.live_phyxio_session_scenarios` exercises supervisor routing,
 the native adapter, pagination and feedback with simulated Phyxio responses and
@@ -312,9 +315,17 @@ Copy `config.fhir.example.json` to a private location and configure:
 
 - `fhir.client_config_path`: credential JSON path, absolute or relative to the
   biomarker configuration file.
-- `patient_map`: confirmed MAYA user IDs mapped to FHIR Patient IDs. Oscar confirms
-  the FHIR Patient ID is the Phyxio login username; obtain that username from the
-  participant/UCLM rather than inferring it from a browser URL or local account.
+- `fhir.patient_id_source: "phyxio"` (the default): the mirror resolves the logged-in user's
+  anonymous FHIR ID from `get_user_info()` in libphyxio-connect 26.10.26. Its JSON
+  `fhirId` becomes the FHIR `subject`; the Phyxio username is no longer the ID.
+  Existing `patient_map` entries are ignored in this mode; new configurations
+  should leave it empty. Exactly one authenticated Phyxio browser
+  must be connected to the matching MAYA session. Missing/invalid identity fails
+  the lookup, with no fallback to a username, cached identity or unfiltered search.
+  A changed account requires restarting MAYA with the new participant's session.
+- `fhir.patient_id_source: "patient_map"` retains explicit manual mappings for
+  non-Phyxio deployments and must be selected explicitly. Populate
+  `patient_map` only with confirmed anonymous FHIR IDs, never inferred usernames.
 - `catalog`, `fhir.resource_types` and `fhir.observation_codes`: measurement labels,
   documented SDK type names and accepted coding system/code pairs. The example
   uses the supplied 16 October 2026 guide's LOINC codes for blood pressure, heart
@@ -328,11 +339,16 @@ The repository default remains disabled and the example patient map is empty.
 
 The adapter imports `FHIRProxyClient` from `libfhir.client`, calls only
 `client.get(resource_type, subject=patient_id)` and serializes each returned record
-with `record.dump()`. It has no custom HTTP transport or private SDK dependencies.
+with `record.dump()`. The FHIR transport uses no custom HTTP transport or private
+libfhir API; the separate Phyxio identity lookup has the connector dependency
+described in the mirror handover.
 It validates the exact patient reference and configured measurement coding, filters
 accepted statuses, and retains every field returned by `dump()`, including components,
 units and reference ranges. The validated subject is consequently present in the
 result context; treat persisted tool results as participant data. No FHIR writes occur.
+Phyxio identity is read before and after each FHIR lookup; if it changes or becomes
+unavailable, the result is withheld. The first resolved ID is bound to the running
+session, and subsequent reads still require a fresh successful identity lookup.
 Malformed quantities (including string/boolean/missing numeric values) also fail
 validation. Distinct records tied at the latest timestamp remain distinct in the
 readout; a corrected status alone does not establish a replacement relationship.
@@ -396,7 +412,8 @@ and add the same ID to `patient_map` in the selected biomarker configuration,
 mapped to `synthetic-patient`. Restart the runner. A new ID gets separate memory;
 using the previous ID restores access to its saved facts. Changing
 `MAYA_RUN_USER_ID` has no effect while a session JSON is selected. The synthetic
-patient mapping is only for demonstrations; UCLM must supply real patient mapping.
+patient mapping is only for demonstrations; real mirror sessions resolve the
+anonymous FHIR ID from the logged-in Phyxio account.
 
 ## Onboarding configuration
 
@@ -427,7 +444,7 @@ contain a non-empty string `user_id`; an invalid file never falls back to anothe
 Unknown fields and invalid setting values are rejected before the graph starts.
 This single ID feeds the supervisor, participant memory and exercise-history
 tools. No participant-specific exercise-provider configuration is needed.
-FHIR patient mapping remains a separate service requirement.
+FHIR queries use the separate anonymous ID returned by Phyxio `get_user_info()`.
 
 | Preference | Default | Meaning |
 | --- | --- | --- |

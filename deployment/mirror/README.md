@@ -1,37 +1,37 @@
-# Tested mirror profile
+# Mirror configuration examples
 
-These files preserve the mirror's reviewed, non-secret settings as of 21 October
-2026. The participant explicitly authorized including the identifiers in Git.
-They contain no credentials or observations. The active deployment remains in its
-existing private directory; committing these copies does not reconfigure it.
+These files provide non-secret configuration examples with anonymous FHIR identity
+lookup. They contain no real participant identifiers, credentials or observations.
+Copy them to a private deployment directory and configure them for the authenticated
+participant before starting MAYA.
 
-- `session.json` preserves the local MAYA identity `participant-001`, supportive
-  personality, Azure voice and automatic ASR language selection.
-- `biomarkers.json` selects the read-only FHIR provider and maps that identity to
-  `REPLACE-WITH-FHIR-PATIENT-ID`, the Phyxio login username/FHIR Patient ID confirmed by Oscar. Only
-  the credential path differs from the active file: `client-rgu.json` is resolved
-  beside this configuration, so the profile is portable. Resource types and
-  expected codes match the active configuration.
+- `session.json` contains a placeholder identity, supportive personality, Azure
+  voice and automatic ASR language selection. Replace `REPLACE-WITH-PARTICIPANT-ID`
+  in the private copy with the participant ID supplied by UCLM.
+- `biomarkers.json` selects the read-only FHIR provider and
+  `fhir.patient_id_source: "phyxio"`. The connected user's anonymous `fhirId` from
+  `get_user_info()` supplies the required FHIR subject. The old username mapping
+  is obsolete. `client-rgu.json` is resolved beside this configuration, so the
+  profile is portable. No anonymous patient ID is stored in this profile.
 - `exercise.json` preserves the Phyxio history provider, accepted statuses,
   pagination and metric settings.
 - `runtime.env.example` preserves the selected runtime settings with configurable
   file paths. It contains shell expansions; do not pass it directly to systemd's
   `EnvironmentFile`. An installed unit needs explicit absolute paths.
 
-This is a profile for one confirmed account, not a default for other users or a
-designated clinical test account. Keep the same Phyxio browser account when using
-it. On another participant's deployment, replace the session and mapping together
-using their confirmed identity. Fictional scenarios belong in the isolated test
-harnesses, never this participant's persistent records.
+The private session must match the authenticated participant logged into Phyxio.
+When switching participants, replace the private session configuration and restart
+MAYA. Fictional scenarios belong in the isolated test harnesses, never participant
+records. Do not run the example's placeholder identity against real records.
 
-To reproduce this setup, copy the three JSON files to a private directory owned
+To configure a mirror, copy the three JSON files to a private directory owned
 by the service account (directory mode `700`, files `600`). Supply the authorized
 `client-rgu.json` separately in that directory, keeping its token outside Git.
 For a `token_file` credential, supply that file separately too; relative token
 paths resolve against the credential JSON's directory. Preserve HTTPS and
 certificate verification. Model, speech and database credentials remain in the
 local `.env` or the service's private environment. The exact supplied libfhir
-26.10.16 wheel and native Phyxio/ICE dependencies are also required; see
+26.10.16 wheel, libphyxio-connect 26.10.26 and its matching ICE interface are also required; see
 [the mirror handover](../../docs/MIRROR_HANDOVER.md).
 
 From the repository root, with an absolute `MAYA_CONFIG_DIR` pointing to the
@@ -49,8 +49,7 @@ Only run one native runner at a time. These settings use normal participant
 memory. For synthetic supervisor/main-runner tests, use the documented harnesses
 that substitute service responses and isolate memory.
 
-The confirmed mapping passes configuration checks, but live observation queries
-returned ambiguous empty SDK results; usable observations are not yet verified.
-A separately authorized write/read diagnostic was rejected by the proxy. The
-MAYA adapter remains read-only. The handover records these limitations and the
-earlier incomplete model-based test results.
+Configuration checks do not establish live identity or record access. Run the
+live biomarker check with the participant logged in and the normal runner stopped;
+it opens the Phyxio connection, resolves `fhirId`, and performs scoped FHIR reads.
+The handover describes SDK data limitations and the required deployment checks.

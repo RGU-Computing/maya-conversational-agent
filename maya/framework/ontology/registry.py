@@ -319,8 +319,11 @@ class OntologyRegistry:
         checks = list(policy.get("verification_checks") or [])
         if binding_paths is not None:
             checks.append({"id": "binding_fit", "description": "The user's reply explicitly describes an "
-                           "instance of this binding. The clarification question supplies context only, "
-                           "never evidence for a property value."})
+                           "instance of this binding when interpreted as an answer to the clarification "
+                           "question. Resolve the subject and record category from that question; a short "
+                           "reply need not repeat them. The clarification question supplies context only, "
+                           "never evidence for a property value. Prefer the category being asked about "
+                           "over another category that happens to accept the same named item."})
         instructions.append(json.dumps(checks, ensure_ascii=True, separators=(",", ":")))
         contracts = {b["path"]: b["capture"]["properties_schema"] for _, b in self.active_bindings(model_ids)
                      if (binding_paths is None or b["path"] in binding_paths)

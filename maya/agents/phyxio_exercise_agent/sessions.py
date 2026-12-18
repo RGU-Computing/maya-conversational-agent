@@ -110,8 +110,9 @@ class ExerciseSessionService:
         latest = sessions[0]
         if len(sessions) > 1 and sessions[1].recorded_at == latest.recorded_at:
             return {**result, "status": "ambiguous_latest"}
-        previous = [s for s in sessions[1:] if s.routine_id == latest.routine_id
-                    and s.comparison_key == latest.comparison_key][:self.config.comparison_limit]
+        comparable = [s for s in sessions[1:] if s.routine_id == latest.routine_id
+                      and s.comparison_key == latest.comparison_key]
+        previous = comparable[:self.config.comparison_limit]
         comparison = {}
         for key, metric in latest.metrics.items():
             values = [s.metrics[key].value for s in previous if key in s.metrics
@@ -124,6 +125,8 @@ class ExerciseSessionService:
                                    "difference": metric.value - average}
         return {**result, "status": "ok", "latest": latest.model_dump(mode="json", exclude={"user_id"}, exclude_none=True),
                 "previous": [s.model_dump(mode="json", exclude={"user_id"}, exclude_none=True) for s in previous],
+                "available_earlier_sessions": len(sessions) - 1,
+                "comparable_earlier_sessions": len(comparable),
                 "comparison": comparison}
 
 

@@ -37,7 +37,7 @@ class StubStructuredModel:
         self.schemas: list[Any] = []
 
     def with_structured_output(self, schema: Any, *, strict: bool) -> RunnableLambda:
-        if schema not in (DisambiguationDecision, ClarificationQuestion) or not strict:
+        if not issubclass(schema, (DisambiguationDecision, ClarificationQuestion)) or not strict:
             raise AssertionError("Unexpected structured-output contract")
 
         def respond(value: Any) -> Any:
@@ -45,7 +45,7 @@ class StubStructuredModel:
             self.schemas.append(schema)
             if self.error is not None:
                 raise self.error
-            if schema is DisambiguationDecision:
+            if issubclass(schema, DisambiguationDecision):
                 return self.response
             wording = self.wording
             if wording is None and isinstance(self.response, DisambiguationDecision):
@@ -53,6 +53,11 @@ class StubStructuredModel:
             return ClarificationQuestion(question=wording or "")
 
         return RunnableLambda(respond)
+
+    @property
+    def schema_kinds(self):
+        return [DisambiguationDecision if issubclass(schema, DisambiguationDecision) else schema
+                for schema in self.schemas]
 
 
 class HealthRagClarificationTests(unittest.TestCase):
@@ -63,6 +68,44 @@ class HealthRagClarificationTests(unittest.TestCase):
             agent=None,
             ontology_block="Answer clear questions; clarify only a missing referent.",
         )
+
+    def test_assessment_schema_excludes_unsupplied_sources_for_every_context_combination(self):
+        from itertools import product
+        from pydantic import ValidationError
+        for present in product((False, True), repeat=3):
+            with self.subTest(present=present):
+                model = StubStructuredModel(DisambiguationDecision(needs_clarification=False))
+                self.handle.assess_clarification(
+                    "A general question", model=model,
+                    conversation_context="Earlier report" if present[0] else "",
+                    ontology_context="Verified profile" if present[1] else "",
+                    biomarker_context="Returned observation" if present[2] else "",
+                )
+                schema = model.schemas[0]
+                for source, available in zip(
+                    ("conversation", "ontology_profile", "observation_tool"), present
+                ):
+                    data = {"needs_clarification": False, "picot": {
+                        "population_or_problem": {"status": "present", "value": "a fact", "source": source}}}
+                    if available:
+                        self.assertEqual(schema.model_validate(data).picot.population_or_problem.source, source)
+                    else:
+                        with self.assertRaises(ValidationError):
+                            schema.model_validate(data)
+                for source in ("none", "current_query"):
+                    schema.model_validate({"needs_clarification": False, "picot": {
+                        "timeframe": {"source": source}}})
+
+    def test_context_schema_does_not_change_an_earlier_turn_or_the_shared_model(self):
+        first = StubStructuredModel(DisambiguationDecision(needs_clarification=False))
+        self.handle.assess_clarification("A question", model=first)
+        before = first.schemas[0].model_json_schema()
+        second = StubStructuredModel(DisambiguationDecision(needs_clarification=False))
+        self.handle.assess_clarification("A follow-up", model=second, conversation_context="Earlier report")
+        self.assertEqual(first.schemas[0].model_json_schema(), before)
+        self.assertIsNot(first.schemas[0], second.schemas[0])
+        self.assertEqual(DisambiguationDecision.model_validate({"needs_clarification": False, "picot": {
+            "timeframe": {"source": "conversation"}}}).picot.timeframe.source, "conversation")
 
     def test_personality_and_language_affect_wording_stage_only(self):
         model = StubStructuredModel(
@@ -92,14 +135,14 @@ class HealthRagClarificationTests(unittest.TestCase):
         model = StubStructuredModel(selected)
         result = self.handle.assess_clarification("Interpret my measure", model=model)
         self.assertTrue(result.biomarker_request)
-        self.assertEqual(model.schemas, [DisambiguationDecision])
+        self.assertEqual(model.schema_kinds, [DisambiguationDecision])
         model = StubStructuredModel(selected)
         result = self.handle.assess_clarification(
             "Interpret my measure", model=model, allow_biomarker_lookup=False,
             biomarker_context="Lookup completed: no data.")
         self.assertIsNone(result.biomarker_request)
         self.assertEqual(result.clarification_question, "What value?")
-        self.assertEqual(model.schemas, [DisambiguationDecision, ClarificationQuestion])
+        self.assertEqual(model.schema_kinds, [DisambiguationDecision, ClarificationQuestion])
         self.assertIn("Observation lookup allowed: False", model.inputs[0].to_messages()[0].content)
         assessment = model.inputs[0].to_messages()
         self.assertNotIn("Lookup completed: no data.", assessment[0].content)
@@ -117,7 +160,7 @@ class HealthRagClarificationTests(unittest.TestCase):
             result = self.handle.assess_clarification("Interpret my result", model=model)
             self.assertTrue(result.needs_clarification)
             self.assertTrue(result.clarification_question)
-            self.assertEqual(model.schemas, [DisambiguationDecision, ClarificationQuestion])
+            self.assertEqual(model.schema_kinds, [DisambiguationDecision, ClarificationQuestion])
 
     def test_clear_question_does_not_require_clarification(self):
         model = StubStructuredModel(
@@ -172,7 +215,7 @@ class HealthRagClarificationTests(unittest.TestCase):
             "Which test result are you referring to?",
         )
         self.assertEqual(
-            model.schemas,
+            model.schema_kinds,
             [
                 DisambiguationDecision,
                 ClarificationQuestion,
@@ -449,6 +492,25 @@ class HealthRagClarificationTests(unittest.TestCase):
                 with self.assertRaises(ClarificationAssessmentError):
                     self.handle.assess_clarification("A health question", model=model)
 
+    def test_absent_context_cannot_be_cited_as_resolving_a_clinical_fact(self):
+        for source in ('conversation', 'observation_tool'):
+            model = StubStructuredModel(DisambiguationDecision(needs_clarification=False, picot=PICOTAssessment(
+                timeframe=ClinicalSlotAssessment(status='resolved_from_context', value='recent treatment',
+                                                  source=source, required_for_task=True, material_if_missing=True))))
+            with self.subTest(source=source), self.assertRaises(ClarificationAssessmentError):
+                self.handle.assess_clarification('Is this suitable with my treatments?', model=model)
+            self.assertEqual(len(model.inputs), 2)
+            self.assertIn('cites absent', model.inputs[-1].to_messages()[0].content)
+
+    def test_supplied_conversation_can_resolve_a_clinical_fact(self):
+        model = StubStructuredModel(DisambiguationDecision(needs_clarification=False, picot=PICOTAssessment(
+            timeframe=ClinicalSlotAssessment(status='resolved_from_context', value='six months ago',
+                                              source='conversation', required_for_task=True, material_if_missing=True))))
+        result = self.handle.assess_clarification('When was that treatment?', model=model,
+                                                conversation_context='User: I finished treatment six months ago.')
+        self.assertFalse(result.needs_clarification)
+        self.assertEqual(len(model.inputs), 1)
+
     def test_empty_required_question_cannot_authorize_an_answer(self):
         model = StubStructuredModel(DisambiguationDecision(
             needs_clarification=True, missing_ontology_fields=["treatment"],
@@ -596,7 +658,7 @@ class OntologyRuleCheckTests(unittest.TestCase):
 
         with self.assertRaises(ClarificationAssessmentError):
             self.handle.assess_clarification("Is this bad?", model=model)
-        self.assertEqual(model.schemas, [DisambiguationDecision, DisambiguationDecision])
+        self.assertEqual(model.schema_kinds, [DisambiguationDecision, DisambiguationDecision])
 
     def test_missing_rule_requirement_can_be_repaired_into_a_question(self):
         responses = [

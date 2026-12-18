@@ -19,6 +19,8 @@ class Prompts(ConfigSection):
     clarification: str
     query_rewrite: str
     answer: str
+    grounding_review: str
+    evidence_selection: str
     urgent_answer: str
 
 
@@ -37,6 +39,7 @@ class AnswerCache(ConfigSection):
 class Messages(ConfigSection):
     empty_response: str
     no_evidence: str
+    unverified_answer: str
     cached_answer_prefix: str
 
 

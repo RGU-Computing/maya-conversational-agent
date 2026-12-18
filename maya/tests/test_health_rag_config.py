@@ -85,7 +85,9 @@ class HealthConfigTests(unittest.TestCase):
                     patch.object(agent, 'get_chat_model', return_value=model), \
                     patch.object(agent, 'create_agent') as create:
                 handle = agent.build({'config_path': str(path)})
-            retrieval, prompt, privacy = create.call_args.kwargs['middleware']
+            retrieval, prompt, grounding, privacy = create.call_args.kwargs['middleware']
+            self.assertIsInstance(grounding, agent.VerifyHealthGrounding)
+            self.assertEqual(grounding.settings, settings)
             update = retrieval.before_model({'standalone_question': 'Current question',
                                              'conversation_context': 'History once'}, None)
             rendered = prompt.wrap_model_call(ModelRequest(model=Mock(), messages=[], state=update),

@@ -4,6 +4,8 @@ import os
 import sys
 import time
 import queue
+import json
+import re
 import logging as log
 from math import isfinite
 import types
@@ -17,6 +19,7 @@ import soundfile as sf
 import webrtcvad
 from dotenv import load_dotenv
 from maya.framework.conversation.personalization import SessionConfig
+from maya.framework.conversation.responses import opening_response
 from maya.framework.integrations.speech import init_asr, init_tts, transcribe
 
 import Ice  # from zeroc-ice
@@ -148,6 +151,10 @@ class MyPhyxioConnector(connect.PhyxioConnector):
 
     def on_client_connected(self):
         super().on_client_connected()
+        # Agent text is hidden until the browser opens the interaction panel.
+        # Opening that panel does not start microphone capture or queue speech.
+        self._maya_service.start_interaction()
+        self._maya_service.show_text(self._maya_service.opening_notice)
         self._maya_service.client_connected = True
         log.info("Phyxio Mirror connected")
 
@@ -163,7 +170,11 @@ class PhyxioService:
         self.asr_queue: queue.Queue[str] = queue.Queue()
 
         self.session = session
+        self._identity_lock = Lock()
+        self._fhir_patient_id: str | None = None
+        self._fhir_identity_changed = False
         self.preferences = session.preferences
+        self.opening_notice = opening_response(self.preferences.response_language).display_text
         self.voice = VoiceConfig(mic_device=_mic_device_from_env())
         self.cooldown_s = float(os.getenv("ASR_TTS_COOLDOWN", "1.2"))
         self._cooldown_until = 0.0
@@ -176,6 +187,7 @@ class PhyxioService:
         self._tts_running = Event()
         self._tts_queue: queue.Queue[str] = queue.Queue()
         self._requested_agent_state = "idle"
+        self._interaction_generation = 0
 
         self._asr_client, self._asr_model = init_asr()
         self._tts = init_tts(self.preferences)
@@ -233,6 +245,7 @@ class PhyxioService:
     # -----------------------------
     def _record_transcribe_once(self) -> None:
         text = ""
+        retry_notice = False
         try:
             wav, stats = self._record_until_pause()
             log.info("[mic] %s", stats)
@@ -242,6 +255,7 @@ class PhyxioService:
 
             if stats["peak"] < 0.005 or not stats["speech_seen"]:
                 self._user_set_text("No speech detected. Tap and try again.")
+                retry_notice = True
                 return
 
             self._ui_off()
@@ -249,12 +263,14 @@ class PhyxioService:
             text = self._transcribe_wav(wav)
             if not text and not self._cancel_recording.is_set():
                 self._user_set_text("No speech detected. Tap and try again.")
+                retry_notice = True
 
         except Exception as err:
             text = ""
             log.error("ASR failed: %s", type(err).__name__)
             if not self._cancel_recording.is_set():
                 self._user_set_text(self.voice.error_text)
+                retry_notice = True
         finally:
             with self._lock:
                 try:
@@ -264,7 +280,9 @@ class PhyxioService:
                         log.info("[ASR] Speech recognised")
                         self._user_set_text(text)
                         self.asr_queue.put(text)
-                    elif not self._tts_running.is_set() and self._tts_queue.empty():
+                    elif (self._cancel_recording.is_set() or not retry_notice) and not self._tts_running.is_set() and self._tts_queue.empty():
+                        # Keep retry feedback visible after silence or failure.
+                        # Cancellation still dismisses the interaction immediately.
                         self._end_interaction()
                 finally:
                     self._recording = False
@@ -446,6 +464,7 @@ class PhyxioService:
             return False
 
     def _start_interaction(self) -> None:
+        self._interaction_generation += 1
         agent = self._phyxio.agent
         if agent is not None:
             self._call_ui(agent, "start_interaction")
@@ -463,6 +482,7 @@ class PhyxioService:
         if delay <= 0:
             self._end_interaction()
             return
+        generation = self._interaction_generation
 
         def delayed_end() -> None:
             wait_started = time.monotonic()
@@ -471,7 +491,11 @@ class PhyxioService:
                     break
                 time.sleep(0.1)
             time.sleep(delay)
-            self._end_interaction()
+            with self._lock:
+                if (generation == self._interaction_generation and not self._recording
+                        and self._requested_agent_state != "thinking"
+                        and not self._tts_running.is_set() and self._tts_queue.empty()):
+                    self._end_interaction()
 
         Thread(target=delayed_end, daemon=True).start()
 
@@ -496,10 +520,41 @@ class PhyxioService:
         self._phyxio.stop()
 
     def show_text(self, text: str) -> None:
+        self._interaction_generation += 1
         self._agent_set_text(text)
 
     def get_routine_list(self) -> Any:
         return self._phyxio.routine.get_list()
+
+    def fhir_patient_id(self, user_id: str) -> str:
+        """Resolve the logged-in user's anonymous ID through the 26.10.26 API.
+
+        Recheck on every read; a changed account requires a new MAYA session.
+        Never cache identity as a fallback after a failed connection or lookup.
+        """
+        if user_id != self.session.user_id:
+            raise ValueError("FHIR identity does not match the active participant session.")
+        with self._identity_lock:
+            if self._fhir_identity_changed:
+                raise ValueError("Phyxio account changed; restart MAYA for the active participant.")
+            clients = list(self._phyxio._admin_servant._clients.values())
+            if len(clients) != 1:
+                raise OSError("FHIR identity requires exactly one connected Phyxio client.")
+            try:
+                info = json.loads(self._phyxio.get_user_info())
+            except Exception:
+                raise OSError("Phyxio user information could not be retrieved.") from None
+            current_clients = list(self._phyxio._admin_servant._clients.values())
+            if len(current_clients) != 1 or current_clients[0] is not clients[0]:
+                raise OSError("Phyxio connection changed during the identity lookup.")
+            patient_id = info.get("fhirId") if isinstance(info, dict) else None
+            if not isinstance(patient_id, str) or not re.fullmatch(r"[A-Za-z0-9.\-]{1,64}", patient_id):
+                raise ValueError("Phyxio user information has no valid FHIR ID.")
+            if self._fhir_patient_id is not None and patient_id != self._fhir_patient_id:
+                self._fhir_identity_changed = True
+                raise ValueError("Phyxio account changed; restart MAYA for the active participant.")
+            self._fhir_patient_id = patient_id
+            return patient_id
 
     def session_history_reader(self, user_id: str, timeout_ms: int):
         """One front-end connection, with a timeout scoped to read-only history calls."""

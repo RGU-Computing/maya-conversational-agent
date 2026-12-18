@@ -102,11 +102,43 @@ class PhyxioVoiceTests(unittest.TestCase):
         self.assertNotIn('_asr_set_state', overrides)
         self.assertNotIn('_agent_set_state', overrides)
 
+    def test_connection_displays_disclosure_without_automatic_speech(self):
+        self.assertEqual(self.calls.mock_calls[:2], [call.start(), call.agent_text(self.service.opening_notice)])
+        self.calls.agent_text.assert_called_once_with(self.service.opening_notice)
+        self.assertIn('AI', self.service.opening_notice)
+        self.assertFalse(self.service._recording)
+        self.assertIsNone(self.service._record_thread)
+        self.assertTrue(self.service._tts_queue.empty())
+        self.service._tts.speak_text_async.assert_not_called()
+
+    def test_reconnection_restores_the_startup_notice_without_speech(self):
+        self.calls.reset_mock()
+        self.connector.on_client_connected()
+        self.calls.start.assert_called_once()
+        self.calls.agent_text.assert_called_once_with(self.service.opening_notice)
+        self.assertTrue(self.service._tts_queue.empty())
+
     def test_missing_connection_does_not_start_recording(self):
         self.service.client_connected = False
         with patch.object(self.module.sd, 'InputStream') as stream:
             self.assertFalse(self.connector.change_interaction_state_request(True)[0])
         stream.assert_not_called()
+
+    def test_previous_reply_timer_cannot_close_a_new_interaction(self):
+        for next_event in (self.service.start_interaction, lambda: self.service.show_text('Next answer')):
+            with self.subTest(next_event=next_event), patch.object(self.module, 'Thread') as thread, \
+                    patch.object(self.module.time, 'sleep'):
+                self.service.end_interaction(4.5)
+                delayed_end = thread.call_args.kwargs['target']
+                next_event()
+                delayed_end()
+                self.calls.end.assert_not_called()
+
+    def test_reply_timer_closes_only_the_finished_idle_interaction(self):
+        with patch.object(self.module, 'Thread') as thread, patch.object(self.module.time, 'sleep'):
+            self.service.end_interaction(4.5)
+            thread.call_args.kwargs['target']()
+        self.calls.end.assert_called_once()
 
     def test_open_failure_resets_ui_and_next_tap_succeeds(self):
         block = np.full((4800, 1), .2, dtype=np.float32)
@@ -115,7 +147,7 @@ class PhyxioVoiceTests(unittest.TestCase):
             self.assertTrue(self.connector.change_interaction_state_request(True)[0])
             self.finish_worker()
         self.calls.asr_state.assert_called_with('stop')
-        self.calls.end.assert_called_once()
+        self.calls.end.assert_not_called()
         self.calls.asr_text.assert_called_with(self.service.voice.error_text)
         self.assertNotIn(call('listening'), self.calls.asr_state.call_args_list)
         with patch.object(self.module.sd, 'InputStream', side_effect=lambda **kw: self.stream(blocks=[block], **kw)) as audio, \
@@ -127,7 +159,7 @@ class PhyxioVoiceTests(unittest.TestCase):
         self.assertEqual(self.service.asr_queue.get_nowait(), 'How did I perform?')
         self.assertTrue(self.streams[-1].closed)
         self.assertEqual(audio.call_args.kwargs['device'], 7)
-        self.calls.end.assert_called_once()  # Successful transcript keeps interaction open.
+        self.calls.end.assert_not_called()  # Retry feedback and the subsequent transcript stay visible.
 
     def test_rapid_stop_start_keeps_original_cancellation_until_worker_exits(self):
         entered, release = Event(), Event()
@@ -201,7 +233,7 @@ class PhyxioVoiceTests(unittest.TestCase):
                 self.finish_worker()
             self.assertTrue(self.streams[-1].closed)
             self.assertTrue(self.service.asr_queue.empty())
-            self.calls.end.assert_called()
+            self.calls.end.assert_not_called()
 
     def test_cancellation_during_transcription_discards_late_result(self):
         for active in (False, True):
@@ -246,7 +278,7 @@ class PhyxioVoiceTests(unittest.TestCase):
                 self.connector.change_interaction_state_request(True)
                 self.finish_worker()
                 self.assertTrue(self.service.asr_queue.empty())
-        self.assertEqual(self.calls.end.call_count, 2)
+        self.calls.end.assert_not_called()
 
     def test_ui_failure_does_not_leave_recording_busy(self):
         self.calls.asr_state.side_effect = RuntimeError('UI offline')
@@ -270,7 +302,8 @@ class PhyxioVoiceTests(unittest.TestCase):
             self.finish_worker()
         transcribe.assert_not_called()
         self.assertTrue(self.service.asr_queue.empty())
-        self.calls.end.assert_called_once()
+        self.calls.end.assert_not_called()
+        self.calls.asr_text.assert_called_with('No speech detected. Tap and try again.')
 
     def test_sustained_nonvoice_audio_does_not_reach_asr(self):
         blocks = [np.full((4800, 1), .2, dtype=np.float32)]

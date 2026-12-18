@@ -1,5 +1,5 @@
 {
-  "user_id": "participant-001",
+  "user_id": "REPLACE-WITH-PARTICIPANT-ID",
   "preferences": {
     "personality_id": "supportive",
     "tts_voice": "en-GB-AdaMultilingualNeural",

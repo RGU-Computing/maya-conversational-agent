@@ -74,10 +74,15 @@ class ConfigurationTests(unittest.TestCase):
             {}, {"user_id": "  "}, {"user_id": 123},
             {"user_id": "a", "unexpected": True},
             {"user_id": "a", "preferences": {"personality_id": "invented"}},
+            {"user_id": "a", "preferences": {"personality_id": "friendly"}},
+            {"user_id": "a", "preferences": {"response_language": "pt"}},
             {"user_id": "a", "preferences": {"tts_voice": " "}},
             {"user_id": "a", "preferences": {"asr_language": "English"}},
+            {"user_id": "a", "preferences": {"asr_language": "pt-PT"}},
             {"user_id": "a", "preferences": {"voice": "typo"}},
+            {"user_id": "a", "preferences": {"speed": 1}},
             {"user_id": "a", "preferences": {"emergency_contact": "call reception"}},
+            {"user_id": "a", "preferences": {"emergency_contact": "12"}},
             {"user_id": "a", "preferences": {"emergency_contact": 123}},
         ]:
             with self.subTest(payload=payload), self.assertRaises(ValidationError):
